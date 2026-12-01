@@ -15,3 +15,5 @@ jsonschema==4.26.0
 # Install separately if PDF uploads are needed: pip install PyMuPDF
 # HTTP client used by FastAPI TestClient and offline API tests.
 httpx==0.28.1
+
+pytest
