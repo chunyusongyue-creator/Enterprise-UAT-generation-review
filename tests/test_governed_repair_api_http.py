@@ -25,6 +25,9 @@ class GovernedRepairHttpContractTests(unittest.TestCase):
         from api import main as api_main
         from uat_services import run_index
 
+        if not (EVIDENCE / "false_isolated").is_dir():
+            self.skipTest(
+                "Governed Repair acceptance evidence fixture is not distributed")
         self.run_id = "__gov_http_" + uuid.uuid4().hex[:8]
         self.folder = ROOT / "data/output/runs" / self.run_id
         shutil.rmtree(self.folder, ignore_errors=True)

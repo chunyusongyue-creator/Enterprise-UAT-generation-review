@@ -12,7 +12,7 @@ from unittest import mock
 from uat_services import paths, run_summary_service
 
 ROOT = Path(__file__).resolve().parents[1]
-FIXTURE = ROOT / "data/output/runs/20261102_101332"
+MANUAL_XLSX = ROOT / "data/input/复杂requirement/AI_UAT_2_人工手写案例.xlsx"
 
 
 class RunSummarySnapshotTests(unittest.TestCase):
@@ -23,9 +23,17 @@ class RunSummarySnapshotTests(unittest.TestCase):
         self.run_id = "__summary_run_" + uuid.uuid4().hex[:6]
         self.folder = self.runs / self.run_id
         self.folder.mkdir()
-        for name in ("UAT_Final.xlsx", "UAT_Initial.xlsx",
-                     "Requirements_Base.json", "Requirements_Enhanced.json"):
-            shutil.copy2(FIXTURE / name, self.folder / name)
+        for name in ("UAT_Final.xlsx", "UAT_Initial.xlsx"):
+            shutil.copy2(MANUAL_XLSX, self.folder / name)
+        requirements = {"requirements": [
+            {"requirement_id": "REQ-001", "title": "Transfer",
+             "description": "External transfer", "acceptance_criteria": ["AC1"]},
+            {"requirement_id": "REQ-002", "title": "Reversal",
+             "description": "Transaction reversal", "acceptance_criteria": ["AC2"]},
+        ]}
+        for name in ("Requirements_Base.json", "Requirements_Enhanced.json"):
+            (self.folder / name).write_text(
+                json.dumps(requirements, ensure_ascii=False), encoding="utf-8")
         (self.folder / "experiment_config.json").write_text(json.dumps({
             "run_id": self.run_id, "model": "deepseek-v4.1-flash",
             "llm_backend": "direct_api", "generator_prompt_version": "H2",

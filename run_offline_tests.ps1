@@ -89,6 +89,13 @@ if ($files.Count -eq 0) {
     throw "No tests matched the requested group/file."
 }
 
+# Clean-clone support: materialize only small, synthetic Run fixtures derived
+# from the retained two-requirement document. Historical archives are untouched.
+$fixtureScript = Join-Path $Root 'tests\prepare_offline_fixtures.py'
+if (Test-Path $fixtureScript) {
+    & $Python $fixtureScript | Out-Null
+}
+
 $stamp = Get-Date -Format 'yyyyMMdd_HHmmss'
 $resultDir = Join-Path $Root "test_artifacts\offline\run_$stamp"
 New-Item -ItemType Directory -Force -Path $resultDir | Out-Null

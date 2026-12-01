@@ -1,9 +1,0 @@
-﻿No.,Case ID,Source Requirement ID,Requirement ID,Requirement Match,Gap Type,Scoring Eligibility,Scoreable Requirement ID,Supporting Requirement ID,Full Gap Requirement ID,Missing Requirement ID,Title
-1,AI-TC-001,,REQ-001,Matched,VALID,Eligible,REQ-001,,,,Sender with sufficient wallet balance initiates an external transfer and the system creates a transfer transaction (AC1)
-2,AI-TC-002,,REQ-001,Matched,VALID,Eligible,REQ-001,,,,"External provider confirms success; transaction is marked SUCCESSFUL and the customer receives the transaction notification (AC2, AC7)"
-3,AI-TC-003,,REQ-001,Matched,VALID,Eligible,REQ-001,,,,Provider confirmation is delayed; the transaction remains PENDING (AC5)
-4,AI-TC-004,,REQ-001,Matched,VALID,Eligible,REQ-001,,,,External provider fails the transfer before the debit; the sender's wallet balance is not reduced (AC3)
-5,AI-TC-005,,REQ-001,Matched,VALID,Eligible,REQ-001,,,,Sender is debited and the external provider later confirms failure; the system reverses the debit (AC4)
-6,AI-TC-006,,REQ-001,Matched,VALID,Eligible,REQ-001,,,,Duplicate transfer request is submitted; the sender is not debited twice (AC6)
-7,AI-TC-007,,REQ-002,Matched,VALID,Eligible,REQ-002,,,,"Customer is debited and the transaction later fails; the debit is reversed, the wallet balance returns to the correct amount, a reversal record linked to the original transaction is generated, and the customer sees the updated transaction status (AC1, AC2, AC3, AC5)"
-8,AI-TC-008,,REQ-002,Matched,VALID,Eligible,REQ-002,,,,Reversal execution fails; the case is available for operations review (AC4)

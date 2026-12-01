@@ -150,6 +150,8 @@ class BatchScopedContextTests(unittest.TestCase):
     def test_08_real_two_requirement_run_stays_connected(self):
         from pathlib import Path
         run = Path(__file__).resolve().parents[1] / "data" / "output" / "runs" / "20261109_132514"
+        if not run.is_dir():
+            self.skipTest("Historical Run 20261109_132514 is not distributed")
         self.assertTrue((run / "Requirements_Base.json").is_file())
         raw = json.loads((run / "Requirements_Base.json").read_text(encoding="utf-8"))
         plan = plan_requirements(raw)

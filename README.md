@@ -1,467 +1,268 @@
 # Bank AI UAT V2
 
-**An evidence-governed AI agent for turning banking business requirements into traceable UAT test cases.**
+**An evidence-governed AI agent for generating, reviewing and managing banking User Acceptance Testing (UAT) cases.**
 
-Bank AI UAT V2 combines deterministic Python checks with LLM semantic reasoning to generate,
-review, repair, score and compare UAT test cases. It is designed around one rule: an LLM may
-propose semantic content, but it may not grant itself evidence authority, repair permission,
-state transitions or final delivery approval.
+Bank AI UAT V2 combines LangGraph orchestration, deterministic Python validation, LLM semantic reasoning and human review. The core rule is that a model may propose content, but it cannot grant itself business evidence, repair permission or final approval.
 
-This is an engineering research prototype and local acceptance platform. It is **not** a
-certified production banking system; production use would require independent security,
-data-protection, model-risk, operational and regulatory certification.
+This repository is the streamlined academic submission. It includes the application, synthetic banking knowledge, Skills, offline tests and one English document containing two complex banking requirements, together with its manually written reference cases. Historical generation, scoring and comparison outputs are not distributed. New runs create their own artifacts locally.
 
-> Chinese quick start and menu guide: [README_V2.md](README_V2.md).
-> The original Streamlit application (`app.py`) remains available as a legacy interface.
+This is an engineering research prototype, not a certified banking production system. The original Streamlit interface is retained as a legacy entry point. The V2 React interface is the recommended entry point.
 
----
+## 1. Quick start for the examiner
 
-## 1. Project Overview
+### Prerequisites
 
-The platform automates the path from a banking requirement document to an editable,
-auditable UAT case set:
+- Windows 10/11 and PowerShell (the original development platform).
+- Python 3.12; confirm with `python --version`.
+- Node.js 18 or later and npm; confirm with `node --version` and `npm --version`.
+- Git (or download the repository ZIP from GitHub).
+- An API key only for real model generation, AI Assistant generation and independent scoring. Demo and fake-model offline tests do not need one.
 
-- Python requirement extraction preserves requirement identity and structure.
-- Preflight combines deterministic gap rules with one bounded semantic review.
-- Human clarification answers are validated before they can become evidence.
-- AI Enhancement improves requirement wording but never becomes an independent authority.
-- BANK evidence and Formal AC governance constrain what counts as a formal source.
-- Generator, Python Quality, AI Reviewer and BANK Evidence Validator run as separate stages.
-- A three-round Governed Repair Agent performs only Python-authorized, evidence-bound repairs.
-- Final Gate, coverage, traceability and independent evaluation remain separate decisions.
-- All writes happen in a Run-scoped workspace; the original `UAT_Final.xlsx` is never overwritten.
+```powershell
+git clone https://github.com/chunyusongyue-creator/Enterprise-UAT-generation-review.git
+cd Enterprise-UAT-generation-review
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt -r requirements_v2.txt -r requirements_bank_v1.txt
+cd frontend
+npm ci --no-audit --no-fund --ignore-scripts
+npm run build
+cd ..
+.\start_v2.ps1
+```
 
-The project is intentionally hybrid. Python owns repeatable identity, schema, scope, budget,
-authorization, state and artifact checks. LLMs own semantic interpretation, drafting, review
-and repair suggestions. Neither layer is asked to do the other's job.
+Open **http://127.0.0.1:8765**. API documentation is available at `http://127.0.0.1:8765/api/docs`. The service binds to localhost. Keep the terminal open while using the platform. If PowerShell blocks the local script, use `powershell -NoProfile -ExecutionPolicy Bypass -File .\start_v2.ps1` for this invocation only.
 
----
+The commands explicitly install both the core and V2 dependencies; `start_v2.ps1 -Install` by itself in the original launcher only installs the V2 dependencies. The prebuilt frontend is included if present, but rebuilding from `package-lock.json` is recommended. Python dependencies are pinned to the locally verified environment in the three requirements files. PDF input is optional; install `PyMuPDF` separately only if PDF uploads are required. Record installed versions with `.\.venv\Scripts\python.exe -m pip freeze` when reproducing an experiment.
 
-## 2. Architecture
+### Demo without API credentials
+
+Open Workbench and select Demo rather than Real mode. Run the synthetic demonstration and inspect Case Management, Quality and the available local editing functions. Demo data are marked as simulated and must not be interpreted as real model output or bank acceptance evidence.
+
+### Real model configuration
+
+Copy `.env.example` to `.env` in the repository root and set the API key for your chosen provider. Never commit `.env`.
+
+```powershell
+Copy-Item .env.example .env
+notepad .env
+```
+
+Direct API is the simplest real-generation route. The model registry (`src/llm/model_registry.py`) maps the UI model to its endpoint, API model ID and required environment variable. DeepSeek uses `DEEPSEEK_API_KEY`; other configured providers have separate credentials. The optional fallback gateway uses `GINKA_API_KEY`. CodeBuddy CLI requires a separately installed and authenticated CLI. Provider availability, model access and charges depend on the examiner's account. BANK_V1 and its bounded ReAct options should be exercised through Direct API as exposed in V2.
+
+## 2. Reproduce the two-requirement example
+
+The retained input directory is `data/input/复杂requirement/` (the existing folder name is preserved so tests and application paths remain compatible).
+
+| File | Purpose |
+|---|---|
+| `AI_UAT_2_Complex_Requirements.docx` | English requirements covering external bank transfer and transaction reversal |
+| `AI_UAT_2_人工手写案例.xlsx` | Manually written reference cases for the same requirement document |
+
+The reference workbook is a selected human-written case set, not a claim of complete acceptance-criteria coverage. Internal synthetic fixtures under `tests/`, `bank_v1_tests/`, `examples/` and `bank_uat/data/` are engineering test assets, not historical experiment results.
+
+### Generate a new case set
+
+1. Open Workbench; upload the English DOCX above.
+2. Select Real, Direct API, the configured DeepSeek Flash option, and H2 (evidence-constrained execution). Enable BANK_V1 and bounded ReAct for the banking-enhanced experiment. Record the exact selected settings.
+3. Start Preflight. Inspect mandatory and optional questions. If a question requests the reversal status, a simulated clarification can be: `The transaction status must be REVERSED, and the customer should see the UI label "Reversed".` If asked about notification channel, a simulated answer can be: `The transaction notification must be sent via SMS and App Push Notification.` Only answer the actual question presented. These answers are demonstration inputs, not independently verified bank policy. Leave optional undefined rules unanswered unless a valid business fact is supplied.
+4. Submit answers for validation. Incorrect mandatory answers must not authorize generation; optional gaps can remain advisory. Use the explicit source-only path if deliberately testing without clarification.
+5. Start generation. Use Task Centre to inspect background progress, stage logs and elapsed time. Stop and Resume can be exercised on a suitable isolated run; resume retains its original configuration and available checkpoint.
+6. Open History after completion. Inspect Quality: Python Quality, AI Reviewer, BANK Evidence, Formal AC coverage, repair history and the independent Final Gate. A candidate may require human review even if its structural quality is high.
+7. Download `UAT_Final.xlsx`. The original generation result is immutable with respect to subsequent Workspace edits.
+
+Real LLM output is stochastic. The exact number of cases, wording, timing, token usage, score and final gate outcome need not match the original academic experiment.
+
+### Score and compare AI and human cases
+
+1. In Case Scoring, select the newly generated Excel and its corresponding `Requirements_Base.json` from the local Run directory. Select an available evaluator, record its model and scoring settings, and run independent scoring.
+2. Score the retained human reference Excel against the same Base Requirement JSON, using the same evaluator and rubric. If testing a clarified scope instead, state it explicitly and keep both groups on the same scope.
+3. In Model Comparison, upload each group's `evaluation_results.json` and corresponding UAT file. Optional metadata, usage, timing and plan files can be added if available. Supply the shared requirement denominator (two for this example). The page supports two or three groups and calculates the comparison in Python without another model call.
+
+Historical scores and timing results are reported in the separately submitted academic report, not bundled as pre-generated files in this code repository. Generate new results locally to reproduce the procedure. A quality score, candidate AC coverage and a Final Gate decision are distinct metrics; none is a real-bank acceptance certificate.
+
+## 3. Architecture
 
 ```mermaid
 flowchart LR
-  UI[React / TypeScript / Vite] --> API[FastAPI]
+  UI[React / TypeScript / Ant Design] --> API[FastAPI]
   API --> S[Scheduler]
   S --> W[Pipeline Worker]
   W --> G[LangGraph UAT Workflow]
-  G --> LLM[Direct API or CodeBuddy CLI]
-  G --> BANK[BANK_V1 Evidence / Validators]
-  G --> ART[Run-scoped Artifacts / Checkpoint]
-  API --> WS[Case Workspace / Chat / Evaluation]
+  G --> LLM[Direct API / CodeBuddy CLI]
+  G --> BANK[BANK Evidence and Repair Gates]
+  G --> ART[Run-scoped Artifacts / Checkpoints]
+  API --> WS[Workspace / Chat / Evaluation]
   WS --> ART
 ```
 
 | Layer | Responsibility |
 |---|---|
-| `frontend/` | React 18, TypeScript, Vite, Ant Design workbench |
-| `api/` | FastAPI routes, schemas, sessions, uploads, Run-scoped APIs |
-| `uat_services/` | Scheduler, task context, Run locks, launch, stores, history, scoring uploads |
-| `src/graph/uat_workflow.py` | LangGraph generation, review, governed repair and finalization |
-| `bank_uat/` | Evidence, Formal AC, clarifications, validators, gates, governed repair authority |
-| `src/uat_chat/` | AI Assistant, proposals, Local Reviewer, workspace operations and audit |
-| `src/llm/` | Direct API / CodeBuddy clients and request admission control |
-| `tests/`, `tests_v2/` | Offline Fake SDK/CLI, real Worker, API and UI-contract tests |
+| `frontend/` | React 18, TypeScript, Vite and Ant Design user interface |
+| `api/` | FastAPI routes, schemas, uploads, Run-scoped operations and error handling |
+| `uat_services/` | Scheduler, worker lifecycle, Run locks, stores, history, scoring and workspace operations |
+| `ai_main.py`, `src/graph/uat_workflow.py` | Generation entry point and LangGraph orchestration |
+| `bank_uat/` | Evidence registry, Formal AC, gap detection, clarification, validation and governed repair |
+| `src/llm/` | Model registry, API and CLI adapters, request controls |
+| `src/uat_chat/` | Intent recognition, context, proposals, local review and AI editing |
+| `.codebuddy/skills/` | Four reusable domain and task-specific Skills |
+| `tests/`, `tests_v2/`, `bank_v1_tests/` | Deterministic checks, fake-model tests and integration assets |
 
-Execution modes:
+A Run freezes the model, backend, prompt, BANK settings and checkpoint scope. The four Skills are `banking-requirement-guard`, `requirement-extraction`, `uat-quality-review` and `uat-test-generation`. Direct API injects relevant skill instructions; CodeBuddy can use its native skill context. The BANK tool set comprises `read_requirement`, `read_formal_ac`, `check_explicit_amount_limits` and `lookup_risk_questions`. The tools are read-only; synthetic knowledge supplies risk hints, never business authority. No vector-database RAG, fine-tuning, MCP or world-model implementation is claimed.
 
-- **Direct API** uses the configured model endpoint and model adapter.
-- **CodeBuddy CLI** uses the installed CLI with the selected model and prompt version.
-- A submitted Run freezes Run ID, Backend, Model, Generator Prompt, BANK_V1/ReAct settings,
-  requirements, environment and checkpoint scope.
-- Skills are loaded through the production prompt mechanism; Direct API injects the skill
-  content, while CodeBuddy can load its native skill context.
-- Every Run writes its own logs, checkpoints, evidence, review artifacts and workspace files.
-
-The four supported skills are:
-
-- `banking-requirement-guard`
-- `requirement-extraction`
-- `uat-quality-review`
-- `uat-test-generation`
-
-The four read-only BANK tools are:
-
-- `read_requirement`
-- `read_formal_ac`
-- `check_explicit_amount_limits`
-- `lookup_risk_questions`
-
-No vector-database RAG, fine-tuning, self-evolving training, MCP or world-model capability is
-claimed by this repository.
-
----
-
-## 3. End-to-End Workflow
+## 4. End-to-end generation
 
 ```mermaid
 flowchart TD
-  A[Document Upload] --> B[Python Requirement Extraction]
-  B --> C[Preflight / Gap Analyzer]
-  C --> D[Human Clarification Validation]
-  D --> E[AI Enhancement]
-  E --> F[Enhancement Integrity Check / Fallback]
-  F --> G[Formal AC Identity]
-  G --> H[BANK Scenario Planner / Bounded ReAct]
-  H --> I[Generator]
-  I --> J[Python Quality]
-  J --> K[AI Reviewer]
-  K --> L[BANK Evidence Validator]
-  L --> M[Governed Repair Agent: Gate1 / ReAct / Gate2 / Batch Repair]
-  M --> N[Case Classification: PASS / FALSE / NEED_HUMAN / NOT_RUN]
-  N --> O[Independent BANK Safety Review]
-  O --> P[Coverage / Traceability / Final Gate]
-  P --> Q[Excel / Summary / History]
-  Q --> R[Human or AI Workspace Modification]
-  R --> R1[Draft Governance: Type / Duplicate / Evidence / Supplement]
-  R1 --> R2[Pre-save Revalidation and Operation Audit]
-  R --> S[Independent Scoring]
-  S --> T[2–3 Group Model Comparison]
+  A[Upload and Parse] --> B[Extract Base Requirements]
+  B --> C[Preflight and Validated Clarification]
+  C --> D[AI Enhancement and Integrity Guard]
+  D --> E[Formal AC and BANK Scenario Planning]
+  E --> F[Generator]
+  F --> G[Python Quality / AI Reviewer / BANK Evidence]
+  G --> H{Issues?}
+  H -->|Eligible| I[Governed Repair: Gate 1 / Optional ReAct / Gate 2 / Batch]
+  I --> G
+  H -->|Finished or unresolved| J[Classification and Independent BANK Review]
+  J --> K[Coverage / Traceability / Final Gate]
+  K --> L[Excel and History]
+  L --> M[Human or AI Workspace Editing]
+  L --> N[Independent Scoring and Comparison]
 ```
 
-The independent scoring and comparison path is an evaluation workflow, not a mandatory gate
-inside generation. AI Chat and Case Management modify only the Run workspace and never rewrite
-the original generated Excel.
+The feedback edge is bounded to at most three repair rounds. It does not imply an unlimited loop. Independent scoring is outside the generation approval path.
 
----
+## 5. Python and LLM responsibilities
 
-## 4. Hybrid Python and LLM Validation
-
-| Stage | Python deterministic checks | LLM semantic checks | Pass condition | Failure handling |
-|---|---|---|---|---|
-| Requirement extraction | Identity, structure, duplicates, AC boundaries | Requirement interpretation | Stable requirement/AC identity | Reject or preserve as gap |
-| Preflight | Fixed gap rules, blocking classification | One semantic gap review | Questions are well-formed and non-duplicated | Degrade to Python report; never auto-answer |
-| Clarification | Ownership, Run/document fingerprint, structural completeness | Answer relevance and sufficiency, one batch call | `ANSWERED_VALID` only | Mandatory rejection blocks confirmation; optional rejection is advisory |
-| AI Enhancement | Source/identity guard, integrity fallback | Fact-preserving semantic enhancement | Enhanced text keeps facts and authority | Fallback to Base Requirement |
-| Formal AC | Identity, source, hash, approved clarification scope | Semantic AC interpretation | Formal identity remains stable | Protected as `NEED_HUMAN` |
-| BANK ReAct | Tool whitelist, argument/schema, budget, real observation | Tool choice and interpretation | Observation is real and traceable | Refuse or `NEED_HUMAN` |
-| Scenario planner | Schema and supported/needs-confirmation state | Scenario decomposition | `SUPPORTED` or `NEEDS_CONFIRMATION` | Human confirmation |
-| Generator | Scope, structure, batch completeness, language boundaries | Case generation | Valid batch and required coverage | Retry/fallback; never fabricate |
-| Python Quality | Required fields, placeholders, deterministic format | — | Python quality PASS | Repair or reject |
-| AI Reviewer | Issue schema and scope | Semantic quality review | Reviewer PASS | Issues enter governed routing |
-| BANK Evidence | V1/V2 evidence identity, source, hash | Semantic consistency | Evidence status is valid for the exact case | `NEEDS_EVIDENCE` / `FAIL` |
-| Gate 1 | Eligibility, case version, scope, evidence basis, budget | — | `SKIP_INVESTIGATION` or `INVESTIGATE` | `NEED_HUMAN` |
-| Repair ReAct | Tool whitelist, arguments, observations, budget | Optional read-only investigation | Evidence sufficient | No authorization |
-| Gate 2 | Run/Case/Version/Issue/Round/Fields/Evidence/Budget binding | — | Explicit authorization object | No repair |
-| Batch Repair | Max 5 cases, field scope, overwrite checks | Repair drafting | Authorized fields only | Reject illegal repair |
-| Re-review | Same case version, evidence recheck | Reviewer recheck | PASS or legal rollback | No fourth round |
-| Final Gate | Independent status and coverage checks | Independent BANK safety review | Final Gate status | `NEEDS_REVIEW` |
-| Case editing | Workspace isolation, version conflict, field diff, operation audit | AI draft + Local Review | User-confirmed save only | Undo conflict / reject |
-| AI draft governance | Type coverage, duplicate normalization, boundary evidence, pre-save recheck | Test objective and business relevance | No blocking reason + trusted save checks | Block save or `NEED_HUMAN` |
-
-Python cannot independently decide all natural-language banking semantics. LLM output is not
-authorization. Reviewer prose is not formal evidence.
-
----
-
-## 5. Governed Repair Agent
-
-The production graph has one unified three-round Governed Repair Agent. It replaces the older
-Ordinary Repair + Extra Repair architecture.
-
-- **Observation Zero:** the initial Python/Reviewer/BANK state is recorded before any repair.
-- **Gate 1 (Python):** decides whether an issue can be investigated.
-  - `SKIP_INVESTIGATION` when deterministic evidence is already sufficient.
-  - `INVESTIGATE` when read-only evidence is required.
-  - `NEED_HUMAN` when business confirmation is required or evidence is absent.
-- **Conditional ReAct:** read-only, bounded and tool-whitelisted. It cannot write files,
-  modify cases or invent observations.
-- **Gate 2 (Python):** authorizes a specific repair with explicit binding to Run, Case,
-  Version, Issue, Round, fields, evidence and budget.
-- **Batch Repair:** dynamically packs at most five cases; each repair is authorized
-  independently.
-- **Feedback:** one initial repair plus at most two feedback repairs in the same case/version.
-- **Recheck:** Python validator plus AI Reviewer must recheck the same version.
-- **PASS lock:** a case that already passed both reviews is never repaired.
-- **Legal rollback:** only a verified legal version can be restored.
-- **No fourth round, no independent Extra Repair.**
-- **Delete protection:** AC coverage loss blocks deletion. A pure duplicate-delete issue is
-  routed to Gate 1 as `NEED_HUMAN`; an explicit legal rewrite scope may enter the normal path.
-  Cross-Requirement association is not fabricated by the single-Requirement case schema.
-
-BANK Evidence is part of graph review and repair routing; independent BANK final review remains
-a separate safety layer.
-
----
-
-## 6. Evidence Governance and Banking Safety
-
-- **Base Requirement** is the original authority.
-- **Approved Clarification** is a legal supplement with source and fingerprint checks.
-- Clarification actions distinguish `ADD_NEW_AC`, `SUPPLEMENT_EXISTING_AC` and no-gap cases.
-- **Formal Evidence Registry** binds formal AC identity to its source and hash.
-- **AI Enhancement is never an independent authority.**
-- **BANK_V1 synthetic knowledge is risk-hint-only** and cannot become formal evidence.
-- The Generator's native AC claim is preserved; post-hoc claims cannot turn into PASS.
-- Evidence version and case version are bound together.
-- BANK validator statistics are not the same as coverage or final acceptance.
-- Formal AC candidate coverage is **not** formal acceptance or quality PASS.
-- The independent Final Gate decides delivery status.
-- Insufficient evidence remains `NEED_HUMAN`; it is never auto-approved.
-
----
-
-## 7. Runtime Reliability and Performance
-
-- Run-scoped locks and workspace isolation.
-- Verified Worker process identity.
-- Background execution through Scheduler → Worker.
-- Graceful per-task Stop and global Stop All.
-- Checkpoint Resume using the original Run ID, configuration and completed batches.
-- Completed batches are never regenerated; repair rounds and budget are restored.
-- Adaptive Timeout remains unchanged by display-layer work.
-- Dynamic batching and Run-scoped artifacts.
-- Task lifecycle management and Scheduler snapshot.
-- Hash-map task index and process caches.
-- Directory-signature caches with explicit invalidation.
-- Front-end local one-second timing, with no extra API polling.
-- Preflight-only records are excluded from formal Task Centre/History using lifecycle evidence.
-
-Existing local API measurements (not full browser timings, not a new benchmark):
-
-| Endpoint | Before | After |
+| Stage | Python checks and controls | LLM role / decision boundary |
 |---|---|---|
-| `/api/tasks` | >180 s timeout | 1.1 s cold / ~70 ms warm |
-| Cases API | 26,122.6 ms | 101 ms cold / ~59 ms warm |
-| Workspace API | 3,262 ms | ~8 ms |
+| Parsing and extraction | File parsing, structure, requirement identity and AC boundaries | Interpret requirements when semantic extraction is required |
+| Preflight | Fixed gap rules, question identity, mandatory/optional state | Detect semantic gaps and formulate questions; never auto-answer |
+| Clarification | Run/document binding, answer state, completeness | Judge relevance and sufficiency; rejected mandatory answers remain unresolved |
+| Enhancement | Source and identity integrity, fallback to authoritative inputs | Improve wording without independently adding business facts |
+| Formal AC and BANK | Source, hash, AC mapping, approved clarification, tool arguments and budget | Scenario planning, tool selection and interpretation |
+| Generator | Batch scope, output schema, completeness, identity | Draft executable cases from supported requirements |
+| Python Quality | Required fields, placeholders and deterministic format | No semantic approval from Python alone |
+| AI Reviewer | Structured issue identity and scope | Check semantic alignment, test design and expected results |
+| BANK Evidence | Formal evidence references, source authority and case binding | Semantic attribution where supported; unsupported evidence remains unresolved |
+| Repair Gate 1 | Eligibility, scope, current version and budget | No self-authorization by the model |
+| Repair ReAct | Read-only tool whitelist, arguments and observations | Investigate specific unresolved issues when authorized |
+| Repair Gate 2 | Run, case, version, issue, round, fields, evidence and budget binding | No repair without explicit authorization |
+| Batch Repair | At most five cases per batch, permitted fields, scope and overwrite guards | Produce authorized repair drafts |
+| Recheck | Same-version validator/evidence checks, legal rollback | Re-review corrected semantics within the bounded feedback loop |
+| Final Gate | Coverage, status and independent safety conditions | Semantic judgments do not override the deterministic delivery decision |
+| Workspace editing | Case identity, version, duplicate/type/boundary checks and audit | Intent understanding and draft generation; human confirmation remains separate |
 
-The main task-query improvement replaced an O(R×J) Run/Job scan with hash-map indexes plus
-short-lived snapshot caches. These numbers are historical local measurements and must not be
-presented as a new experiment or as complete browser response time.
+Python enforces what can be verified deterministically. LLMs interpret natural language but cannot guarantee correct banking semantics or establish formal source authority.
 
----
+## 6. Governed Repair Agent and evidence safety
 
-## 8. AI Assistant and Human Review
+The unified repair agent replaces the former ordinary/extra-repair arrangement. Observation Zero records the initial review state. Gate 1 selects `SKIP_INVESTIGATION`, `INVESTIGATE` or `NEED_HUMAN`; optional bounded ReAct retrieves only permitted evidence. Gate 2 binds permission to the exact repair target and fields. Authorized cases are packed into batches of at most five. One initial repair and at most two feedback repairs are permitted. Rechecks use the same case version, and passed cases are locked against unnecessary repair. Legal rollback is supported; no fourth round is permitted.
 
-The AI Assistant is Run-scoped and Workspace-scoped:
+The main graph includes BANK evidence review where applicable, while an independent BANK safety review and Final Gate remain separate. The Base Requirement and approved clarification supply business authority. AI Enhancement and synthetic risk hints cannot create new bank rules. Formal AC identities, source hashes and case versions remain traceable. Post-hoc candidate references do not establish formal evidence by themselves. Duplicate deletion is blocked when it removes unique Formal AC coverage; unresolved cross-requirement equivalence requires human judgment. `PASS`, `FALSE`, `NEED_HUMAN` and `NOT_RUN` are governance classifications, not real UAT execution results.
 
-- Target Run and Target Case; `All Cases` is supported for whole-Run consultation.
-- Case details come from the current Workspace version, not the stale original row.
-- Target Case / `All Cases` selection is sent with the Run and current Case version.
-- The original Run model, Backend and Generator Prompt stay locked.
-- AI drafts are proposals; they do not edit the workspace before explicit confirmation.
-- Local Reviewer checks a draft; a draft cannot pretend to be a saved modification.
-- Human Added cases are protected from AI modification.
-- Version conflicts reject stale saves.
-- **Current Provenance** is derived from original content vs current content plus effective
-  field-level operations, not from historical edit counts.
-- Human/AI Modified markers disappear when their content effect is no longer present.
-- **Operation-level Undo** restores only the fields of one operation.
-- Later changes to other fields are preserved; same-field conflicts are blocked.
-- Repeated Undo is rejected by the backend and reflected in the UI.
-- Full Before/After, operation identity, source, versions, Undo state and legacy audit records
-  are shown in one Operation Log.
-- `UAT_Final.xlsx` remains immutable; confirmed edits live in the Run workspace/review versions.
+## 7. Runtime reliability and operational controls
 
-Draft governance is deterministic for the parts Python can prove:
+- Run-scoped workspace isolation, worker identity checks and locks.
+- Background execution with Scheduler, Task Centre and stage logs.
+- Per-task Stop, Resume, Stop All, checkpoint restoration and bounded repair budgets.
+- Dynamic batching, adaptive time estimates and persisted generation summaries.
+- Indexed task lookups, process and directory-signature caches to reduce repeated scans.
+- Local one-second UI timing without increasing API polling frequency.
+- Lifecycle filtering that separates temporary Preflight from formal generation history.
+- Chinese/English UI support; business case content is intended to follow the original requirement language.
 
-- **Test Type Preservation:** changing the only Positive/Negative/Boundary Case that carries a
-  Requirement's necessary test objective is blocked. A type change is allowed only when another
-  valid Case still covers the original type and the draft's Scenario/Data/Steps/Expected Result
-  actually support the new type.
-- **Duplicate Case Prevention:** ADD/EDIT/REGENERATE drafts are normalized against other
-  Workspace Cases (Requirement, scenario, preconditions, test data, steps, expected result).
-  Exact duplicates are blocked with the other Case ID; high similarity is shown as a human-review
-  warning, not as proof of semantic duplication.
-- **Evidence-grounded Boundary Testing:** a draft may not invent a business maximum/minimum,
-  count or time limit. The limit must be present in the Base Requirement, approved clarification
-  or a user-confirmed Workspace Requirement Supplement. Ordinary test data (for example a
-  starting balance) is not treated as a business rule.
-- **Workspace Requirement Supplements:** a user-confirmed fact is stored in
-  `uat_chat/requirement_supplements.json`, bound to Run, Requirement and Case, and used only for
-  that Run's later edits. Original Requirements, Enhancement files and generation evidence are
-  never rewritten.
-- **Pre-save Revalidation:** Confirm Save re-reads the current Workspace and repeats the
-  applicable type, duplicate and evidence checks. A blocked draft cannot bypass the checks by
-  calling the save API directly.
-- **User Prompt Audit:** Case Management AI Edit/Regenerate requests record the full user
-  instruction, Case/Requirement, Proposal or result status, blocking reason and operation time
-  even when the model returns no draft or the draft is blocked.
-- **Human Review Remains Separate:** save produces a Workspace candidate in Pending Review;
-  the AI status is Not Re-reviewed unless a valid full semantic review exists. Current
-  Provenance and field-level Undo remain based on actual content.
+Historical local API measurements reported during development were above 180 s for task listing before optimization and approximately 1.1 s cold / 70 ms warm afterward; case loading changed from approximately 26.1 s to 101 ms cold / 59 ms warm; workspace lookup changed from approximately 3.26 s to 8 ms. These are historical local API measurements, not newly reproduced benchmarks or complete browser response times.
 
-Local Reviewer is not the same as the independent AI Reviewer in the generation pipeline.
-Manual/AI workspace modifications are never treated as a new pipeline PASS.
+## 8. AI Assistant and human-in-the-loop editing
 
----
+AI Assistant can target a Run, an individual Case or All Cases. It uses current workspace context and the original Run's model/backend/prompt configuration. ADD, EDIT and REGENERATE produce proposals rather than silently changing the original output. Local review and draft governance inspect the proposal, including test-type preservation, boundary-test content consistency, exact duplicates, high-similarity warnings and business-limit evidence. A blocked proposal may be displayed but must not be saved. Save-time validation checks the current workspace again, together with proposal identity, version and content fingerprint.
 
-## 9. Independent Evaluation and Comparison
+A confirmed user-supplied business fact is stored separately in `uat_chat/requirement_supplements.json` with Run, Requirement, Case and source information. This Workspace Requirement Supplement is not an overwrite of Base, Enhanced or original generation evidence. User confirmation in this research tool is not independent bank authorization. Lightweight Python conflict/relevance checks do not replace business judgment.
 
-Independent Scoring evaluates generated or uploaded cases with a fixed rubric. It is separate
-from the generation model and never regenerates cases.
+A successful AI save remains Human Pending Review and AI Not Re-reviewed unless a valid independent semantic review exists. Local Validator PASS is not a new generation Final Gate PASS. The original `UAT_Final.xlsx` remains protected. Current Provenance is based on effective content changes rather than historical edit counts. Operation-level Undo reverses selected fields, preserves independent later changes, detects same-field conflicts and prevents repeated undo. User instructions, proposal results, before/after values and operations are audited. Human-added cases and stale versions receive existing protection. Real models may still return unsuitable drafts or insufficient evidence; the interface should expose the actual result, not assume every regeneration succeeds.
+
+## 9. Independent scoring
 
 | Dimension | Weight |
 |---|---:|
-| Requirement Alignment | 25 |
-| Test Steps | 20 |
-| Expected Result | 20 |
-| Preconditions and Test Data | 15 |
+| Requirement alignment | 25 |
+| Test steps | 20 |
+| Expected result | 20 |
+| Preconditions and test data | 15 |
 | Traceability | 10 |
-| Clarity and Consistency | 10 |
+| Clarity and consistency | 10 |
 
-AI and human case sets use the same scoring rules. Base-only and approved-clarification
-coverage are reported separately, with a clearly stated shared Requirement/AC denominator.
-Unknown data remains `UNKNOWN` / `N/A`, never zero.
+The scorer evaluates generated or uploaded cases independently of generation. Use the same evaluator, rubric and requirement scope for AI/human comparisons. Model Comparison combines two or three uploaded result groups through deterministic Python calculations; it does not re-score or call an LLM. Different evaluator/rubric settings require a comparability warning. Unknown token or timing data must remain unknown rather than being filled with zero.
 
-Model Comparison now compares **2–3 uploaded result groups** only. Each group supplies its
-`evaluation_results.json` and UAT Final file, with optional usage, timing, plan and evaluation
-metadata. The engine is deterministic Python, calls no LLM and does not re-score. Different
-evaluator models or rubric versions trigger an explicit comparability warning.
+## 10. Offline verification
 
----
+No historical generation or evaluation directories are required for the self-contained tests. Some older integration tests in the original project referenced a historical Run; those references must be migrated to runtime-created test fixtures before claiming that the entire suite is portable. The source tests and synthetic fixtures are retained. Do not provide a real API key when running offline tests.
 
-## 10. Engineering Verification
-
-Verification layers:
-
-- Offline Fake SDK / Fake CLI tests with no external model calls.
-- Production Worker and real LangGraph tests.
-- FastAPI HTTP integration tests.
-- Fault injection and checkpoint recovery.
-- Stop / Resume / Stop All and Run isolation.
-- BANK evidence wiring, Gate 1 / Gate 2 and three-round repair.
-- Duplicate Delete Protection and AC coverage preservation.
-- Preflight recovery and lifecycle filtering.
-- Case operation audit and field-level Undo.
-- Excel compatibility and upload scoring reads.
-- This round's bilingual, task-control, timing and 2–3 group comparison contracts.
-
-Canonical offline runner:
+List the supported test groups:
 
 ```powershell
-.\run_offline_tests.ps1 -List
-.\run_offline_tests.ps1 -File tests/test_governed_repair_core.py
+.\run_offline_tests.ps1 -ListOnly
 ```
 
-Test index: [docs/OFFLINE_TEST_INDEX.md](docs/OFFLINE_TEST_INDEX.md).  
-Acceptance ledger: [docs/OFFLINE_ACCEPTANCE_MASTER.md](docs/OFFLINE_ACCEPTANCE_MASTER.md).
-
-Do not add counts from different test batches into a single “total test” claim. Distinguish
-code implemented, offline tests passed, real-model execution and browser verification.
-Browser interaction remains `BROWSER_NOT_TESTED` unless an isolated browser run is explicitly
-performed.
-
----
-
-## 11. Experimental Results and Limitations
-
-The repository contains multiple historical experiment batches with different dates, models,
-prompts and scoring scopes. They must be read per Run, not merged into one new experiment.
-
-Existing evidence includes:
-
-- Original prompt/model selection experiments.
-- AI vs human case-quality comparisons.
-- Real DeepSeek runs and their Run-scoped artifacts.
-- Requirement and Formal AC coverage.
-- BANK Validator results and Final Gate status.
-- Token and timing observations.
-
-Limitations:
-
-- A score such as `98.64`, Python Quality `100`, and a Final Gate PASS are different metrics.
-- The independent score is not a business acceptance certificate.
-- Human effort estimates from external research are not paired measurements.
-- Historical runs may contain only single-language reasons or incomplete field-level audit.
-- Browser behavior is not fully automated in this environment.
-- Real banking production certification, load testing and model-risk approval are out of scope.
-
----
-
-## 12. Installation and Usage
-
-### Requirements
-
-- Windows 10/11 with PowerShell 5.1+ (the current local setup).
-- Python 3.12 with the project `.venv`.
-- Node.js 18+ and npm for the React build.
-
-### Install
+Recommended targeted checks:
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m pip install -r requirements_v2.txt
+.\run_offline_tests.ps1 -File tests/test_governed_repair_core.py
+.\run_offline_tests.ps1 -File tests/test_bank_validator_repair_wiring.py
+.\run_offline_tests.ps1 -File tests_v2/test_draft_governance.py
+.\run_offline_tests.ps1 -File tests_v2/test_ai_case_operations.py
+.\run_offline_tests.ps1 -File tests_v2/test_preflight_retry_recovery.py
+.\run_offline_tests.ps1 -File tests_v2/test_final_ui_api_contracts.py
+.\run_offline_tests.ps1 -File tests/test_scoring_worker_offline.py
+```
+
+The offline runner executes unittest discovery with `UAT_OFFLINE_TESTS=1`. Before discovery it materializes small synthetic Run fixtures from the retained two-requirement document when the excluded historical archives are absent. If invoking `python -m unittest` directly on a clean clone, run `python tests/prepare_offline_fixtures.py` first. Fake SDK/CLI tests exercise real worker and graph paths where their fixtures are available. Consult [the test index](docs/OFFLINE_TEST_INDEX.md), [acceptance ledger](docs/OFFLINE_ACCEPTANCE_MASTER.md) and [production path parity notes](docs/PRODUCTION_TEST_PATH_PARITY.md) for the scope of historical verification. Their recorded results are not a new clean-clone test run. Do not combine overlapping test counts or treat a Fake LLM pass as a real-model or browser acceptance test. Browser E2E and complete fresh-machine verification remain separate work.
+
+For frontend checks:
+
+```powershell
 cd frontend
-npm install --no-audit --no-fund --ignore-scripts
+npm run typecheck
 npm run build
 cd ..
 ```
 
-### Configure
-
-Create `.env` locally; never commit or display real secrets.
-
-```dotenv
-DEEPSEEK_API_KEY=<your-key>
-GINKA_API_KEY=<optional-gateway-key>
-```
-
-Model, Backend and Prompt selection are made in the UI and frozen into the Run. Demo mode uses
-the existing synthetic fixture and calls no model.
-
-### Start V2
-
-```powershell
-.\start_v2.ps1 -Install   # first run: dependencies + frontend build
-.\start_v2.ps1            # normal local service
-```
-
-- V2 UI: `http://127.0.0.1:8765`
-- API docs: `http://127.0.0.1:8765/api/docs`
-- Vite development: `.\start_v2.ps1 -Dev` (`5173`, proxy to `8765`)
-- Legacy Streamlit: `.\start_v2.ps1 -WithStreamlit` (port `8501`)
-
-Typical workflow: upload → Preflight → answer mandatory/optional questions → start generation
-→ monitor Task Centre → Stop/Resume if needed → inspect History/Quality → open Case Management
-or AI Assistant → save review versions → optionally run Independent Scoring / Model Comparison.
-
-The Demo Run uses the existing `demo_fixture` path. It consumes no real model token and is
-marked `demo_mode`; it is not a real experiment.
-
----
-
-## 13. Project Structure and Troubleshooting
+## 11. Repository layout and local outputs
 
 ```text
-frontend/src/pages/       Workbench, Tasks, History, Cases, Assistant,
-                          Quality, Monitor, Settings, Comparison, CaseScoring
-frontend/src/components/  AppLayout, ChatPanel, QualityScoringUploads,
-                          SectionCard, StatusTag, JsonBlock
-api/routers/              tasks, runs, cases, chat, quality, scoring, system, ...
-uat_services/             scheduler, task_context, pipeline launch, case stores,
-                          history, task lifecycle, scoring uploads
-src/graph/uat_workflow.py Generation graph and governed repair orchestration
-bank_uat/                 evidence, Formal AC, clarifications, validators, gates
-src/uat_chat/             assistant, proposals, memory, intent, operation semantics
-tests/                    offline and real-Worker tests
-tests_v2/                 isolated API/UI contracts and task lifecycle tests
-data/output/runs/         Run-scoped artifacts
-start_v2.ps1              local launcher
+api/                         FastAPI application and routes
+frontend/                    React source, npm lockfile and optional built assets
+src/                         Model access, graph, export, scoring and AI Assistant
+bank_uat/                    Banking evidence, tools, validation and repair
+uat_services/                Runtime and Workspace services
+.codebuddy/skills/           Agent Skills
+bank_v1_tests/               Banking tests
+tests/                      Offline and integration tests
+tests_v2/                   V2 API and contract tests
+examples/                    Small synthetic engineering examples
+data/input/                  Two-requirement input and human reference workbook
+data/output/                 Local generation outputs (not committed)
+data/evaluation/             Local scoring outputs (not committed)
+data/comparison/             Local comparison outputs (not committed)
+test_artifacts/             Local test outputs (not committed)
 ```
 
-Troubleshooting entry points:
+The application recreates runtime directories as needed. The submission does not ship local API keys, virtual environments, historical run outputs or uploaded-file caches. Keep synthetic code fixtures and input samples separate from private runtime data.
 
-| Symptom | First location |
+## 12. Troubleshooting and limitations
+
+| Problem | First action |
 |---|---|
-| Requirement parse / identity issue | `src/requirements/`, `bank_uat/formal_evidence.py` |
-| Preflight gap or clarification issue | `bank_uat/gap_analyzer.py`, `bank_uat/clarifications.py`, `uat_services/clarification.py` |
-| Generator / batch failure | `src/graph/uat_workflow.py`, `generation_batches/` |
-| Reviewer issue | `reviewer_batches/`, `bank_uat/reviewer*`, `repair_loop/` |
-| BANK evidence failure | `bank_v1/case_evidence.json`, `bank_uat/evidence*` |
-| Repair authorization | `bank_uat/governed_repair.py`, `repair_loop/issue_controller` |
-| Stop / Resume / checkpoint | `uat_services/scheduler.py`, `pipeline_launch.py`, Run checkpoint files |
-| History statistics | `uat_services/run_index.py`, `run_summary.py` |
-| Case Undo / provenance | `uat_services/case_meta.py`, `case_operations.py`, `api/routers/cases.py` |
-| Scoring upload read | `uat_services/scoring_uploads.py`, `case_store.py` |
-| API/frontend slowness | `api/routers/tasks.py`, `run_index.py`, Vite build |
+| Python dependency or startup error | Confirm Python 3.12 and install all three requirements files in `.venv` |
+| Frontend missing or stale | Run `npm ci` and `npm run build`, then restart V2 and refresh the browser |
+| Authentication or model error | Verify the provider key and model access; inspect the model registry; never disclose keys |
+| Preflight does not allow generation | Inspect unresolved mandatory questions and submit valid business answers |
+| Draft cannot be saved | Inspect evidence/governance reasons; do not bypass validation or invent facts |
+| Final Gate requires review | Inspect evidence and open gaps; candidate coverage does not imply approval |
+| Offline test references an old Run | Use a runtime-created fixture; do not restore a whole historical output directory to Git |
+| PDF parser unavailable | PDF support is optional; install `PyMuPDF` separately (`pip install PyMuPDF`) only if PDF uploads are needed |
 
-### Core design principle
+The Windows launch and process-control path is the supported reproduction environment. Cross-platform execution, exact Python environment locking, real browser E2E and every legacy integration test have not been certified in this streamlined checkout. Production security, load testing, access-control certification and independent model-risk approval are out of scope. Real model outputs may vary, and scoring is not a substitute for human UAT.
 
-> **LLMs are responsible for semantic understanding, reasoning, generation and repair, while
-> Python enforces deterministic validation, evidence authority, authorization, state
-> transitions, operational boundaries and final delivery decisions.**
-
-This is deliberate layered safety control. It does not rely on a single prompt to guarantee
-banking correctness.
+**Design principle:** LLMs handle semantic understanding, generation and repair suggestions; Python enforces evidence boundaries, authorization, version integrity, state transitions and delivery controls; humans retain business confirmation and review authority.

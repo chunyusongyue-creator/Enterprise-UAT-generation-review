@@ -1,74 +1,48 @@
-# Bank AI UAT V2 · 中文快速入口
+# Bank AI UAT V2 — Examiner Quick Start
 
-正式项目说明、完整架构、Agent 能力、验证矩阵、实验限制与故障排查以根目录
-[README.md](README.md) 为准。本文件只保留中文快速启动与常用入口，避免与主 README
-重复维护两套架构说明。
+The full English project description, architecture, validation matrix, reproduction instructions and limitations are in [README.md](README.md). This page is a short V2 launch guide.
 
-## 1. 项目定位
+## Install and launch (Windows)
 
-Bank AI UAT V2 是银行业务需求到 UAT 测试案例的本地研究/验收平台：
-
-- Python 负责需求身份、结构、证据权威、授权边界、状态转换与最终交付判断。
-- LLM 负责语义理解、生成、审核与修复建议，但不能自行授权或伪造证据。
-- 生成主流程、Case 工作区修改、独立评分与 Model Comparison 相互分离。
-- 原始 `UAT_Final.xlsx` 不可覆盖；所有人工/AI 修改进入 Run 级 Workspace。
-
-## 2. 启动
+Use Python 3.12, Node.js 18+ and PowerShell in the repository root.
 
 ```powershell
-# 首次安装：Python 依赖 + 前端依赖 + 构建
-.\start_v2.ps1 -Install
-
-# 日常启动
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt -r requirements_v2.txt -r requirements_bank_v1.txt
+cd frontend
+npm ci --no-audit --no-fund --ignore-scripts
+npm run build
+cd ..
 .\start_v2.ps1
 ```
 
-- V2 网页：`http://127.0.0.1:8765`
-- API 文档：`http://127.0.0.1:8765/api/docs`
-- 前端开发模式：`.\start_v2.ps1 -Dev`（Vite `5173`，代理到 `8765`）
-- 旧 Streamlit：`.\start_v2.ps1 -WithStreamlit`（`8501`）
+- Web interface: http://127.0.0.1:8765
+- API documentation: http://127.0.0.1:8765/api/docs
+- Legacy interface (optional): ` .\start_v2.ps1 -WithStreamlit` (port 8501).
 
-环境变量只放在本地 `.env`，不要提交真实 Key：
+Demo mode needs no API key. For real generation or scoring, copy `.env.example` to `.env` and supply your own provider credential. Do not publish the resulting `.env` file.
 
-```dotenv
-DEEPSEEK_API_KEY=<your-key>
-GINKA_API_KEY=<optional-gateway-key>
-```
+## Reproduction input
 
-## 3. 使用流程
+Use the English `data/input/复杂requirement/AI_UAT_2_Complex_Requirements.docx` and the associated human reference `data/input/复杂requirement/AI_UAT_2_人工手写案例.xlsx`. Their original paths are retained. Historical generation, evaluation and comparison artifacts are excluded from the submission; generate them locally.
 
-1. Workbench 上传需求并运行 Preflight。
-2. 填写 Mandatory 问题；Optional 风险问题按需填写。
-3. 提交澄清并确认后，点击 Start Generation。
-4. Task Centre 查看进度、Stop/Resume；Resume 使用原 Run 和已有 Checkpoint。
-5. History / Quality 查看 Final Gate、Coverage、Reviewer、BANK Evidence。
-6. Case Management 人工修改、版本保存与整体版本回滚。
-7. AI Assistant 选择 Target Run / Target Case 或 All Cases，确认 AI 草稿后保存。
-8. Operation Log 查看完整 Before/After、来源、版本和单次 Undo。
-9. AI 草稿保存前执行 Test Type 覆盖、重复 Case、业务边界证据与补充事实复核。
-10. Case Scoring 对上传结果做独立评分。
-11. Model Comparison 上传 2–3 组结果做确定性比较，不调用 LLM。
+1. Upload the English document in Workbench, select Real / Direct API / H2 and the desired BANK_V1/ReAct settings.
+2. Run Preflight, answer relevant mandatory questions, and optionally clarify defined business facts.
+3. Start generation and inspect Task Centre, History and Quality.
+4. Download the original Excel. Use Case Management and AI Assistant for workspace review and proposal-based editing.
+5. Score AI and human case sets using the same requirement JSON and evaluator, then upload the two result groups to Model Comparison.
 
-Demo 使用现有合成数据路径：不调用真实模型、不消耗真实 Token，并明确标记
-`demo_mode`，不代表真实实验结果。
+For details, including example clarification answers and evidence/repair boundaries, see the main README.
 
-## 4. 测试
+## Offline tests
 
 ```powershell
-.\run_offline_tests.ps1 -List
+.\run_offline_tests.ps1 -ListOnly
 .\run_offline_tests.ps1 -File tests/test_governed_repair_core.py
+.\run_offline_tests.ps1 -File tests_v2/test_draft_governance.py
 ```
 
-测试索引：[docs/OFFLINE_TEST_INDEX.md](docs/OFFLINE_TEST_INDEX.md)  
-统一验收台账：[docs/OFFLINE_ACCEPTANCE_MASTER.md](docs/OFFLINE_ACCEPTANCE_MASTER.md)
+See [test index](docs/OFFLINE_TEST_INDEX.md) and [acceptance ledger](docs/OFFLINE_ACCEPTANCE_MASTER.md). Existing tests use synthetic data and fake model services where supported. Legacy tests that referenced historical runs need runtime fixtures rather than committed historical outputs. A fresh-checkout test pass must be established by actual execution; old PASS records are not proof of a new run.
 
-离线测试使用 Fake SDK/CLI；真实模型与浏览器验收需单独标记，不能把离线 PASS 当作生产
-认证。
-
-## 5. 重要边界
-
-- 银行生产认证、并发容量、密钥管理、模型风险审批不在本项目范围。
-- 历史实验来自不同日期、模型、Prompt 与评分口径，不能拼接成一次新实验。
-- `98.64` 独立评分、Python Quality `100` 与 Final Gate PASS 是不同指标。
-- 未执行浏览器自动化的行为应标记 `BROWSER_NOT_TESTED`。
-- 详细架构与核心技术说明请阅读 [README.md](README.md)。
+Demo, offline engineering tests, real-model experiments and real bank acceptance are separate verification levels. The platform is a local research prototype, not a certified production banking system.

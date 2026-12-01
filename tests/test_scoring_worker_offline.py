@@ -149,8 +149,24 @@ class ManualExcelScoringReadTests(unittest.TestCase):
         self.assertTrue(rows[0]["Test Data"])
 
     def test_internal_final_and_multi_blank_sheets(self):
-        _, internal = case_store.read_workbook(
-            ROOT / "data/output/runs/f06ae7d591914bf9b31a40b2885a05e0/UAT_Final.xlsx")
+        internal_rows = [{
+            "Test Case ID": f"AI-TC-{index:03d}",
+            "Requirement ID": "REQ-001",
+            "Scenario": f"Synthetic scoring fixture {index}",
+            "Preconditions": "P", "Test Data": "D", "Test Steps": "Steps",
+            "Expected Result": "Expected",
+        } for index in range(1, 12)]
+        workbook = Workbook()
+        sheet = workbook.active
+        sheet.title = "UAT Test Cases"
+        headers = list(internal_rows[0])
+        sheet.append(headers)
+        for row in internal_rows:
+            sheet.append([row.get(name) for name in headers])
+        from io import BytesIO
+        buffer = BytesIO()
+        workbook.save(buffer)
+        headers, internal = case_store.read_workbook(buffer.getvalue())
         self.assertEqual(len(internal), 11)
         workbook = Workbook()
         workbook.active.title = "Coverage Summary"

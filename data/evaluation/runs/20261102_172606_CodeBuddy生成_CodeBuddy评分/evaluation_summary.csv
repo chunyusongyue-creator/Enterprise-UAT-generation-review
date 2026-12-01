@@ -1,4 +1,0 @@
-﻿Case ID,Requirement ID,Requirement Match,Total Score,Max Score,Percentage,Gap Type,Status,Not Scored Reason,Requirement Alignment and Scenario Coverage,Test Steps Quality,Expected Result Quality,Preconditions and Test Data,Traceability,Clarity and Consistency
-TC-TRANSFER-004,REQ-001,matched,80.0,100.0,80.0,VALID,SCORED,,21.0/25.0,14.0/20.0,14.0/20.0,12.0/15.0,10.0/10.0,9.0/10.0
-TC-TXN-003,REQ-002,matched,86.0,100.0,86.0,VALID,SCORED,,23.0/25.0,16.0/20.0,16.0/20.0,12.0/15.0,10.0/10.0,9.0/10.0
-TC-TXN-005,REQ-002,matched,61.0,100.0,61.0,VALID,SCORED,,15.0/25.0,13.0/20.0,11.0/20.0,9.0/15.0,7.0/10.0,6.0/10.0

@@ -150,6 +150,8 @@ class AcIdentityTests(unittest.TestCase):
 
     def test_09_historical_latest_run_is_aligned(self):
         run = Path("data/output/runs/20261109_132514")
+        if not run.is_dir():
+            self.skipTest("Historical Run 20261109_132514 is not distributed")
         base_path = run / "Requirements_Base.json"
         enhanced_path = run / "Requirements_Enhanced.json"
         if not (base_path.is_file() and enhanced_path.is_file()):

@@ -175,6 +175,8 @@ class PreflightStatsTests(unittest.TestCase):
                       by_name["Preflight 阻断性 Gap"]["meaning"])
 
     def test_03_historical_run_stays_unclassified_and_unmodified(self):
+        if not OLD_RUN.is_dir():
+            self.skipTest("Historical Run 20261109_132514 is not distributed")
         before = (OLD_RUN / "bank_v1" / "preflight_clarifications.json").stat().st_mtime_ns
         snapshot = self.ns["_uat_preflight_snapshot"](OLD_RUN)
         after = (OLD_RUN / "bank_v1" / "preflight_clarifications.json").stat().st_mtime_ns

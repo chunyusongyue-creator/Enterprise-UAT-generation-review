@@ -1,4 +1,0 @@
-﻿No.,Case ID,Source Requirement ID,Requirement ID,Requirement Match,Gap Type,Scoring Eligibility,Scoreable Requirement ID,Supporting Requirement ID,Full Gap Requirement ID,Missing Requirement ID,Title
-1,TC-TRANSFER-004,,REQ-001,Matched,VALID,Eligible,REQ-001,,,,"Failed External Transfer After Debit Is Reversed (US-TRANSFER-002, AC4)"
-2,TC-TXN-003,,REQ-002,Matched,VALID,Eligible,REQ-002,,,,"Reversed Transaction Restores Wallet Balance (US-TXN-002, AC1–AC3)"
-3,TC-TXN-005,,REQ-002,Matched,VALID,Eligible,REQ-002,,,,Reversal and Refund Are Linked to Original Transaction (US-TXN-002 and US-TXN-003; REQ-002 AC3 is the applicable objective)

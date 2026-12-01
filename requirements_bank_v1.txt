@@ -1,4 +1,4 @@
-# Core library is Python standard library only.
-# Optional: needed only for --react in the EXISTING UAT project
-openai>=1.0.0
-# Your original Direct API client already uses jsonschema.
+# BANK_V1 uses the Python standard library and the existing model adapter.
+# Install together with requirements.txt for real ReAct and validation.
+openai==3.46.0
+jsonschema==4.26.0

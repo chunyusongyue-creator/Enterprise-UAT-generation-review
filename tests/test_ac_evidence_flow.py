@@ -109,6 +109,7 @@ class AcEvidenceGateTests(unittest.TestCase):
                              f"marker {marker!r} not matched")
 
 
+@unittest.skipUnless(RUN.is_dir(), "Historical Run 20261109_071628 is not distributed")
 class RealRunSnapshotTests(unittest.TestCase):
     """Recompute the real Run without writing anything."""
 

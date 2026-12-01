@@ -52,6 +52,7 @@ def _run_payload():
     return {"requirements": payload}
 
 
+@unittest.skipUnless(RUN.is_dir(), "Historical Run 20261109_060859 is not distributed")
 class ClarificationDisplayTests(unittest.TestCase):
     def test_01_six_questions_map_to_real_answers(self):
         from bank_uat.clarifications import (
@@ -148,6 +149,7 @@ class ClarificationDisplayTests(unittest.TestCase):
         self.assertIn("'reason'", body)
 
 
+@unittest.skipUnless(RUN.is_dir(), "Historical Run 20261109_060859 is not distributed")
 class PlannerBudgetTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

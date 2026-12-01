@@ -20,6 +20,7 @@ COLS = {'case_id': 'Test Case ID', 'requirement_id': 'Requirement ID',
         'priority': 'Priority', 'review_status': 'Review Status'}
 
 
+@unittest.skipUnless(SOURCE.is_dir(), "Historical Run 20261121_011654 is not distributed")
 class StreamlitChatCallbackTest(unittest.TestCase):
     def setUp(self):
         shutil.rmtree(RUN, ignore_errors=True)

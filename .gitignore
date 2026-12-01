@@ -1,24 +1,22 @@
-﻿
-# API keys and credentials
+# Secrets and machine-local configuration
 .env
 .env.*
 !.env.example
 *.pem
 *.key
+.codebuddy/settings.local.json
 
 # Python environments and caches
 .venv/
 .venv-browser/
 venv/
 __pycache__/
-*.pyc
+*.py[cod]
 .pytest_cache/
 
-# IDE
+# Editors and temporary files
 .idea/
 .vscode/
-
-# Temporary files
 .tmp*/
 .pw_tmp/
 .v2_test_tmp/
@@ -28,36 +26,43 @@ pip-build-tracker-*/
 pip-ephem-wheel-cache-*/
 pip-install-*/
 torchinductor_*/
+.npm-cache/
 *.tmp
 *.log
 
-# Frontend dependencies
+# Frontend dependencies (keep source, package-lock.json, and built dist)
 node_modules/
 
-# Runtime outputs
-data/output/
-results/
-test_artifacts/
+# Runtime outputs: never commit generated cases, evaluation or comparison history
+/data/output/
+/data/evaluation/
+/data/comparison/
+/results/
+/test_artifacts/
+/tests/browser/artifacts/
 
-# Historical backups
+# Keep only the two-requirement English input and its human reference workbook.
+# Use a file whitelist while allowing the original input folder to remain.
+/data/input/**
+!/data/input/复杂requirement/
+!/data/input/复杂requirement/AI_UAT_2_Complex_Requirements.docx
+!/data/input/复杂requirement/AI_UAT_2_人工手写案例.xlsx
+
+# Old backups and development notes
 _backup*/
 V1_FINAL_BACKUP*/
 *备份.py
 工业项目20261119prompt/
 用harness后出现的问题和解决方法/
-
-# Historical README files
 README_替换说明*
 README_使用说明*
 README_语义判断*
-
-# Local development notes
 _prompts_a*
 diag.txt
 headings.txt
 audit_batch_capacity_report.json
+/src/graph.zip
 
-# OS files
+# Operating system files
 .DS_Store
 Thumbs.db
-

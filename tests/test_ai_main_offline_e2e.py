@@ -20,8 +20,8 @@ from openpyxl import load_workbook
 
 ROOT = Path(__file__).resolve().parent.parent
 LAUNCHER = ROOT / "tests" / "offline_ai_main_runner.py"
-FIXTURE = (ROOT / "data/input/Guru99 Bank manual testing/"
-           "modefied data 10+15/（10）Guru99_Requirements.docx")
+FIXTURE = (ROOT / "data/input/复杂requirement/"
+           "AI_UAT_2_Complex_Requirements.docx")
 
 
 class AiMainOfflineE2ETests(unittest.TestCase):
