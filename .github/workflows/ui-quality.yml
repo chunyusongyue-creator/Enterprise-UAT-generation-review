@@ -1,4 +1,4 @@
-name: UI Quality
+﻿name: UI Quality
 
 on:
   push:
@@ -22,7 +22,7 @@ jobs:
         run: python -m tools.check_ui_i18n
       - name: Static + state tests
         run: |
-          pytest -q \
+          python -m pytest -q \
             tests/test_ui_i18n_contract.py \
             tests/test_ui_state_contract.py \
             tests/test_ui_i18n_full_audit.py \
@@ -30,7 +30,7 @@ jobs:
             tests/test_ui_history_language_consistency.py \
             tests/test_ui_history_visibility.py
       - name: Streamlit AppTest render
-        run: pytest -q tests/test_ui_language_parity.py
+        run: python -m pytest -q tests/test_ui_language_parity.py
 
   browser-e2e:
     name: Browser E2E (Playwright + Chromium)
@@ -61,9 +61,10 @@ jobs:
           UAT_BROWSER_OUT: tests/browser/artifacts
           UAT_BROWSER_HEADLESS: "1"
           UAT_BROWSER_CHANNEL: chromium
-        run: pytest -q tests/browser -v -s
+        run: python -m pytest -q tests/browser -v -s
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: browser-artifacts
           path: tests/browser/artifacts
+
