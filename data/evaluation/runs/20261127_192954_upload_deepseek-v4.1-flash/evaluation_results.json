@@ -1,0 +1,661 @@
+[
+  {
+    "case_id": "AI-TC-001",
+    "requirement_ids": [
+      "REQ-001"
+    ],
+    "requirement_match": "MATCHED",
+    "total_score": 100.0,
+    "max_score": 100.0,
+    "percentage": 100.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 25.0,
+        "max_score": 25.0,
+        "reason": "Directly matches REQ-001 acceptance criterion 1: it verifies creation of an external transfer transaction when the sender has sufficient balance, using the submitted amount and approved recipient."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 20.0,
+        "max_score": 20.0,
+        "reason": "The steps record the pre-test balance, initiate the external transfer, and inspect the created transaction for amount and recipient, yielding a clear and executable observation point."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 20.0,
+        "max_score": 20.0,
+        "reason": "The PASS/FAIL condition directly verifies that a transfer transaction exists and corresponds to the submitted amount and recipient, which is exactly what AC1 requires."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 15.0,
+        "max_score": 15.0,
+        "reason": "Sufficient sender balance is independently verified, an approved recipient fixture is defined, and the provider fixture is confirmed; the setup is reproducible and isolated."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Primary requirement REQ-001 is correctly identified and the objective maps unambiguously to AC1."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "The scenario, data, steps and expected result are internally consistent and understandable, with no unresolved placeholders that block execution."
+      }
+    ],
+    "strengths": [
+      "Directly tests external transfer transaction creation with explicit amount and recipient verification.",
+      "Records the pre-test balance and uses independently verified sufficient balance, making the setup controlled.",
+      "Provides a clear binary FAIL condition for missing or mismatched transaction records."
+    ],
+    "weaknesses": [],
+    "recommendations": [
+      "Proceed as written and retain the pre-test balance plus created transaction details as execution evidence."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.2.1"
+  },
+  {
+    "case_id": "AI-TC-002",
+    "requirement_ids": [
+      "REQ-001"
+    ],
+    "requirement_match": "MATCHED",
+    "total_score": 100.0,
+    "max_score": 100.0,
+    "percentage": 100.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 25.0,
+        "max_score": 25.0,
+        "reason": "Directly matches REQ-001 acceptance criterion 2 by testing that a provider success confirmation results in the transfer status being exactly SUCCESSFUL."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 20.0,
+        "max_score": 20.0,
+        "reason": "The steps initiate the transfer, allow the verified provider success confirmation to process, and inspect the transaction status, which fully exercises the claimed condition."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 20.0,
+        "max_score": 20.0,
+        "reason": "The expected result checks the exact requirement-supported status SUCCESSFUL after provider success and clearly defines failure for any other status."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 15.0,
+        "max_score": 15.0,
+        "reason": "Sufficient balance is independently verified and the provider fixture is confirmed to return success; the recipient and transfer amount are specified."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Primary requirement REQ-001 is correctly identified and the scenario traces directly to acceptance criterion 2."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Scenario, test data, steps and expected result consistently describe the provider-success path with no contradictions."
+      }
+    ],
+    "strengths": [
+      "Directly verifies the requirement-defined SUCCESSFUL status after provider confirmation.",
+      "Uses a verified provider success fixture and records the exact observed status.",
+      "Expected result is unambiguous and observable."
+    ],
+    "weaknesses": [],
+    "recommendations": [
+      "Proceed as written and retain the provider confirmation and exact transaction status as evidence."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.2.1"
+  },
+  {
+    "case_id": "AI-TC-003",
+    "requirement_ids": [
+      "REQ-001"
+    ],
+    "requirement_match": "MATCHED",
+    "total_score": 100.0,
+    "max_score": 100.0,
+    "percentage": 100.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 25.0,
+        "max_score": 25.0,
+        "reason": "Directly matches REQ-001 acceptance criterion 5 by testing that the transaction remains PENDING while provider confirmation is delayed."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 20.0,
+        "max_score": 20.0,
+        "reason": "The steps initiate the transfer and inspect the status multiple times while provider confirmation is withheld, properly exercising the pending-state condition."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 20.0,
+        "max_score": 20.0,
+        "reason": "The expected result requires PENDING on each inspection before provider confirmation and defines failure if the status changes prematurely, exactly matching AC5."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 15.0,
+        "max_score": 15.0,
+        "reason": "Sufficient balance and a provider fixture withholding confirmation during an agreed observation window are specified; no unsupported delay threshold is imposed."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Primary requirement REQ-001 is correctly identified and the objective maps directly to acceptance criterion 5."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "The delay condition and repeated observations are stated consistently, with no internal contradiction or ambiguous target."
+      }
+    ],
+    "strengths": [
+      "Directly tests the delayed-provider-confirmation path without inventing a threshold.",
+      "Uses repeated status observations to distinguish PENDING from premature success or failure.",
+      "Preconditions explicitly ensure confirmation is withheld during the observation window."
+    ],
+    "weaknesses": [],
+    "recommendations": [
+      "Proceed as written and record each inspection timestamp and exact status during the agreed observation window."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.2.1"
+  },
+  {
+    "case_id": "AI-TC-004",
+    "requirement_ids": [
+      "REQ-001"
+    ],
+    "requirement_match": "MATCHED",
+    "total_score": 92.0,
+    "max_score": 100.0,
+    "percentage": 92.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 22.0,
+        "max_score": 25.0,
+        "reason": "The core scenario matches REQ-001 acceptance criterion 7 by testing customer notification after a successful transfer, but it adds a mandatory two-channel requirement for SMS and App push that AC7 does not state."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 20.0,
+        "max_score": 20.0,
+        "reason": "The steps initiate the transfer, confirm SUCCESSFUL status, and check both the registered mobile number and App push device, producing clear notification observations."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 15.0,
+        "max_score": 20.0,
+        "reason": "The core notification outcome is requirement-supported, but PASS requires both SMS and App push; AC7 only requires a transaction notification, so a valid notification on one channel would incorrectly fail."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 15.0,
+        "max_score": 15.0,
+        "reason": "Sufficient balance, provider success fixture, registered mobile number and push-enabled device are explicitly established; setup for the case's claimed two-channel check is reproducible."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Primary requirement REQ-001 is correctly identified and the scenario traces to acceptance criterion 7."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "The scenario, data, steps and expected result consistently state that both channels are required; no internal ambiguity prevents execution."
+      }
+    ],
+    "strengths": [
+      "Exercises success-triggered customer notification after confirming the transaction reaches SUCCESSFUL.",
+      "Provides concrete observation points for both SMS and App push.",
+      "Preconditions clearly establish the recipient and notification-enabled devices."
+    ],
+    "weaknesses": [
+      "REQ-001 AC7 only requires a transaction notification, not that both SMS and App push must be delivered.",
+      "The PASS/FAIL condition makes the unsupported two-channel behavior mandatory, which could cause a compliant one-channel notification implementation to fail."
+    ],
+    "recommendations": [
+      "Confirm source or approved design evidence that both SMS and App push are required before retaining the two-channel PASS condition.",
+      "Otherwise revise the expected result to require a transaction notification on at least one supported channel and record the actual channel(s) delivered."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.2.1"
+  },
+  {
+    "case_id": "AI-TC-005",
+    "requirement_ids": [
+      "REQ-001"
+    ],
+    "requirement_match": "MATCHED",
+    "total_score": 100.0,
+    "max_score": 100.0,
+    "percentage": 100.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 25.0,
+        "max_score": 25.0,
+        "reason": "Directly matches REQ-001 acceptance criterion 3 by testing provider failure before debit and verifying the wallet balance does not reduce."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 20.0,
+        "max_score": 20.0,
+        "reason": "The steps record the starting balance, initiate the transfer, process the verified pre-debit provider failure, and re-read the balance for a clear comparison."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 20.0,
+        "max_score": 20.0,
+        "reason": "The expected result requires the post-failure balance to equal the recorded pre-transfer balance, directly matching AC3 and allowing no unsupported downstream assertions."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 15.0,
+        "max_score": 15.0,
+        "reason": "The balance is independently recorded and the provider fixture is confirmed to fail before debit; the transfer amount and recipient are specified."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Primary requirement REQ-001 is correctly identified and the objective maps directly to acceptance criterion 3."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "The pre-debit failure condition, balance recording and expected unchanged balance are internally consistent and unambiguous."
+      }
+    ],
+    "strengths": [
+      "Directly verifies that a pre-debit provider failure leaves the wallet balance unchanged.",
+      "Records the exact before-and-after balances, making the outcome objectively checkable.",
+      "Preconditions isolate the provider failure condition from unrelated causes."
+    ],
+    "weaknesses": [],
+    "recommendations": [
+      "Proceed as written and retain the recorded before-and-after balances as evidence."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.2.1"
+  },
+  {
+    "case_id": "AI-TC-006",
+    "requirement_ids": [
+      "REQ-001"
+    ],
+    "requirement_match": "MATCHED",
+    "total_score": 100.0,
+    "max_score": 100.0,
+    "percentage": 100.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 25.0,
+        "max_score": 25.0,
+        "reason": "Directly matches REQ-001 acceptance criterion 4 by testing a debit followed by provider failure and verifying the debit is reversed through restored wallet balance."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 20.0,
+        "max_score": 20.0,
+        "reason": "The steps record the starting balance, confirm the debit was applied, process the verified provider failure, and re-read the balance, exercising the required sequence."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 20.0,
+        "max_score": 20.0,
+        "reason": "The expected result requires the balance to return to the pre-transfer amount after the verified post-debit failure, which is the observable requirement-supported reversal outcome."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 15.0,
+        "max_score": 15.0,
+        "reason": "The provider fixture is confirmed to accept first and then fail, the environment can confirm the debit, and the starting balance is recorded."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Primary requirement REQ-001 is correctly identified and the scenario traces directly to acceptance criterion 4."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "The sequence of debit applied, later failure, and reversal is clearly and consistently described."
+      }
+    ],
+    "strengths": [
+      "Tests the important post-debit failure sequence rather than only a pre-debit failure.",
+      "Confirms the debit is actually applied before triggering failure.",
+      "Expected result is observable through restoration of the recorded wallet balance."
+    ],
+    "weaknesses": [],
+    "recommendations": [
+      "Proceed as written and retain evidence that the debit occurred before failure and the balance returned afterward."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.2.1"
+  },
+  {
+    "case_id": "AI-TC-007",
+    "requirement_ids": [
+      "REQ-001"
+    ],
+    "requirement_match": "MATCHED",
+    "total_score": 100.0,
+    "max_score": 100.0,
+    "percentage": 100.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 25.0,
+        "max_score": 25.0,
+        "reason": "Directly matches REQ-001 acceptance criterion 6 by testing duplicate submission of the same transfer and verifying the sender is not debited twice."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 20.0,
+        "max_score": 20.0,
+        "reason": "The steps record the starting balance, submit the transfer, submit the identical request again, and inspect both the balance and debit entries for a checkable result."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 20.0,
+        "max_score": 20.0,
+        "reason": "The expected result requires the balance to reduce by 100.00 only once and only one debit to be recorded, directly matching AC6."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 15.0,
+        "max_score": 15.0,
+        "reason": "The balance is recorded with at least 200.00 to make a double debit observable, and the duplicate submission method is confirmed with environment support."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Primary requirement REQ-001 is correctly identified and the objective maps directly to acceptance criterion 6."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "The duplicate request is explicitly defined as the identical sender, recipient and amount; the expected single debit is clear."
+      }
+    ],
+    "strengths": [
+      "Explicitly defines the duplicate request and the balance needed to detect double debit.",
+      "Checks both wallet balance and debit entries for a robust duplicate-debit observation.",
+      "Directly targets the requirement's duplicate-debit prevention rule."
+    ],
+    "weaknesses": [],
+    "recommendations": [
+      "Proceed as written and retain evidence of both submissions, the final balance, and the debit-entry count."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.2.1"
+  },
+  {
+    "case_id": "AI-TC-008",
+    "requirement_ids": [
+      "REQ-002"
+    ],
+    "requirement_match": "MATCHED",
+    "total_score": 100.0,
+    "max_score": 100.0,
+    "percentage": 100.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 25.0,
+        "max_score": 25.0,
+        "reason": "Directly matches REQ-002 acceptance criteria 1 and 2 by testing that a failed debited transaction is reversed and the wallet balance returns to the correct amount."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 20.0,
+        "max_score": 20.0,
+        "reason": "The steps record the starting balance, confirm the debit, process the verified provider failure, and re-read the balance to verify reversal."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 20.0,
+        "max_score": 20.0,
+        "reason": "The expected result requires the debit to be reversed and the balance to equal the pre-transfer amount, directly matching the requirement-supported reversal outcome."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 15.0,
+        "max_score": 15.0,
+        "reason": "The provider fixture is confirmed to accept first then fail, the debit can be confirmed, and the starting balance is recorded."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Primary requirement REQ-002 is correctly identified and the scenario maps directly to acceptance criteria 1 and 2."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "The debit, later failure and expected restored balance are consistently described without ambiguity."
+      }
+    ],
+    "strengths": [
+      "Directly verifies the reversal outcome through restoration of the recorded wallet balance.",
+      "Confirms the debit is applied before the failure, ensuring the tested reversal condition exists.",
+      "Uses a clear before-and-after balance comparison."
+    ],
+    "weaknesses": [],
+    "recommendations": [
+      "Proceed as written and retain evidence of the debit, failure confirmation, and restored balance."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.2.1"
+  },
+  {
+    "case_id": "AI-TC-009",
+    "requirement_ids": [
+      "REQ-002"
+    ],
+    "requirement_match": "MATCHED",
+    "total_score": 100.0,
+    "max_score": 100.0,
+    "percentage": 100.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 25.0,
+        "max_score": 25.0,
+        "reason": "Directly matches REQ-002 acceptance criterion 3 by verifying that a completed reversal record exists and is linked to the original transaction."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 20.0,
+        "max_score": 20.0,
+        "reason": "The steps identify the original debited transaction, locate its reversal record, and inspect which transaction the record references, yielding a direct linkage observation."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 20.0,
+        "max_score": 20.0,
+        "reason": "The expected result requires a reversal record linked to the original transaction and fails for no record or no link, exactly matching AC3."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 15.0,
+        "max_score": 15.0,
+        "reason": "A completed reversal is verified before execution, and the tester has access to both the original transaction and reversal record for comparison."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Primary requirement REQ-002 is correctly identified and the objective maps directly to acceptance criterion 3."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "The original transaction and reversal record are clearly distinguished, and the linkage check is unambiguous."
+      }
+    ],
+    "strengths": [
+      "Directly verifies reversal-record linkage rather than only the balance outcome.",
+      "Preconditions establish that the reversal is already completed, so the record can be inspected without conflating execution.",
+      "Expected result is a clear binary check for existence and linkage."
+    ],
+    "weaknesses": [],
+    "recommendations": [
+      "Proceed as written and retain the original transaction identifier and the reversal record reference as evidence."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.2.1"
+  },
+  {
+    "case_id": "AI-TC-010",
+    "requirement_ids": [
+      "REQ-002"
+    ],
+    "requirement_match": "MATCHED",
+    "total_score": 91.0,
+    "max_score": 100.0,
+    "percentage": 91.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 22.0,
+        "max_score": 25.0,
+        "reason": "The core scenario maps to REQ-002 acceptance criterion 5 by testing customer-visible updated transaction status after reversal, but it adds an unsupported exact status value and exact UI label as claimed behavior."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 20.0,
+        "max_score": 20.0,
+        "reason": "The steps open the reversed transaction, record the exact status value, and record the status label, giving a clear observation point for the customer-visible status."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 14.0,
+        "max_score": 20.0,
+        "reason": "The core requirement that the customer sees an updated transaction status is tested, but PASS requires the exact status REVERSED and exact UI label 'Reversed', neither of which is specified in AC5 and which could cause a compliant alternative display to fail."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 15.0,
+        "max_score": 15.0,
+        "reason": "A completed reversal is verified and customer access to transaction status is established, making the state reproducible for this check."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Primary requirement REQ-002 is correctly identified and the scenario traces to acceptance criterion 5."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "The scenario, data, steps and expected result consistently state the exact status and label; the text is internally coherent even though the exact wording is unsupported."
+      }
+    ],
+    "strengths": [
+      "Directly targets the customer-visible updated-status requirement after reversal.",
+      "Preconditions establish a completed reversal and customer access.",
+      "Steps require recording both the status value and displayed label, producing specific observations."
+    ],
+    "weaknesses": [
+      "REQ-002 AC5 only requires the customer to see an updated transaction status; the exact status REVERSED and exact UI label 'Reversed' are not specified.",
+      "The mandatory exact label can produce a false failure if the system shows an updated reversal status with different approved wording."
+    ],
+    "recommendations": [
+      "Confirm the exact status value and UI label in approved design or requirement evidence before keeping them as mandatory PASS criteria.",
+      "Otherwise relax the expected result to require that an updated reversal status is visible to the customer, record the actual status and label, and fail only when no updated status is shown."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.2.1"
+  },
+  {
+    "case_id": "AI-TC-011",
+    "requirement_ids": [
+      "REQ-002"
+    ],
+    "requirement_match": "MATCHED",
+    "total_score": 99.0,
+    "max_score": 100.0,
+    "percentage": 99.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 25.0,
+        "max_score": 25.0,
+        "reason": "The scenario directly addresses REQ-002 acceptance criterion 4: a failed reversal must be available for operations review. It uses a forced reversal failure and operations-user inspection, matching the required business object, condition and objective."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 20.0,
+        "max_score": 20.0,
+        "reason": "The steps are ordered and executable: prepare the debited and failed transaction, trigger reversal under the confirmed failure condition, then inspect the operations review view. They apply the claimed failure condition and provide a checkable observation point."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "The core PASS/FAIL outcome is requirement-supported and observable: the failed reversal case is present for operations review. However, the expected result additionally makes a reference to the original transaction part of PASS, while REQ-002 AC4 only requires availability for operations review and AC3 linkage is stated for completed reversals."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 15.0,
+        "max_score": 15.0,
+        "reason": "The preconditions establish the required setup: the environment can force timeout or gateway failure during reversal, a previously debited and failed transaction is prepared with details recorded, and an operations user can access pending review cases. Test data also records and verifies the failure condition applied."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "The case correctly maps to primary requirement REQ-002, and its objective is unambiguously traceable to acceptance criterion 4."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "The scenario, preconditions, test data, steps and expected outcome are internally consistent and understandable. There are no unresolved placeholders or conflicting conditions."
+      }
+    ],
+    "strengths": [
+      "Directly covers REQ-002 acceptance criterion 4 with a forced reversal failure and operations review inspection.",
+      "Preconditions confirm the ability to force reversal failure and provide an operations review mechanism and user.",
+      "The case has a clear negative scenario with explicit PASS/FAIL criteria and a checkable review observation."
+    ],
+    "weaknesses": [
+      "The expected result makes 'reference to the original transaction' part of PASS, but REQ-002 AC4 only requires that the failed reversal case be available for operations review; AC3 linkage is stated for completed reversals."
+    ],
+    "recommendations": [
+      "Either make the original-transaction reference an optional observation, or add explicit accepted evidence that failed-reversal review cases must reference the original transaction before keeping it as a PASS condition."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.2.1"
+  }
+]

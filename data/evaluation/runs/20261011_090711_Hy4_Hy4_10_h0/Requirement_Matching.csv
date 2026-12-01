@@ -1,0 +1,17 @@
+﻿No.,Case ID,Source Requirement ID,Requirement ID,Requirement Match,Gap Type,Scoring Eligibility,Scoreable Requirement ID,Full Gap Requirement ID,Missing Requirement ID,Title
+1,AI-TC-001,,REQ-001,Matched,VALID,Eligible,REQ-001,,,Manager 在 New Account 中填写 Customer Id，满足 Customer ID 必填要求（T1）
+2,AI-TC-002,,REQ-001,Matched,VALID,Eligible,REQ-001,,,Manager 在 New Account 中未填写 Customer Id，不满足 Customer ID 必填要求（T1）
+3,AI-TC-003,,REQ-002,Matched,VALID,Eligible,REQ-002,,,Manager 输入的 Customer Id 首字符不是空格，不触发首字符空格违规（T3.1）
+4,AI-TC-004,,REQ-002,Matched,VALID,Eligible,REQ-002,,,Manager 输入的 Customer Id 第一个字符为空格，违反首字符不得为空格规则（T3.1）
+5,AI-TC-005,,REQ-003,Matched,VALID,Eligible,REQ-003,,,Manager 在 Fund Transfer 中输入不含特殊字符的数据，不触发 T83 的特殊字符违规
+6,AI-TC-006,,REQ-004,Matched,VALID,Eligible,REQ-004,,,用户在 Fund Transfer 中填写了 Payees account no，满足 Payees Account Number 不得为空白的要求（T85）
+7,AI-TC-007,,REQ-004,Matched,VALID,Eligible,REQ-004,,,用户在 Fund Transfer 中未填写 Payees account no，违反 Payees Account Number 不得为空白的要求（T85）
+8,AI-TC-008,,REQ-006,Matched,VALID,Eligible,REQ-006,,,用户在已确认的 Description 输入项中填写非空内容后提交转账数据，验证满足 T91 的必填要求
+9,AI-TC-009,,REQ-006,Matched,VALID,Eligible,REQ-006,,,用户在已确认的 Description 输入项中不填写任何内容即提交转账数据，验证 T91「Description cannot be blank」的必填校验被触发
+10,AI-TC-010,,REQ-008,Matched,VALID,Eligible,REQ-008,,,Customer 提交的源账号与目标账号为不同账号，验证不触发 F10 所定义的错误
+11,AI-TC-011,,REQ-008,Matched,VALID,Eligible,REQ-008,,,Customer 提交的源账号与目标账号为同一账号，验证 F10「源账号与目标账号相同时系统显示错误」被触发
+12,AI-TC-012,,REQ-009,Matched,VALID,Eligible,REQ-009,,,Customer 的源账户可用余额明显高于本次转账金额，验证不触发 F11 所定义的错误
+13,AI-TC-013,,REQ-009,Matched,VALID,Eligible,REQ-009,,,Customer 的源账户可用余额明显低于本次转账金额，验证 F11「源账户不具备所需余额时系统显示错误」被触发
+14,AI-TC-014,,REQ-010,Matched,VALID,Eligible,REQ-010,,,Initial deposit 大于 500（正常场景）时，验证系统不显示 F31 所定义的错误
+15,AI-TC-015,,REQ-010,Matched,VALID,Eligible,REQ-010,,,Manager 为既有客户新建账户时，Initial deposit 输入小于 500（499）的数值，验证系统按 F31 显示错误
+16,AI-TC-016,,REQ-010,Matched,VALID,Eligible,REQ-010,,,Initial deposit 等于阈值 500（等值边界）时，验证系统不显示 F31 所定义的错误

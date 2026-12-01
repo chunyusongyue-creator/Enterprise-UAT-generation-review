@@ -1,0 +1,8 @@
+{
+  "generation_run_id": "20261011_232319_Glm53_10_h2",
+  "source_run_id_verified": true,
+  "verification_method": "EXACT_FILE_SHA256",
+  "source_case_variant": "Final",
+  "input_sha256": "976bc2305c94d46c79d880e7a81114a578c6a0b9bac54c98d940e123601a4e74",
+  "status": "VERIFIED"
+}

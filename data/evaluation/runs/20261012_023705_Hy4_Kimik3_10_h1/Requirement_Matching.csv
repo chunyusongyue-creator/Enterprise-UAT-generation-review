@@ -1,0 +1,19 @@
+﻿No.,Case ID,Source Requirement ID,Requirement ID,Requirement Match,Gap Type,Scoring Eligibility,Scoreable Requirement ID,Supporting Requirement ID,Full Gap Requirement ID,Missing Requirement ID,Title
+1,AI-TC-001,,REQ-001,Matched,VALID,Eligible,REQ-001,,,,Manager 为已存在客户新增账户时填写 Customer Id 并提交 New Account，Customer Id 满足 T1 必填规则
+2,AI-TC-002,,REQ-001,Matched,VALID,Eligible,REQ-001,,,,Manager 提交 New Account 时 Customer Id 留空，违反 T1 必填规则
+3,AI-TC-003,,REQ-002,Matched,VALID,Eligible,REQ-002,,,,New Account 的 Customer Id 首字符为非空格字符，满足 T3.1 规则
+4,AI-TC-004,,REQ-002,Matched,VALID,Eligible,REQ-002,,,,New Account 的 Customer Id 第一个字符为空格，违反 T3.1 规则
+5,AI-TC-005,,REQ-003,Matched,VALID,Eligible,REQ-003,,,,Fund Transfer 的账户号与金额均只含数字、不含特殊字符，满足 T83 规则
+6,AI-TC-006,,REQ-003,Matched,VALID,Eligible,REQ-003,,,,Fund Transfer 的 Payees account no 包含特殊字符，违反 T83 规则
+7,AI-TC-007,,REQ-004,Matched,VALID,Eligible,REQ-004,,,,Customer 提交 Fund Transfer 时 Payees account no 已填写，满足 T85 非空规则
+8,AI-TC-008,,REQ-004,Matched,VALID,Eligible,REQ-004,,,,Customer 提交 Fund Transfer 时 Payees account no 留空，违反 T85 非空规则
+9,AI-TC-010,,REQ-005,Matched,VALID,Eligible,REQ-005,,,,Fund Transfer 的 Amount 中包含字母字符，违反 T89 规则
+10,AI-TC-011,,REQ-006,Matched,VALID,Eligible,REQ-006,,,,提交 Fund Transfer 时 Description 已填写，满足 T91「Description cannot be blank」非空规则
+11,AI-TC-012,,REQ-007,Matched,VALID,Eligible,REQ-007,,,,Manager 输入的源账户号与目标账户号均有效时，不触发 F5 所述的无效账户错误
+12,AI-TC-013,,REQ-007,Matched,VALID,Eligible,REQ-007,,,,Manager 输入的源账户号被系统判定为无效时，系统显示错误（F5）；invalid 判定标准待业务确认
+13,AI-TC-014,,REQ-008,Matched,VALID,Eligible,REQ-008,,,,Customer 输入的源账户号与目标账户号不同时，不触发 F10 所述的相同账户错误
+14,AI-TC-015,,REQ-008,Matched,VALID,Eligible,REQ-008,,,,Customer 输入的源账户号与目标账户号相同时，系统显示错误（F10）
+15,AI-TC-016,,REQ-009,Matched,VALID,Eligible,REQ-009,,,,Customer 源账户具备本次转账所需余额时，不触发 F11 所述的余额不足错误
+16,AI-TC-017,,REQ-009,Matched,VALID,Eligible,REQ-009,,,,Customer 源账户不具备本次转账所需余额时，系统显示错误（F11）
+17,AI-TC-018,,REQ-010,Matched,VALID,Eligible,REQ-010,,,,Manager 为已存在客户新增账户，初始存款为 499（低于阈值 500）时系统显示错误（F31）
+18,AI-TC-019,,REQ-010,Matched,VALID,Eligible,REQ-010,,,,Manager 为已存在客户新增账户，初始存款恰为阈值 500 时不触发 F31 所述的错误

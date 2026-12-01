@@ -1,0 +1,9 @@
+﻿Case ID,Requirement ID,Requirement Match,Total Score,Max Score,Percentage,Gap Type,Status,Not Scored Reason,Requirement Alignment and Scenario Coverage,Test Steps Quality,Expected Result Quality,Preconditions and Test Data,Traceability,Clarity and Consistency
+AI-TC-001,REQ-001,matched,99.0,100.0,99.0,VALID,SCORED,,25.0/25.0,19.0/20.0,20.0/20.0,15.0/15.0,10.0/10.0,10.0/10.0
+AI-TC-002,REQ-001,matched,99.0,100.0,99.0,VALID,SCORED,,25.0/25.0,19.0/20.0,20.0/20.0,15.0/15.0,10.0/10.0,10.0/10.0
+AI-TC-003,REQ-001,matched,99.0,100.0,99.0,VALID,SCORED,,25.0/25.0,19.0/20.0,20.0/20.0,15.0/15.0,10.0/10.0,10.0/10.0
+AI-TC-004,REQ-001,matched,99.0,100.0,99.0,VALID,SCORED,,25.0/25.0,19.0/20.0,20.0/20.0,15.0/15.0,10.0/10.0,10.0/10.0
+AI-TC-005,REQ-001,matched,98.0,100.0,98.0,VALID,SCORED,,25.0/25.0,19.0/20.0,20.0/20.0,15.0/15.0,9.0/10.0,10.0/10.0
+AI-TC-006,REQ-001,matched,99.0,100.0,99.0,VALID,SCORED,,25.0/25.0,19.0/20.0,20.0/20.0,15.0/15.0,10.0/10.0,10.0/10.0
+AI-TC-007,REQ-002,matched,97.0,100.0,97.0,VALID,SCORED,,25.0/25.0,17.0/20.0,20.0/20.0,15.0/15.0,10.0/10.0,10.0/10.0
+AI-TC-008,REQ-002,matched,96.0,100.0,96.0,VALID,SCORED,,25.0/25.0,18.0/20.0,19.0/20.0,14.0/15.0,10.0/10.0,10.0/10.0

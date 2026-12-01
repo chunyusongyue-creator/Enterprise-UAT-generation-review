@@ -1,0 +1,22 @@
+{
+  "case_ids": [
+    "AI-TC-001",
+    "AI-TC-002",
+    "AI-TC-003",
+    "AI-TC-004",
+    "AI-TC-005",
+    "AI-TC-006",
+    "AI-TC-007",
+    "AI-TC-008",
+    "AI-TC-009",
+    "AI-TC-010"
+  ],
+  "timeout_seconds": 450,
+  "retry_count": 0,
+  "review_result": {
+    "passed": true,
+    "uncovered_requirement_ids": [],
+    "issues": [],
+    "summary": "本批 10 条 Test Case 语义审查通过。覆盖方面：REQ-001（AI-TC-001/002）、REQ-002（AI-TC-003/004）、REQ-004（AI-TC-005/006）、REQ-007（AI-TC-007）、REQ-008（AI-TC-008/009）、REQ-009（AI-TC-010）均有真正相关的案例，Full Gap 列表为 None，无 uncovered Requirement。Traceability 方面：每条案例的 requirement_id 与其 Scenario / Test Steps / Expected Result 实际验证目标一致，Manager / Customer 角色使用符合各 Requirement 的角色约定（REQ-004 可用 Manager，REQ-007 为 Manager，REQ-008/009 为 Customer 本人账户）。防幻觉方面：必填为空、首字符空格、Payees 留空的 Negative 仅断言\"规则不被满足/记录实际提示\"，未编造提示文案或展示方式；REQ-009 采用余额远低于转账金额的数据设计规避\"necessary balance\"口径未定的风险，未自行设定余额公式或阈值；REQ-007/008 的 Positive 仅断言\"不出现所述错误\"，未延伸至转账成功、生成流水等未定义结果。跨 Requirement 方面：TC-001/002 以 Initial deposit 不小于 500 作隔离前置条件，属于测试数据隔离，未将其他 Requirement 的阈值写入本批 Expected Result；与索引中 AI-TC-011/012（REQ-010，Initial deposit < 500）目标不同，不构成重复。重复控制：本批内 TC-001 与 TC-003、TC-005 与 TC-007 虽数据/步骤相近，但分别对应不同 Requirement 的不同校验规则（T1 vs T3.1、T85 vs F5），非同一验证目标，不判 Duplicate Scenario。Test Type：必填空值归 Negative 而非 Boundary，Positive/Negative 组合合理，未要求三种类型齐备。Requirement 中未明确的提示文案、校验触发时机、necessary balance 构成、无效账号判定标准等均已按\"待业务确认/记录实际响应\"保守处理，未把 TBD 写成确定业务事实。综上，Requirement Coverage、Traceability、需求一致性、防业务幻觉、重复控制、Test Type 合理性与 Requirement Gap 处理均未发现实质性问题。"
+  }
+}

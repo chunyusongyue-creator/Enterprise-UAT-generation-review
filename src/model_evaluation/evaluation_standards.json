@@ -1,0 +1,28 @@
+{
+  "version": "3.0",
+  "method": "Existing-case semantic scores (40%) + deterministic Python metrics (60%); no LLM calls",
+  "requirement_count": 20,
+  "weights": {
+    "semantic_quality": 40,
+    "coverage": 25,
+    "traceability": 10,
+    "completeness": 5,
+    "scenario_diversity": 5,
+    "gap_handling": 5,
+    "efficiency": 5,
+    "reliability": 5
+  },
+  "efficiency_references": {
+    "tokens_per_covered_requirement": 8000,
+    "seconds_per_covered_requirement": 90,
+    "token_component": 0.7,
+    "time_component": 0.3
+  },
+  "notes": [
+    "Semantic quality reads existing SCORED case results, groups scores by Requirement ID, then averages equally across covered requirements.",
+    "Missing evidence is N/A: no arbitrary default scores. Final displayed score is provisional unless all dimensions have evidence.",
+    "Only compare runs from the same original requirements and evaluation rubric version.",
+    "Token references are user-configurable comparison thresholds, not empirically validated industry standards.",
+    "Use generation-stage usage logs; judge/evaluation usage logs must not be mixed into generation model efficiency."
+  ]
+}

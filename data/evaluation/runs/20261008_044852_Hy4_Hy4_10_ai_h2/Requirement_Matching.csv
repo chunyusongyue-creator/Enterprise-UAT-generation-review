@@ -1,0 +1,14 @@
+﻿No.,Case ID,Source Requirement ID,Requirement ID,Requirement Match,Gap Type,Scoring Eligibility,Scoreable Requirement ID,Full Gap Requirement ID,Missing Requirement ID,Title
+1,AI-TC-001,,REQ-001,Matched,VALID,Eligible,REQ-001,,,Transaction is submitted with Customer Id left empty
+2,AI-TC-002,,REQ-002,Matched,VALID,Eligible,REQ-002,,,Customer Id is entered with a non-space first character
+3,AI-TC-003,,REQ-002,Matched,VALID,Eligible,REQ-002,,,Customer Id is entered with a space as its first character
+4,AI-TC-004,,REQ-004,Matched,VALID,Eligible,REQ-004,,,Entry is submitted with Payees Account Number left blank
+5,AI-TC-005,,REQ-006,Matched,VALID,Eligible,REQ-006,,,Entry is submitted with Description left blank
+6,AI-TC-006,,REQ-007,Matched,VALID,Eligible,REQ-007,,,Transfer is submitted with both source and destination account numbers invalid
+7,AI-TC-007,,REQ-007,Matched,VALID,Eligible,REQ-007,,,Transfer is submitted with a valid source account number and an invalid destination account number
+8,AI-TC-008,,REQ-008,Matched,VALID,Eligible,REQ-008,,,Transfer is submitted with different source and destination account numbers
+9,AI-TC-009,,REQ-008,Matched,VALID,Eligible,REQ-008,,,Transfer is submitted with the same account number entered as both source and destination
+10,AI-TC-010,,REQ-009,Matched,VALID,Eligible,REQ-009,,,Transfer amount entered is less than the balance available in the source account
+11,AI-TC-011,,REQ-009,Matched,VALID,Eligible,REQ-009,,,Transfer amount entered is greater than the balance available in the source account
+12,AI-TC-012,,REQ-010,Matched,VALID,Eligible,REQ-010,,,"Account opening is submitted with an initial deposit of 499, one unit below the minimum of 500"
+13,AI-TC-013,,REQ-010,Matched,VALID,Eligible,REQ-010,,,Account opening is submitted with an initial deposit of exactly 500

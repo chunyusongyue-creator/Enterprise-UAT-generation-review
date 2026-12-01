@@ -1,0 +1,218 @@
+{
+  "knowledge_id": "BOC_SIMULATED_TRAINING_ONLY_V1",
+  "display_name": "中国银行项目演示用虚构银行风险知识库",
+  "institution": "中国银行项目场景（非中国银行正式业务规则）",
+  "synthetic": true,
+  "not_official_boc_policy": true,
+  "authority": "RISK_HINT_ONLY",
+  "version": "1.0.0",
+  "policy": "REQUIREMENT_WINS; NEVER_USE_SIMULATED_FACT_AS_EXPECTED_RESULT",
+  "mock_business_facts": [
+    {
+      "fact_id": "MOCK-TRANSFER-MIN-001",
+      "parameter_key": "min_transfer_amount",
+      "value": "1000",
+      "currency": "CNY",
+      "note": "纯演示：模拟最低转账金额1000元。真实需求中的数值必须覆盖此模拟值。"
+    }
+  ],
+  "risk_patterns": [
+    {
+      "risk_id": "TRANSFER_MIN",
+      "domain": "transfer",
+      "business_triggers": [
+        "转账",
+        "汇款",
+        "transfer",
+        "remittance"
+      ],
+      "evidence_triggers": [
+        "最低",
+        "最小",
+        "不少于",
+        "不得低于",
+        "至少",
+        "minimum"
+      ],
+      "risk_category": "金额下限",
+      "scenario_question": "最低金额边界及其上下相邻值是否明确？"
+    },
+    {
+      "risk_id": "TRANSFER_MAX",
+      "domain": "transfer",
+      "business_triggers": [
+        "转账",
+        "汇款",
+        "transfer",
+        "remittance"
+      ],
+      "evidence_triggers": [
+        "最高",
+        "最大",
+        "不超过",
+        "不得超过",
+        "上限",
+        "maximum"
+      ],
+      "risk_category": "金额上限",
+      "scenario_question": "最高金额边界及其上下相邻值是否明确？"
+    },
+    {
+      "risk_id": "TRANSFER_DUPLICATE",
+      "domain": "transfer",
+      "business_triggers": [
+        "转账",
+        "汇款",
+        "transfer",
+        "remittance",
+        "交易",
+        "重复提交",
+        "幂等",
+        "支付",
+        "付款"
+      ],
+      "evidence_triggers": [
+        "重复",
+        "幂等",
+        "同一请求",
+        "idempotent",
+        "duplicate"
+      ],
+      "risk_category": "重复交易",
+      "scenario_question": "重复提交、重复扣款或重复通知应如何处理？"
+    },
+    {
+      "risk_id": "TRANSFER_STATUS",
+      "domain": "transfer",
+      "business_triggers": [
+        "转账",
+        "汇款",
+        "transfer",
+        "remittance"
+      ],
+      "evidence_triggers": [
+        "冻结",
+        "销户",
+        "账户状态",
+        "解冻",
+        "账户无效",
+        "frozen"
+      ],
+      "risk_category": "账户状态",
+      "scenario_question": "不同账户状态对交易是否存在明确约束？"
+    },
+    {
+      "risk_id": "TRANSFER_TIMEOUT",
+      "domain": "transfer",
+      "business_triggers": [
+        "转账",
+        "汇款",
+        "transfer",
+        "remittance",
+        "交易",
+        "超时",
+        "支付"
+      ],
+      "evidence_triggers": [
+        "超时",
+        "冲正",
+        "对账",
+        "重试",
+        "timeout",
+        "reversal"
+      ],
+      "risk_category": "超时及恢复",
+      "scenario_question": "渠道超时或回执延迟时的交易处理、冲正及对账规则是什么？"
+    },
+    {
+      "risk_id": "TRANSFER_FEE",
+      "domain": "transfer",
+      "business_triggers": [
+        "转账",
+        "汇款",
+        "transfer",
+        "remittance"
+      ],
+      "evidence_triggers": [
+        "手续费",
+        "费用",
+        "fee"
+      ],
+      "risk_category": "费用一致性",
+      "scenario_question": "费用计算、扣费账户和总额约束是否明确？"
+    },
+    {
+      "risk_id": "AUTHORIZATION",
+      "domain": "all",
+      "business_triggers": [
+        "账户",
+        "转账",
+        "贷款",
+        "授信",
+        "信用证",
+        "托收",
+        "loan",
+        "payment",
+        "approval",
+        "授权",
+        "审批"
+      ],
+      "evidence_triggers": [
+        "权限",
+        "授权",
+        "审批",
+        "操作员",
+        "角色",
+        "复核",
+        "permission",
+        "approval"
+      ],
+      "risk_category": "角色与权限",
+      "scenario_question": "操作、复核、授权主体的权限边界是否明确？"
+    },
+    {
+      "risk_id": "LOAN_REPAYMENT",
+      "domain": "loan",
+      "business_triggers": [
+        "贷款",
+        "还款",
+        "授信",
+        "loan",
+        "repayment"
+      ],
+      "evidence_triggers": [
+        "还款",
+        "扣款",
+        "利息",
+        "逾期",
+        "repayment",
+        "interest"
+      ],
+      "risk_category": "贷款还款",
+      "scenario_question": "还款金额、日期、利息和异常扣款规则是否明确？"
+    },
+    {
+      "risk_id": "TRADE_DOCUMENTS",
+      "domain": "trade",
+      "business_triggers": [
+        "信用证",
+        "进口",
+        "出口",
+        "托收",
+        "贸易融资",
+        "lc",
+        "letter of credit"
+      ],
+      "evidence_triggers": [
+        "单据",
+        "交单",
+        "承兑",
+        "不符点",
+        "document",
+        "discrepancy"
+      ],
+      "risk_category": "贸易单据",
+      "scenario_question": "单据条件、参与方权限、时效和不符点处理是否明确？"
+    }
+  ]
+}

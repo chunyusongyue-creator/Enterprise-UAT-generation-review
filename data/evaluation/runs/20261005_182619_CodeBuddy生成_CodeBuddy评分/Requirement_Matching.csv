@@ -1,0 +1,40 @@
+﻿No.,Case ID,Source Requirement ID,Requirement ID,Requirement Match,Gap Type,Scoring Eligibility,Scoreable Requirement ID,Full Gap Requirement ID,Missing Requirement ID,Title
+1,AI-TC-001,,REQ-001,Matched,VALID,Eligible,REQ-001,,,Manager 在 New Account 中填写非空 Customer Id 并提交，验证 Customer Id 必填规则被满足
+2,AI-TC-002,,REQ-001,Matched,VALID,Eligible,REQ-001,,,Manager 在 New Account 中未填写 Customer Id 即提交，验证必填规则被违反
+3,AI-TC-003,,REQ-002,Matched,PARTIAL,Eligible,REQ-002,,,Manager 输入的 Customer Id 不含特殊字符，验证『不允许特殊字符』规则被满足
+4,AI-TC-004,,REQ-002,Matched,PARTIAL,Eligible,REQ-002,,,Manager 输入的 Customer Id 含有明显非字母数字的特殊字符，验证『不允许特殊字符』规则被违反
+5,AI-TC-005,,REQ-003,Matched,PARTIAL,Eligible,REQ-003,,,Manager 输入的 Customer Id 不含字母字符，验证『Characters are not allowed』规则被满足
+6,AI-TC-006,,REQ-003,Matched,PARTIAL,Eligible,REQ-003,,,Manager 输入的 Customer Id 含有英文字母字符，验证『Characters are not allowed』规则被违反
+7,AI-TC-007,,REQ-004,Matched,VALID,Eligible,REQ-004,,,Manager 输入的 Customer Id 首字符不是空格，验证首字符空格规则被满足
+8,AI-TC-008,,REQ-004,Matched,VALID,Eligible,REQ-004,,,Manager 输入的 Customer Id 首字符为空格，验证首字符空格规则被违反
+9,AI-TC-009,,REQ-005,Matched,VALID,Eligible,REQ-005,,,Manager 在 Fund Transfer 中填写 Payers account no 后提交，验证付款人账号非空规则被满足
+10,AI-TC-010,,REQ-005,Matched,VALID,Eligible,REQ-005,,,Customer 在 Fund Transfer 中未填写 Payers account no 即提交，验证付款人账号非空规则被违反
+11,AI-TC-011,,REQ-006,Matched,PARTIAL,Eligible,REQ-006,,,用户在 Fund Transfer 的账号字段中输入不含特殊字符的账号值，验证『不允许特殊字符』规则被满足
+12,AI-TC-012,,REQ-006,Matched,PARTIAL,Eligible,REQ-006,,,用户在 Fund Transfer 的账号字段中输入含明显非字母数字特殊字符的账号值，验证『不允许特殊字符』规则被违反
+13,AI-TC-013,,REQ-007,Matched,PARTIAL,Eligible,REQ-007,,,Manager 或 Customer 在 Fund Transfer 的账号字段输入仅含数字的值，验证不含字母字符时满足「Characters are not allowed」规则
+14,AI-TC-014,,REQ-007,Matched,PARTIAL,Eligible,REQ-007,,,在 Fund Transfer 的 Payers account no 输入含字母字符的值，验证输入含字母时不满足「Characters are not allowed」规则
+15,AI-TC-015,,REQ-008,Matched,VALID,Eligible,REQ-008,,,Manager 或 Customer 填写 Payees account no 后提交，验证该字段非空时满足 must not be blank 规则
+16,AI-TC-016,,REQ-008,Matched,VALID,Eligible,REQ-008,,,Manager 或 Customer 未填写 Payees account no 即提交，验证该字段为空时不满足 must not be blank 规则
+17,AI-TC-017,,REQ-009,Matched,PARTIAL,Eligible,REQ-009,,,Manager 或 Customer 在 Fund Transfer 的账号字段输入仅含数字的值，验证不含特殊字符时满足「Special characters are not allowed」规则
+18,AI-TC-018,,REQ-009,Matched,PARTIAL,Eligible,REQ-009,,,在 Fund Transfer 的 Payees account no 输入含特殊字符的值，验证输入含特殊字符时不满足「Special characters are not allowed」规则
+19,AI-TC-019,,REQ-010,Matched,PARTIAL,Eligible,REQ-010,,,Manager 或 Customer 在 Fund Transfer 的账号字段输入仅含数字的值，验证不含字母字符时满足「Characters are not allowed」规则
+20,AI-TC-020,,REQ-010,Matched,PARTIAL,Eligible,REQ-010,,,在 Fund Transfer 的 Payees account no 输入含字母字符的值，验证输入含字母时不满足「Characters are not allowed」规则
+21,AI-TC-021,,REQ-011,Matched,PARTIAL,Eligible,REQ-011,,,具备 Fund Transfer 适用角色的用户在 Amount 字段填写内容后提交，验证 Amount 非空时满足 T88 规则
+22,AI-TC-022,,REQ-011,Matched,PARTIAL,Eligible,REQ-011,,,Amount 字段未填写任何内容即提交，验证 Amount 为空时不满足 T88 规则
+23,AI-TC-023,,REQ-014,Matched,PARTIAL,Eligible,REQ-014,,,Manager 角色在 Fund Transfer 中填写 Description 后提交——Description 有填写内容，应满足 T91「Description 不得为空」规则
+24,AI-TC-024,,REQ-014,Matched,PARTIAL,Eligible,REQ-014,,,Customer 角色在 Fund Transfer 中未填写 Description 即提交——Description 为空，不满足 T91「Description 不得为空」规则
+25,AI-TC-025,,REQ-016,Matched,PARTIAL,Eligible,REQ-016,,,Manager 发起 Fund Transfer 时 Payers account no 与 Payees account no 为两个不同的账号——账号不相同，不应触发 F6 定义的错误
+26,AI-TC-026,,REQ-016,Matched,PARTIAL,Eligible,REQ-016,,,Manager 发起 Fund Transfer 时 Payers account no 与 Payees account no 输入完全相同的账号——source 与 destination account numbers 相同，系统应显示错误
+27,AI-TC-027,,REQ-019,Matched,PARTIAL,Eligible,REQ-019,,,Customer 提交转账时输入银行系统中已存在的有效 destination account number（Payees account no），验证不触发 F9「destination account number 无效」的错误
+28,AI-TC-028,,REQ-020,Matched,PARTIAL,Eligible,REQ-020,,,Customer 提交的 source account number 与 destination account number 为不同账号，验证不触发 F10「同账号」的错误
+29,AI-TC-029,,REQ-020,Matched,PARTIAL,Eligible,REQ-020,,,Customer 提交的 source account number 与 destination account number 为同一账号，系统显示错误
+30,AI-TC-030,,REQ-021,Matched,PARTIAL,Eligible,REQ-021,,,Customer 提交的转账 Amount 大于 source account 的可用余额（source account 不具备完成本次转账所需的余额），系统显示错误
+31,AI-TC-031,,REQ-022,Matched,PARTIAL,Eligible,REQ-022,,,Customer submits a fund transfer whose source account (Payers account no) is his own account associated with himself - no source-account ownership error is displayed
+32,AI-TC-032,,REQ-022,Matched,PARTIAL,Eligible,REQ-022,,,Customer submits a fund transfer with a source account (Payers account no) that belongs to another customer and is not associated with himself - system displays an error
+33,AI-TC-033,,REQ-023,Matched,PARTIAL,Eligible,REQ-023,,,Manager enters a valid Customer ID identifying an existing customer when adding a New Account - no invalid-Customer-ID error is displayed
+34,AI-TC-034,,REQ-023,Matched,PARTIAL,Eligible,REQ-023,,,Manager enters a Customer ID that does not identify any existing customer when adding a New Account - system displays an error
+35,AI-TC-035,,REQ-024,Matched,PARTIAL,Eligible,REQ-024,,,Manager creates a Current account with an Initial deposit below the stated minimum of 500 - system displays an error
+36,AI-TC-036,,REQ-024,Matched,PARTIAL,Eligible,REQ-024,,,"Manager creates a Saving account with an Initial deposit of 499, one below the stated minimum of 500 - system displays an error"
+37,AI-TC-037,,REQ-024,Matched,PARTIAL,Eligible,REQ-024,,,"Manager creates a Current account with an Initial deposit of exactly 500, equal to the stated minimum - no below-minimum-deposit error is displayed"
+38,AI-TC-038,,REQ-025,Matched,PARTIAL,Eligible,REQ-025,,,Manager submits New Account with a Customer Id that is associated with the logged-in Manager — no Manager-Customer association error is raised by this requirement
+39,AI-TC-039,,REQ-025,Matched,PARTIAL,Eligible,REQ-025,,,Manager submits New Account with a Customer Id that is not associated with the logged-in Manager — system displays the association error

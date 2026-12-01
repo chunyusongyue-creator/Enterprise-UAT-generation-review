@@ -1,0 +1,21 @@
+﻿No.,Case ID,Source Requirement ID,Requirement ID,Requirement Match,Gap Type,Scoring Eligibility,Scoreable Requirement ID,Full Gap Requirement ID,Missing Requirement ID,Title
+1,AI-TC-001,,REQ-001,Matched,VALID,Eligible,REQ-001,,,Customer Id 非空时提交新增账户，不因必填规则被拒绝
+2,AI-TC-002,,REQ-001,Matched,VALID,Eligible,REQ-001,,,Customer Id 为空时提交新增账户，被必填规则拒绝
+3,AI-TC-003,,REQ-002,Matched,VALID,Eligible,REQ-002,,,Customer Id 首字符非空格时提交新增账户，不因本规则被拒绝
+4,AI-TC-004,,REQ-002,Matched,VALID,Eligible,REQ-002,,,Customer Id 首字符为空格时提交新增账户，被本规则拒绝
+5,AI-TC-005,,REQ-003,Matched,VALID,Eligible,REQ-003,,,Fund Transfer 输入不含特殊字符的值提交，不因本规则被拒绝
+6,AI-TC-006,,REQ-003,Matched,VALID,Eligible,REQ-003,,,Fund Transfer 输入含特殊字符的值提交，被本规则拒绝
+7,AI-TC-007,,REQ-004,Matched,VALID,Eligible,REQ-004,,,Payees account no 非空时提交转账，不因本规则被拒绝
+8,AI-TC-008,,REQ-004,Matched,VALID,Eligible,REQ-004,,,Payees account no 为空时提交转账，被本规则拒绝
+9,AI-TC-010,,REQ-005,Matched,VALID,Eligible,REQ-005,,,Fund Transfer 输入含字符的值提交，被本规则拒绝
+10,AI-TC-011,,REQ-006,Matched,VALID,Eligible,REQ-006,,,Description 非空时提交转账，不因本规则被拒绝
+11,AI-TC-012,,REQ-006,Matched,VALID,Eligible,REQ-006,,,Description 为空时提交转账，被本规则拒绝
+12,AI-TC-013,,REQ-007,Matched,VALID,Eligible,REQ-007,,,source 与 destination 账号有效时，不触发该错误
+13,AI-TC-014,,REQ-007,Matched,VALID,Eligible,REQ-007,,,source 与 destination 账号无效时，系统显示错误（无效账号判定标准文档未明确，待业务确认后执行）
+14,AI-TC-015,,REQ-008,Matched,VALID,Eligible,REQ-008,,,Customer 转账时 source 与 destination 账号不同，不触发本错误
+15,AI-TC-016,,REQ-008,Matched,VALID,Eligible,REQ-008,,,Customer 转账时输入的 source 与 destination 账号相同，系统显示错误
+16,AI-TC-017,,REQ-009,Matched,VALID,Eligible,REQ-009,,,Customer 转账时 source 账户具备必要余额，不触发本错误（必要余额计算规则文档未明确，待业务确认后执行）
+17,AI-TC-018,,REQ-009,Matched,VALID,Eligible,REQ-009,,,Customer 转账时 source 账户余额不足以完成转账，系统显示错误
+18,AI-TC-019,,REQ-010,Matched,VALID,Eligible,REQ-010,,,Manager 新增账户时 Initial deposit 大于 500，不触发错误
+19,AI-TC-020,,REQ-010,Matched,VALID,Eligible,REQ-010,,,Manager 新增账户时 Initial deposit 恰好等于 500，不触发错误
+20,AI-TC-021,,REQ-010,Matched,VALID,Eligible,REQ-010,,,Manager 新增账户时 Initial deposit 为 499（小于 500 的临界值），系统显示错误

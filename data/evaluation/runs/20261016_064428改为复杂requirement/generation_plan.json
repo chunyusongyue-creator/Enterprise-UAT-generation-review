@@ -1,0 +1,376 @@
+{
+  "run_id": "20261016_064427",
+  "strategy": "complexity_plus_prompt_aware_initial_batch_plus_retry_recursive_split_checkpoint",
+  "requirement_count": 10,
+  "document_complexity": {
+    "requirement_count": 10,
+    "complexity_units": 41,
+    "average_units_per_requirement": 4.1,
+    "complexity_level": "VERY_HIGH",
+    "total_chars": 8317,
+    "semantic_item_count": 221,
+    "business_rule_count": 38,
+    "exception_scenario_count": 10,
+    "acceptance_criteria_count": 31,
+    "cross_reference_count": 0,
+    "gap_signal_count": 41,
+    "target_batch_workload_units": 24,
+    "estimated_initial_batch_count": 2,
+    "per_requirement": [
+      {
+        "requirement_id": "REQ-001",
+        "text_chars": 929,
+        "semantic_item_count": 21,
+        "business_rule_count": 4,
+        "exception_scenario_count": 1,
+        "acceptance_criteria_count": 3,
+        "cross_reference_count": 0,
+        "gap_signal_count": 6,
+        "workload_units": 4
+      },
+      {
+        "requirement_id": "REQ-002",
+        "text_chars": 660,
+        "semantic_item_count": 19,
+        "business_rule_count": 3,
+        "exception_scenario_count": 1,
+        "acceptance_criteria_count": 3,
+        "cross_reference_count": 0,
+        "gap_signal_count": 5,
+        "workload_units": 4
+      },
+      {
+        "requirement_id": "REQ-003",
+        "text_chars": 793,
+        "semantic_item_count": 21,
+        "business_rule_count": 4,
+        "exception_scenario_count": 1,
+        "acceptance_criteria_count": 3,
+        "cross_reference_count": 0,
+        "gap_signal_count": 4,
+        "workload_units": 4
+      },
+      {
+        "requirement_id": "REQ-004",
+        "text_chars": 670,
+        "semantic_item_count": 20,
+        "business_rule_count": 3,
+        "exception_scenario_count": 1,
+        "acceptance_criteria_count": 3,
+        "cross_reference_count": 0,
+        "gap_signal_count": 3,
+        "workload_units": 4
+      },
+      {
+        "requirement_id": "REQ-005",
+        "text_chars": 712,
+        "semantic_item_count": 21,
+        "business_rule_count": 4,
+        "exception_scenario_count": 1,
+        "acceptance_criteria_count": 3,
+        "cross_reference_count": 0,
+        "gap_signal_count": 5,
+        "workload_units": 4
+      },
+      {
+        "requirement_id": "REQ-006",
+        "text_chars": 693,
+        "semantic_item_count": 20,
+        "business_rule_count": 3,
+        "exception_scenario_count": 1,
+        "acceptance_criteria_count": 3,
+        "cross_reference_count": 0,
+        "gap_signal_count": 3,
+        "workload_units": 4
+      },
+      {
+        "requirement_id": "REQ-007",
+        "text_chars": 1070,
+        "semantic_item_count": 24,
+        "business_rule_count": 4,
+        "exception_scenario_count": 1,
+        "acceptance_criteria_count": 3,
+        "cross_reference_count": 0,
+        "gap_signal_count": 3,
+        "workload_units": 4
+      },
+      {
+        "requirement_id": "REQ-008",
+        "text_chars": 900,
+        "semantic_item_count": 24,
+        "business_rule_count": 4,
+        "exception_scenario_count": 1,
+        "acceptance_criteria_count": 3,
+        "cross_reference_count": 0,
+        "gap_signal_count": 3,
+        "workload_units": 4
+      },
+      {
+        "requirement_id": "REQ-009",
+        "text_chars": 855,
+        "semantic_item_count": 25,
+        "business_rule_count": 4,
+        "exception_scenario_count": 1,
+        "acceptance_criteria_count": 3,
+        "cross_reference_count": 0,
+        "gap_signal_count": 5,
+        "workload_units": 4
+      },
+      {
+        "requirement_id": "REQ-010",
+        "text_chars": 1035,
+        "semantic_item_count": 26,
+        "business_rule_count": 5,
+        "exception_scenario_count": 1,
+        "acceptance_criteria_count": 4,
+        "cross_reference_count": 0,
+        "gap_signal_count": 4,
+        "workload_units": 5
+      }
+    ]
+  },
+  "initial_batch_count": 2,
+  "initial_batches": [
+    {
+      "index": 1,
+      "requirement_ids": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-003",
+        "REQ-004",
+        "REQ-005",
+        "REQ-006"
+      ],
+      "complexity": {
+        "requirement_count": 6,
+        "complexity_units": 24,
+        "average_units_per_requirement": 4.0,
+        "complexity_level": "HIGH",
+        "total_chars": 4457,
+        "semantic_item_count": 122,
+        "business_rule_count": 21,
+        "exception_scenario_count": 6,
+        "acceptance_criteria_count": 18,
+        "cross_reference_count": 0,
+        "gap_signal_count": 26,
+        "target_batch_workload_units": 24,
+        "estimated_initial_batch_count": 1,
+        "per_requirement": [
+          {
+            "requirement_id": "REQ-001",
+            "text_chars": 929,
+            "semantic_item_count": 21,
+            "business_rule_count": 4,
+            "exception_scenario_count": 1,
+            "acceptance_criteria_count": 3,
+            "cross_reference_count": 0,
+            "gap_signal_count": 6,
+            "workload_units": 4
+          },
+          {
+            "requirement_id": "REQ-002",
+            "text_chars": 660,
+            "semantic_item_count": 19,
+            "business_rule_count": 3,
+            "exception_scenario_count": 1,
+            "acceptance_criteria_count": 3,
+            "cross_reference_count": 0,
+            "gap_signal_count": 5,
+            "workload_units": 4
+          },
+          {
+            "requirement_id": "REQ-003",
+            "text_chars": 793,
+            "semantic_item_count": 21,
+            "business_rule_count": 4,
+            "exception_scenario_count": 1,
+            "acceptance_criteria_count": 3,
+            "cross_reference_count": 0,
+            "gap_signal_count": 4,
+            "workload_units": 4
+          },
+          {
+            "requirement_id": "REQ-004",
+            "text_chars": 670,
+            "semantic_item_count": 20,
+            "business_rule_count": 3,
+            "exception_scenario_count": 1,
+            "acceptance_criteria_count": 3,
+            "cross_reference_count": 0,
+            "gap_signal_count": 3,
+            "workload_units": 4
+          },
+          {
+            "requirement_id": "REQ-005",
+            "text_chars": 712,
+            "semantic_item_count": 21,
+            "business_rule_count": 4,
+            "exception_scenario_count": 1,
+            "acceptance_criteria_count": 3,
+            "cross_reference_count": 0,
+            "gap_signal_count": 5,
+            "workload_units": 4
+          },
+          {
+            "requirement_id": "REQ-006",
+            "text_chars": 693,
+            "semantic_item_count": 20,
+            "business_rule_count": 3,
+            "exception_scenario_count": 1,
+            "acceptance_criteria_count": 3,
+            "cross_reference_count": 0,
+            "gap_signal_count": 3,
+            "workload_units": 4
+          }
+        ]
+      },
+      "prompt_workload": {
+        "requirement_count": 6,
+        "target_payload_chars": 6014,
+        "document_support_chars": 5500,
+        "prompt_chars": 20575,
+        "estimated_output_chars": 37200,
+        "estimated_total_chars": 57775,
+        "over_target": false,
+        "over_hard_prompt": false
+      }
+    },
+    {
+      "index": 2,
+      "requirement_ids": [
+        "REQ-007",
+        "REQ-008",
+        "REQ-009",
+        "REQ-010"
+      ],
+      "complexity": {
+        "requirement_count": 4,
+        "complexity_units": 17,
+        "average_units_per_requirement": 4.25,
+        "complexity_level": "VERY_HIGH",
+        "total_chars": 3860,
+        "semantic_item_count": 99,
+        "business_rule_count": 17,
+        "exception_scenario_count": 4,
+        "acceptance_criteria_count": 13,
+        "cross_reference_count": 0,
+        "gap_signal_count": 15,
+        "target_batch_workload_units": 24,
+        "estimated_initial_batch_count": 1,
+        "per_requirement": [
+          {
+            "requirement_id": "REQ-007",
+            "text_chars": 1070,
+            "semantic_item_count": 24,
+            "business_rule_count": 4,
+            "exception_scenario_count": 1,
+            "acceptance_criteria_count": 3,
+            "cross_reference_count": 0,
+            "gap_signal_count": 3,
+            "workload_units": 4
+          },
+          {
+            "requirement_id": "REQ-008",
+            "text_chars": 900,
+            "semantic_item_count": 24,
+            "business_rule_count": 4,
+            "exception_scenario_count": 1,
+            "acceptance_criteria_count": 3,
+            "cross_reference_count": 0,
+            "gap_signal_count": 3,
+            "workload_units": 4
+          },
+          {
+            "requirement_id": "REQ-009",
+            "text_chars": 855,
+            "semantic_item_count": 25,
+            "business_rule_count": 4,
+            "exception_scenario_count": 1,
+            "acceptance_criteria_count": 3,
+            "cross_reference_count": 0,
+            "gap_signal_count": 5,
+            "workload_units": 4
+          },
+          {
+            "requirement_id": "REQ-010",
+            "text_chars": 1035,
+            "semantic_item_count": 26,
+            "business_rule_count": 5,
+            "exception_scenario_count": 1,
+            "acceptance_criteria_count": 4,
+            "cross_reference_count": 0,
+            "gap_signal_count": 4,
+            "workload_units": 5
+          }
+        ]
+      },
+      "prompt_workload": {
+        "requirement_count": 4,
+        "target_payload_chars": 4954,
+        "document_support_chars": 6378,
+        "prompt_chars": 20373,
+        "estimated_output_chars": 24800,
+        "estimated_total_chars": 45173,
+        "over_target": false,
+        "over_hard_prompt": false
+      }
+    }
+  ],
+  "final_batch_attempt_count": 2,
+  "successful_batch_count": 2,
+  "split_batch_count": 0,
+  "failed_leaf_count": 0,
+  "generated_test_case_count": 12,
+  "requirement_gap_count": 5,
+  "requirement_gaps": [
+    {
+      "requirement_id": "REQ-003",
+      "gap_scope": "Full",
+      "reason": "T83 仅规定不允许输入特殊字符，但“特殊字符”的具体字符范围与规则适用的具体字段（Payers account no / Payees account no / Amount）在文档中均未明确，且验收标准明确要求待业务确认、不得由测试侧自行定义；经全量需求文档核查，无其他条款对同一 Fund Transfer 输入场景明确界定特殊字符范围或 T83 适用字段，因此含特殊字符与不含特殊字符两种情形均无法形成客观 PASS/FAIL 判定",
+      "missing_information": [
+        "“特殊字符”的具体定义与字符清单（哪些字符属于被禁止的特殊字符）",
+        "T83 规则适用的具体字段（Payers account no、Payees account no、Amount 中哪些字段受该规则约束）"
+      ]
+    },
+    {
+      "requirement_id": "REQ-005",
+      "gap_scope": "Full",
+      "reason": "T89 仅规定不允许输入字符（Characters are not allowed），但被禁止字符的具体范围、规则适用的具体字段，以及 T89 与 T83 的边界与优先级在文档中均未明确，且验收标准明确要求经业务确认后方可判定；经全量需求文档核查，无其他条款明确界定该禁止字符范围或适用字段，因此满足与不满足 T89 两种情形均无法形成客观 PASS/FAIL 判定",
+      "missing_information": [
+        "T89 所禁止的“Characters”具体指代哪些字符（如字母、非数字字符等）",
+        "T89 规则适用的具体字段（Payers account no、Payees account no、Amount 中哪些字段受该规则约束）",
+        "T89 与 T83（特殊字符）的边界关系，以及同一输入同时触发多条校验规则时的处理顺序或优先级"
+      ]
+    },
+    {
+      "requirement_id": "REQ-006",
+      "gap_scope": "Full",
+      "reason": "T91 规定 Description 不得为空，但 3.1 Fund Transfer 字段清单未列出 Description 字段，需求本身将字段归属与来源标注为待业务确认；在字段所在页面与输入位置未确认前，无法执行填写或留空的操作并观察系统响应，已填写与为空两种情形均无法形成客观 PASS/FAIL 判定；经全量需求文档核查，无其他条款明确说明 Fund Transfer 页面存在 Description 字段及其归属",
+      "missing_information": [
+        "Description 字段是否存在于 Fund Transfer 页面及其归属与来源（3.1 字段清单未列出）",
+        "“空”的判定口径（是否 trim、纯空格是否等同空值）"
+      ]
+    },
+    {
+      "requirement_id": "REQ-007",
+      "gap_scope": "Partial",
+      "reason": "账号均有效时不出现 F5 错误这一目标可由需求直接判定；但异常目标（账号无效时显示错误）所需的“无效账号”判定标准以及“源侧或目标侧单侧无效是否触发”在 TARGET 与 ALL_DOCUMENT_REQUIREMENTS 中均未定义，已明确标注待业务确认，无法客观确定触发该错误的输入条件。",
+      "missing_information": [
+        "“无效账号”的判定标准（账号不存在、已关闭、格式错误等哪些情形属于无效）",
+        "源账户或目标账户仅单侧无效时是否同样触发 F5 错误",
+        "在测试环境中核实某账号为有效或无效账号的业务口径"
+      ]
+    },
+    {
+      "requirement_id": "REQ-009",
+      "gap_scope": "Partial",
+      "reason": "当转账金额明显高于源账户已核实的可用余额时，可判定“源账户不具备必要余额”并显示错误；但“necessary balance（必要余额）”的构成口径未定义，导致无法客观构造并判定余额恰好等于所需金额的临界情形是否触发错误，也无法确定判定所依据的余额口径。",
+      "missing_information": [
+        "“necessary balance（必要余额）”的构成口径（是否仅等于转账金额、是否含手续费或最低留存余额）",
+        "余额不足判定是否包含等于临界值的情形（可用余额恰好等于所需金额时是否显示错误）",
+        "必要余额判定所依据的余额口径（当前可用余额或其他余额）"
+      ]
+    }
+  ],
+  "generation_failures": []
+}

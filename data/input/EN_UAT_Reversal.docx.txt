@@ -1,0 +1,13 @@
+﻿US-REQ-001: Transfer Reversal Notification
+As a retail banking customer, I want to be notified when a failed transfer is reversed, so that I know my balance has been restored.
+
+Acceptance Criteria:
+1. Given a transfer was debited but later failed, when the reversal is completed, then the customer must receive an SMS and an App Push notification.
+2. Given the reversal is completed, then the original transaction status must be updated to REVERSED.
+
+US-REQ-002: Transfer Duplicate Protection
+As a retail banking customer, I want a duplicate transfer request to be rejected, so that I am not debited twice.
+
+Acceptance Criteria:
+1. Given the same transfer request is submitted twice, then the sender must be debited only once.
+2. Given the duplicate is rejected, then the customer must see a REJECTED status.

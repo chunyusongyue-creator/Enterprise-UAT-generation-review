@@ -1,0 +1,2650 @@
+[
+  {
+    "case_id": "AI-TC-001",
+    "requirement_ids": [
+      "REQ-001"
+    ],
+    "requirement_match": "matched",
+    "total_score": 90.0,
+    "max_score": 100.0,
+    "percentage": 90.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "场景与 REQ-001「Numbers are not allowed」直接对应，用不含数字的「Wang Fang」验证正向校验通过，并明确声明只判定 Customer Name 本条校验、不判定其余字段提示，属合理的作用域收窄。扣分点：正向判定仅断言「未返回 Numbers are not allowed 相关错误提示」，未确认该输入被系统实际接受（提交被受理/无阻断），对自身声明场景的闭环不完整。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "5 步顺序清晰、可执行：登录→进入 New Customer 页面→填写其余字段→在 Customer Name 输入「Wang Fang」→Submit→查看该字段校验结果，含具体操作对象与具体数据。扣分点：未说明在何处观察 Customer Name 的校验反馈（字段旁提示 / 页面汇总提示区），执行者需自行判断观察位置。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "期望可观测（不出现该错误提示），但与步骤/场景一致的前提下缺少正向判定所需的正向证据——未写明提交被受理或该字段取值被接受，仅凭「无此提示」无法完全区分「校验通过」与「未触发校验」。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "给出了登录状态、页面可录入状态、其余字段数据已准备并用于隔离本条校验，测试数据「Wang Fang」具体且与需求不矛盾。扣分点：「使用 Chrome 27 及以上版本浏览器」为需求未提供的环境约束，属用例自行引入的未证实事实；「其余字段」未列任何具体取值，复核时无法复原。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "标注 requirement_ids=REQ-001，场景与期望均直接引用需求原文规则名「Numbers are not allowed」，可清晰回溯。扣分点：未引用需求的来源章节/原编号（New Customer / 原编号 T4）作为定位信息。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "全文表述专业、角色与字段一致，作用域限定（仅判定本条校验）写得明确。扣分点：场景称「校验通过」，期望仅写「未返回相关错误提示」，两者措辞不完全等价，可再统一。"
+      }
+    ],
+    "strengths": [
+      "场景与 REQ-001 单一规则完全对应，测试数据「Wang Fang」不含数字，正面体现规则含义",
+      "前置条件显式声明「仅判定 Customer Name 的 Numbers are not allowed 校验，不对其余字段提示作判定」，避免跨规则混入",
+      "步骤顺序清晰、每步含具体操作对象与具体数据，可直接执行"
+    ],
+    "weaknesses": [
+      "正向期望只断言「未出现该错误提示」，未确认提交被受理/取值被接受，判定强度不足",
+      "前置条件引入需求未定义的浏览器版本约束（Chrome 27 及以上）",
+      "「其余字段」仅描述为「已准备的可录入数据」，未给出任何具体取值，无法复原"
+    ],
+    "recommendations": [
+      "在期望结果中补充正向证据：如「提交未被 Customer Name 字段阻断，系统受理该次提交」，使正向判定可测量",
+      "删除或标注「Chrome 27 及以上」为待测环境假设；若确需环境约束，请引用环境说明文档而非写入用例事实",
+      "明确 Customer Name 校验反馈的观察位置（字段旁内联提示或页面错误汇总区），并在步骤中指明"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-002",
+    "requirement_ids": [
+      "REQ-001"
+    ],
+    "requirement_match": "matched",
+    "total_score": 88.0,
+    "max_score": 100.0,
+    "percentage": 88.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "The Case targets exactly the single rule retained in REQ-001 ('Customer Name – Numbers are not allowed') and claims only that scenario: a name containing digits must be rejected. Test data 'Wang3 Fang' directly instantiates the rule and does not contradict it, and the class chosen (Negative) is correct for a prohibition. The Case also explicitly narrows its scope to the Customer Name judgement so other-field prompts are excluded, which fits its own stated objective. Minor deduction only: it asserts the 'Manager' role although the normalized Requirement carries no user_roles evidence, injecting a fact not backed by this Requirement."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "Steps 1-5 are sequential, atomic and executable: login, fill remaining fields, key 'Wang3 Fang', Submit, observe the Customer Name validation outcome; step 3 also explains how the value is constructed. Deductions are for concrete omissions needed for THIS scenario rather than for external expectations: no step verifies that the submission was actually blocked (no success message, no navigation, no new customer record), and step 5 does not state where the feedback is to be observed (field-level vs page-level), which is the step the whole scenario depends on."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "The expected result states the required outcome (input not accepted, error indicating a Numbers are not allowed violation) and correctly preserves the unresolved item by qualifying the exact message text and presentation as pending business confirmation instead of inventing definite wording. It loses points because '该含数字的姓名未被系统按有效输入接受' has no observable verification criterion: nothing asserts that the submission was blocked, that no success message or navigation occurred, or that no customer record was persisted, so the key negative outcome is only partially measurable."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "Strengths: the name value is concrete and reproducible ('Wang3 Fang'), the starting state is clear (logged in, on the New Customer entry page), and the deliberate isolation of the remaining fields is documented. Deductions for two unsupported introductions: the browser precondition 'Chrome 27 及以上版本' has no basis in REQ-001 and is an unexplained, outdated constraint; and the '其余字段' data is only a placeholder ('已准备的可录入数据') with no actual values or reference to a shared data set, so another tester cannot reproduce the setup independently."
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "requirement_id REQ-001 is attached to the Case, and both steps and preconditions reference the New Customer functional page that corresponds to the Requirement's source section (New Customer / 原编号 T4), making the mapping unambiguous. Slight deduction because the expected result relies on a pending-confirmation placeholder and the Case body records no explicit pointer back to the source item number."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 8.0,
+        "max_score": 10.0,
+        "reason": "Terminology is consistent across scenario, preconditions, data, steps and expected result; test_type 'Negative' and priority 'High' match the described behaviour, and the expected result is coherent with step 5. Deductions for two internally introduced, unsubstantiated facts that create execution ambiguity: the 'Manager' role (no such role exists in the Requirement) and the 'Chrome 27 及以上版本' version floor, neither of which is needed for this scenario."
+      }
+    ],
+    "strengths": [
+      "负向数据「Wang3 Fang」把变量精确锁定为姓名中嵌入的数字，直接触发规则",
+      "期望结果对未明确的提示文案使用「以业务方确认为准」，未把待确认项写成确定规则",
+      "前置条件明确隔离其余字段，避免其他非空/格式校验混入判定"
+    ],
+    "weaknesses": [
+      "期望中的「未被系统按有效输入接受」缺少可观测判定形态（如仍停留在录入页、未生成客户记录）",
+      "前置条件引入需求未定义的浏览器版本约束",
+      "「其余字段」未列具体取值，复核时无法复原"
+    ],
+    "recommendations": [
+      "将「未被接受」细化为可观测判定：如「提交被阻断，页面停留在 New Customer 录入页且 Customer Name 字段标注错误，未生成客户记录」",
+      "移除或标注「Chrome 27 及以上」为环境假设，避免写成用例事实",
+      "在步骤中指明错误提示的观察位置（字段内联提示或页面汇总提示区）"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "score_retry_attempted": true,
+    "score_fallback_zero_dimensions": [],
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-003",
+    "requirement_ids": [
+      "REQ-002"
+    ],
+    "requirement_match": "matched",
+    "total_score": 90.0,
+    "max_score": 100.0,
+    "percentage": 90.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "场景与 REQ-002「Customer name must not be blank」的正向语义一致，以「Li Ming」验证非空校验通过，并限定只判定 Customer Name 的非空校验。扣分点：正向结果仅断言不出现 must not be blank 提示，未确认该输入被系统接受，场景闭环不完整。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "步骤完整有序（登录→进入页面→填写其余字段→输入 Li Ming→Submit→查看结果），操作与数据明确。扣分点：未说明校验反馈的观察位置。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "期望可观测（不出现 must not be blank 相关提示），但缺少正向判定的正向证据（提交被受理/字段取值被接受），无法区分「校验通过」与「校验未触发」。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "给出登录状态、页面状态、其余字段隔离说明，数据「Li Ming」具体且不违反需求。扣分点：「Chrome 27 及以上」为需求外的未证实前提；「其余字段」无具体取值。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "requirement_ids=REQ-002 明确，场景与期望复用需求规则名「must not be blank」。扣分点：未引用需求来源章节/原编号（New Customer / 原编号 T6）。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "文本一致、无歧义，作用域限定清楚。扣分点：场景「校验通过」与期望「未返回相关错误提示」措辞不完全等价。"
+      }
+    ],
+    "strengths": [
+      "场景严格对应 REQ-002 的非空规则，测试数据「Li Ming」为合法非空姓名",
+      "显式声明仅判定 Customer Name 的非空校验，不因其余字段提示而扩大判定范围",
+      "步骤按执行顺序编写，含具体字段与具体取值"
+    ],
+    "weaknesses": [
+      "正向期望缺少「提交被受理/输入被接受」的确认，判定强度不足",
+      "前置条件包含需求未定义的浏览器版本约束",
+      "「其余字段」未给出具体取值，无法复原"
+    ],
+    "recommendations": [
+      "期望结果补充正向证据：如「提交未被 Customer Name 非空校验阻断，系统受理该次提交」",
+      "删除或标注「Chrome 27 及以上」为待测环境假设",
+      "补充错误提示的观察位置说明，提升步骤可执行性"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-004",
+    "requirement_ids": [
+      "REQ-002"
+    ],
+    "requirement_match": "matched",
+    "total_score": 92.0,
+    "max_score": 100.0,
+    "percentage": 92.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "场景与 REQ-002「must not be blank」的反向语义直接对应：保持 Customer Name 为空并提交以触发拒绝，属于该需求的直接负向派生场景；未声称覆盖空格串等其它等价类，不额外扣分。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "步骤有序且可执行，第 3 步明确「保持字段为空，不输入任何内容」，操作无歧义。扣分点：未说明空值校验反馈的观察位置。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "期望给出「系统不接受空值并返回不可为空的错误提示」，且对提示文案保留「以业务方确认为准」，正确处理需求未明确的文案。扣分点：「提交的数据未被系统按有效输入接受」缺少可观测形态。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "测试数据明确「空（不输入任何内容）」，并说明其余字段已填以隔离非空校验。扣分点：「Chrome 27 及以上」非需求证据；其余字段无具体取值。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "requirement_ids=REQ-002 明确，场景与期望引用需求规则名。扣分点：未引用来源章节/原编号（New Customer / 原编号 T6）。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "场景、步骤、数据、期望对「空值」的描述前后一致。扣分点：场景称「未填写…即提交」与步骤「保持为空」表述略有重复但不冲突，可精简。"
+      }
+    ],
+    "strengths": [
+      "空值场景操作明确（保持字段为空、不输入任何内容），无歧义",
+      "其余字段已填，可将失败原因唯一归因于 Customer Name 非空规则",
+      "对未明确的提示文案保留业务确认，未臆造确定规则"
+    ],
+    "weaknesses": [
+      "期望中的「未被接受」缺少可观测判定形态（页面停留 / 未生成记录 / 字段级提示）",
+      "前置条件含需求未定义的浏览器版本约束",
+      "其余字段未列具体取值"
+    ],
+    "recommendations": [
+      "将「未被接受」细化为可观测结果：如「提交被阻断，Customer Name 字段标注不可为空，未生成客户记录」",
+      "移除或标注「Chrome 27 及以上」为环境假设",
+      "补充空值校验提示的观察位置"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-005",
+    "requirement_ids": [
+      "REQ-003"
+    ],
+    "requirement_match": "matched",
+    "total_score": 90.0,
+    "max_score": 100.0,
+    "percentage": 90.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "场景与 REQ-003「Address Field must not be blank」正向语义一致，以具体地址验证非空校验通过，并限定仅判定 Address 的非空结果；测试数据含数字不违反本条需求（需求未对 Address 设数字限制）。扣分点：仅断言不出现 must not be blank 提示，未确认提交被受理，正向闭环不完整。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "步骤顺序合理、可执行，含登录、进入页面、填入「18 Nanjing Road, Shanghai」、Submit、查看 Address 校验结果。扣分点：未说明校验反馈的观察位置。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "期望可观测（不出现 must not be blank 相关提示），但缺少正向证据（提交被受理、Address 取值被接受），判定强度不足。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "地址数据具体、与需求不矛盾，其余字段隔离说明清楚。扣分点：「Chrome 27 及以上」为需求外的未证实环境约束；其余字段未列具体取值。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "requirement_ids=REQ-003 明确，场景与期望引用需求规则名原文。扣分点：未引用来源章节/原编号（New Customer / 原编号 T8）。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "字段、数据、期望一致，作用域限定明确。扣分点：场景「校验通过」与期望「未返回错误提示」的措辞可再统一。"
+      }
+    ],
+    "strengths": [
+      "Address 取值为具体地址字符串，符合 REQ-003 非空要求且不与需求冲突（需求未限制 Address 含数字）",
+      "明确仅判定 Address 的非空校验，其余字段不影响判定",
+      "步骤按执行顺序编写，操作对象与数据明确"
+    ],
+    "weaknesses": [
+      "正向期望未确认提交被受理，判定强度不足",
+      "前置条件引入需求未定义的浏览器版本约束",
+      "「其余字段」未给出具体取值"
+    ],
+    "recommendations": [
+      "期望结果补充正向证据：如「提交未被 Address 非空校验阻断，系统受理该次提交」",
+      "移除或标注「Chrome 27 及以上」为环境假设",
+      "指明 Address 校验反馈的观察位置（字段内联或页面汇总提示）"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-006",
+    "requirement_ids": [
+      "REQ-003"
+    ],
+    "requirement_match": "matched",
+    "total_score": 92.0,
+    "max_score": 100.0,
+    "percentage": 92.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "场景与 REQ-003 的反向语义直接对应：Address 留空并提交触发 must not be blank 拒绝；未声称覆盖空白字符等其它等价类，不额外扣分。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "步骤有序、可执行，「保持 Address 字段为空，不输入任何内容」表述明确，其余字段先填以隔离变量。扣分点：未说明错误提示的观察位置。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "期望给出拒绝与不可为空提示，并对提示文案保留业务确认，未把未明确事项写成确定规则。扣分点：「未被系统按有效输入接受」缺少可观测形态。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "测试数据明确为空值，其余字段已填用于隔离。扣分点：「Chrome 27 及以上」非需求证据；其余字段无具体取值。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "requirement_ids=REQ-003 明确，规则名引用一致。扣分点：未引用需求来源章节/原编号（New Customer / 原编号 T8）。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "场景、步骤、数据对空值的描述一致，无自相矛盾。扣分点：期望中关于提示文案的括注可移入备注区，使判定语句更紧凑。"
+      }
+    ],
+    "strengths": [
+      "空值操作明确，且其余字段已填，失败原因可唯一归因于 Address 非空规则",
+      "对未明确的提示文案保留「以业务方确认为准」，未臆造文案",
+      "步骤顺序清晰，字段与操作一一对应"
+    ],
+    "weaknesses": [
+      "「未被接受」缺少可观测判定形态",
+      "前置条件含需求未定义的浏览器版本约束",
+      "其余字段未列具体取值，不可复原"
+    ],
+    "recommendations": [
+      "将「未被接受」细化为可观测结果：如「提交被阻断，Address 字段标注不可为空，未生成客户记录」",
+      "移除或标注「Chrome 27 及以上」为环境假设",
+      "在步骤中指明 Address 错误提示的观察位置"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-007",
+    "requirement_ids": [
+      "REQ-004"
+    ],
+    "requirement_match": "matched",
+    "total_score": 90.0,
+    "max_score": 100.0,
+    "percentage": 90.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "场景与 REQ-004「City Field must not be blank」正向语义一致，以「Shanghai」验证非空校验通过，并限定只判定 City 的非空结果。扣分点：仅断言不出现该错误提示，未确认提交被受理，正向闭环不完整。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "步骤有序、可执行，含登录、进入页面、填写「Shanghai」、Submit、查看 City 校验结果。扣分点：未指明 City 校验反馈的观察位置。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "期望可观测但不完整：只声明不出现 must not be blank 相关提示，未给出 City 取值被接受/提交被受理的正向证据。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "City 数据具体且不与需求冲突，其余字段隔离说明清楚。扣分点：「Chrome 27 及以上」为需求外的未证实环境约束；其余字段未列具体取值。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "requirement_ids=REQ-004 明确，规则名引用一致。扣分点：未引用来源章节/原编号（New Customer / 原编号 T12）。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "表述专业、字段与数据一致，作用域限定清楚。扣分点：场景「校验通过」与期望「未返回错误提示」措辞可再统一。"
+      }
+    ],
+    "strengths": [
+      "City 取值「Shanghai」具体，满足 REQ-004 非空要求",
+      "明确仅判定 City 的非空校验，避免跨字段混入",
+      "步骤顺序清晰、数据明确，可直接执行"
+    ],
+    "weaknesses": [
+      "正向期望缺少提交被受理的确认，判定强度不足",
+      "前置条件引入需求未定义的浏览器版本约束",
+      "其余字段未给出具体取值"
+    ],
+    "recommendations": [
+      "期望结果补充正向证据：如「提交未被 City 非空校验阻断，系统受理该次提交」",
+      "移除或标注「Chrome 27 及以上」为环境假设",
+      "补充 City 校验反馈的观察位置说明"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-008",
+    "requirement_ids": [
+      "REQ-004"
+    ],
+    "requirement_match": "matched",
+    "total_score": 92.0,
+    "max_score": 100.0,
+    "percentage": 92.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "场景与 REQ-004 反向语义直接对应：City 留空提交触发 must not be blank 拒绝；未声称覆盖空格等其它等价类，不额外扣分。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "步骤有序、可执行，「保持 City 字段为空，不输入任何内容」明确，其余字段先填以隔离。扣分点：未说明错误提示的观察位置。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "期望给出拒绝与不可为空提示，并对提示文案保留业务确认。扣分点：「未被系统按有效输入接受」缺少可观测形态。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "测试数据明确为空值，其余字段已准备用于隔离。扣分点：「Chrome 27 及以上」非需求证据；其余字段无具体取值。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "requirement_ids=REQ-004 明确，规则名引用一致。扣分点：未引用需求来源章节/原编号（New Customer / 原编号 T12）。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "场景、步骤、数据、期望对空值处理一致。扣分点：场景用「未提供」、步骤用「保持为空」，术语可统一为「留空」。"
+      }
+    ],
+    "strengths": [
+      "空值场景操作明确，其余字段已填，失败可唯一归因于 City 非空规则",
+      "对未明确的提示文案保留业务确认，未臆造确定规则",
+      "步骤顺序清晰，字段与操作对应明确"
+    ],
+    "weaknesses": [
+      "「未被接受」缺少可观测判定形态",
+      "前置条件含需求未定义的浏览器版本约束",
+      "其余字段未列具体取值"
+    ],
+    "recommendations": [
+      "将「未被接受」细化为可观测结果：如「提交被阻断，City 字段标注不可为空，未生成客户记录」",
+      "移除或标注「Chrome 27 及以上」为环境假设",
+      "统一「未提供/保持为空」表述为「留空」，并补充提示观察位置"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-009",
+    "requirement_ids": [
+      "REQ-005"
+    ],
+    "requirement_match": "matched",
+    "total_score": 89.0,
+    "max_score": 100.0,
+    "percentage": 89.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "场景与 REQ-005「State must not be blank」正向语义一致，以「Shanghai」验证非空校验通过，并限定只判定 State 的非空结果。扣分点：仅断言不出现该错误提示，未确认提交被受理，正向闭环不完整。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "步骤有序，含登录、进入页面、填写 State、Submit、查看结果。扣分点：第 3 步写「在 State 字段填写州/省信息」，未确认 State 是自由文本框还是下拉选择；若为下拉控件则该「填写」步骤不可直接执行；同时未说明校验反馈的观察位置。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "期望可观测但仅排除 must not be blank 提示，未给出 State 取值被接受/提交被受理的正向证据，判定强度不足。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "State 数据具体、满足非空要求，其余字段隔离说明清楚。扣分点：「Chrome 27 及以上」为需求外的未证实环境约束；其余字段未列具体取值。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "requirement_ids=REQ-005 明确，规则名引用一致。扣分点：未引用需求来源章节/原编号（New Customer / 原编号 T16）。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "文本一致、作用域限定明确。扣分点：步骤写「填写州/省信息『Shanghai』」，州/省语义与上海这一取值的关系未说明，且与 REQ-005 无关，属用例自行添加的描述。"
+      }
+    ],
+    "strengths": [
+      "State 取值具体，满足 REQ-005 非空要求且不与需求冲突",
+      "明确仅判定 State 的非空校验，作用域收窄得当",
+      "步骤顺序清晰，含具体字段与取值"
+    ],
+    "weaknesses": [
+      "步骤假定 State 为可自由填写的文本框，未确认控件类型，若为下拉则步骤不可执行",
+      "正向期望缺少提交被受理的确认",
+      "前置条件引入需求未定义的浏览器版本约束；其余字段未列具体取值"
+    ],
+    "recommendations": [
+      "确认 State 控件类型后改写步骤：下拉则改为「选择 Shanghai」，文本框则保留「填写」",
+      "期望结果补充正向证据：如「提交未被 State 非空校验阻断，系统受理该次提交」",
+      "移除或标注「Chrome 27 及以上」为环境假设，并补充 State 校验反馈的观察位置"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-010",
+    "requirement_ids": [
+      "REQ-005"
+    ],
+    "requirement_match": "matched",
+    "total_score": 91.0,
+    "max_score": 100.0,
+    "percentage": 91.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "场景与 REQ-005 反向语义直接对应：State 留空提交触发 must not be blank 拒绝；未声称覆盖其它等价类，不额外扣分。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "步骤有序，「保持 State 字段为空，不输入任何内容」明确，其余字段先填以隔离。扣分点：未确认 State 控件类型（若必填下拉，留空方式可能是保持默认未选项，与「不输入任何内容」描述不完全一致）；未说明错误提示的观察位置。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "期望给出拒绝与不可为空提示，并对提示文案保留业务确认，未把未明确事项写成确定规则。扣分点：「未被系统按有效输入接受」缺少可观测形态。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "测试数据明确为空值，其余字段已准备用于隔离。扣分点：「Chrome 27 及以上」非需求证据；其余字段无具体取值。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "requirement_ids=REQ-005 明确，规则名引用一致。扣分点：未引用需求来源章节/原编号（New Customer / 原编号 T16）。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "场景、步骤、数据、期望对空值处理一致，无自相矛盾。扣分点：场景「未提供」与步骤「保持为空」术语可统一。"
+      }
+    ],
+    "strengths": [
+      "空值场景操作明确，其余字段已填，失败可唯一归因于 State 非空规则",
+      "对未明确的提示文案保留业务确认，未臆造文案",
+      "步骤顺序清晰，字段与操作对应明确"
+    ],
+    "weaknesses": [
+      "未确认 State 控件类型，留空方式对下拉控件描述不够精确",
+      "「未被接受」缺少可观测判定形态",
+      "前置条件含需求未定义的浏览器版本约束；其余字段未列具体取值"
+    ],
+    "recommendations": [
+      "确认 State 控件类型后细化留空操作（如「保持下拉为未选择状态」）",
+      "将「未被接受」细化为可观测结果：如「提交被阻断，State 字段标注不可为空，未生成客户记录」",
+      "移除或标注「Chrome 27 及以上」为环境假设，并补充提示观察位置"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-011",
+    "requirement_ids": [
+      "REQ-006"
+    ],
+    "requirement_match": "matched",
+    "total_score": 93.0,
+    "max_score": 100.0,
+    "percentage": 93.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "场景“已填写 PIN Code → 非空校验通过”与 REQ-006 的唯一规则“Pin - PIN Code must not be blank”完全一致；用例显式声明不断言位数校验，未越界引入 REQ-007 的规则，也未把未确认的错误文案写成确定规则。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "步骤有序且可执行：登录→进入 New Customer→填写其余字段→输入 560001→Submit→查看 PIN 字段校验结果；但第 5 步仅泛述“查看校验结果”，未指明提示的展示位置（字段旁/页面提示区/弹窗），观察点可再具体。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "结果可判定（系统未返回 must not be blank 相关提示），且与步骤、测试数据一致；但未给出“通过”的正向可观测信号（如提交被接受、进入下一步或成功保存），仅以“无错误提示”作为判据。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "已给出角色（Manager）、页面状态、浏览器版本、其余字段数据隔离策略，并给出 PIN Code=560001 的具体值；不足是“其余字段的可录入数据”未给出任何示例值，复用时需执行人自行推断。"
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "requirement_ids 明确映射 REQ-006，scenario、steps、expected_result 均围绕该条规则，未混入其他需求编号。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "全文逻辑一致，测试类型 Positive 与预期结果匹配；仅“其余字段”表述较泛，且“must not be blank”中文/英文混用但含义无歧义。"
+      }
+    ],
+    "strengths": [
+      "精准对齐 REQ-006 的单条非空规则，未夹带位数校验断言",
+      "通过“其余字段填入已准备的可录入数据”隔离变量，避免其他字段校验干扰判定",
+      "前置条件与步骤重复声明了判定边界（不断言位数），可执行性强"
+    ],
+    "weaknesses": [
+      "第 5 步未指明错误提示的展示位置，观察点不够具体",
+      "“其余字段的可录入数据”未给出示例值，不同执行人可能填出不同数据",
+      "正向通过仅以“未出现错误提示”作为判据，缺少“提交被接受”的可观测结果"
+    ],
+    "recommendations": [
+      "在步骤 5 明确提示的展示位置，例如“查看 PIN 字段下方/页面顶部提示区的校验信息”",
+      "在 test_data 中补 1～2 个其余字段的示例值（如 Customer Name、Mobile），保证可复现",
+      "在预期结果中补充正向观测点，例如“表单被系统接受，未停留在校验失败状态”"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-012",
+    "requirement_ids": [
+      "REQ-006"
+    ],
+    "requirement_match": "matched",
+    "total_score": 93.0,
+    "max_score": 100.0,
+    "percentage": 93.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "场景“PIN 为空即提交 → 系统拒绝”直接覆盖 REQ-006 的反面情形；预期结果保留“具体提示文案以业务方确认为准”，未把需求中未确认的文案固化为确定业务规则。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "步骤可执行且顺序合理，第 3 步明确“保持 PIN 字段为空，不输入任何内容”使空值构造无歧义；第 5 步仍未指定提示展示位置，观察方式略泛。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "两条断言均清晰可判定：系统返回不可为空的错误提示、提交数据未被按有效输入接受；但“提交的数据未被系统按有效输入接受”未落到界面可观测现象（如停留在原页面、未生成记录）。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "角色、页面状态、浏览器、其余字段隔离数据均已声明，PIN 空值以“空（不输入任何内容）”明确表达；其余字段仍无示例值。"
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "单一映射 REQ-006，scenario 与 expected_result 均引用 must not be blank 规则，可清晰回溯。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Negative 类型与空值输入、拒绝预期一致；“具体提示文案以业务方确认为准”的保留语恰当，未与需求冲突。"
+      }
+    ],
+    "strengths": [
+      "空值构造明确（不输入任何内容），消除了“空字符串 vs 空格”的歧义",
+      "保留了未确认文案的不确定性，未把 TBD 项写成确定的业务规则",
+      "预期结果同时断言“错误提示”与“输入未被接受”，判定维度较完整"
+    ],
+    "weaknesses": [
+      "未指明错误提示的展示位置与形式",
+      "“提交的数据未被系统按有效输入接受”缺少界面级可观测判据",
+      "其余字段未给出示例值"
+    ],
+    "recommendations": [
+      "补充提示展示位置（字段旁/页面顶部提示区）",
+      "将“未被接受”落为可观测现象，例如“页面停留在 New Customer，未生成客户记录”",
+      "在 test_data 中补充其余字段的示例值"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-013",
+    "requirement_ids": [
+      "REQ-007"
+    ],
+    "requirement_match": "matched",
+    "total_score": 89.0,
+    "max_score": 100.0,
+    "percentage": 89.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "用 6 位 123456 验证 REQ-007“must have 6 Digits”的合规情形，场景与该条规则完全对应；预期结果显式排除其他字段校验判定，未越界。未给满分是因为仅断言“未返回位数错误”，未说明合规输入被接受后的可观测结果。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "步骤顺序正确但偏简：仅 3 步，未包含登录与进入 New Customer 页面的动作（虽在前置条件中声明已登录已进入），执行时的起点衔接依赖前置条件；也未指明查看校验结果的位置。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "“PIN Code 为 6 位，未针对位数返回错误提示”可判定，且与步骤一致；缺少正向可观测的接受信号，且未说明若同时出现其他字段错误时如何隔离判定（虽已声明其他字段不在范围内）。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 12.0,
+        "max_score": 15.0,
+        "reason": "给出角色、页面元素（PIN、Submit、Reset）、浏览器与 PIN=123456；但未说明其余字段是否已填写，Submit 时其他字段的空值校验可能干扰对本条位数规则的观察，数据隔离不足。"
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "明确映射 REQ-007，规则措辞“must have 6 Digits”与需求标题一致，可清晰回溯。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Positive 类型与合规输入、无错误预期一致；前置条件声明已登录而步骤未含登录，衔接略需读者自行补全，但无逻辑矛盾。"
+      }
+    ],
+    "strengths": [
+      "测试数据 123456 精确命中 6 位合规等价类",
+      "预期结果明确隔离其他字段校验结果，避免判定范围膨胀",
+      "前置条件列出了页面关键元素（PIN、Submit、Reset）"
+    ],
+    "weaknesses": [
+      "未说明其余字段是否已填写，存在其他字段空值校验干扰观察的风险",
+      "步骤未包含登录/进入页面的动作，起点依赖前置条件",
+      "缺少“合规输入被接受”的正向可观测结果"
+    ],
+    "recommendations": [
+      "在前置条件与测试数据中补充“其余字段已填入可录入数据”的说明或示例值",
+      "在步骤 1 前补“以 Manager 登录并进入 New Customer 页面”，使步骤自包含",
+      "在预期结果中补充正向观测点，如“系统未阻止提交/PIN 字段无位数报错”"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-014",
+    "requirement_ids": [
+      "REQ-007"
+    ],
+    "requirement_match": "matched",
+    "total_score": 89.0,
+    "max_score": 100.0,
+    "percentage": 89.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "以 5 位（6 位下限减 1）作为边界值验证 REQ-007 的位数规则，属于该规则的直接边界证据；测试类型标为 Boundary 与内容相符。未满分是因为未说明拒绝后的界面可观测状态。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "步骤可执行、顺序正确；但仅 3 步且未包含登录/进入页面动作，也未指明校验提示的展示位置，执行细节偏薄。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "“位数不等于 6 位，系统不接受并返回错误提示”可判定，并保留“具体提示文案以业务方确认为准”的不确定性；缺少拒绝后的可观测结果（停留页面/未创建记录）。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 12.0,
+        "max_score": 15.0,
+        "reason": "角色、页面元素、浏览器与 PIN=12345 齐备；同样未说明其余字段数据，且边界值“下限减 1”的依据来自用例自身推导（6 位规则的最小值减 1），未给出该推导说明。"
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "明确映射 REQ-007，场景与需求“must have 6 Digits”直接对应。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Boundary 类型、5 位输入与拒绝预期三者一致；前置声明已登录但步骤未含登录，衔接略弱。"
+      }
+    ],
+    "strengths": [
+      "选取 5 位作为 6 位的下边界外值，边界针对性强",
+      "预期结果保留未确认文案，未把提示文案固化为业务规则",
+      "明确指出“位数不等于 6 位”，判定标准与需求措辞一致"
+    ],
+    "weaknesses": [
+      "未说明其余字段是否已填，存在其他字段校验干扰",
+      "步骤缺少登录/导航动作且未指明提示展示位置",
+      "拒绝后的可观测界面状态（停留/未创建）未说明"
+    ],
+    "recommendations": [
+      "补充其余字段已填可录入数据的说明",
+      "步骤 1 前补登录与进入 New Customer 页面的动作",
+      "在预期结果中增加“系统阻止提交、停留在 New Customer 页面”的可观测断言"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-015",
+    "requirement_ids": [
+      "REQ-007"
+    ],
+    "requirement_match": "matched",
+    "total_score": 89.0,
+    "max_score": 100.0,
+    "percentage": 89.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "以 7 位（6 位上限加 1）验证 REQ-007 的超长边界，与“must have 6 Digits”规则直接对应，与 EVAL-004 形成上下边界互补；未满分原因同 EVAL-004——缺少拒绝后的可观测状态。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "步骤顺序正确可执行，输入值明确；但未包含登录/进入页面动作，未指明提示展示位置。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "“系统不接受并返回错误提示，表明不符合 6 位规则”清晰可判定，保留文案待确认；未落到界面级可观测现象。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 12.0,
+        "max_score": 15.0,
+        "reason": "角色、页面元素、浏览器、PIN=1234567 齐备；其余字段数据缺失，且未说明“上限加 1”的推导依据。"
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "单一映射 REQ-007，场景措辞与需求规则一致，可清晰回溯。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Boundary 类型与 7 位输入、拒绝预期一致；前置已声明登录但步骤未体现，衔接略弱。"
+      }
+    ],
+    "strengths": [
+      "7 位上边界外值与 5 位下边界外值配合，位数规则的边界覆盖完整",
+      "保留错误文案待业务确认，未虚构确定文案",
+      "预期结果直接引用“不符合 6 位规则”，判定标准明确"
+    ],
+    "weaknesses": [
+      "未说明其余字段数据，可能引入干扰性校验",
+      "步骤缺少登录/导航与提示展示位置",
+      "拒绝后的可观测状态未描述"
+    ],
+    "recommendations": [
+      "补充其余字段已填数据的前置说明",
+      "补充登录与进入页面步骤，并指明提示展示位置",
+      "增加“提交被阻止、页面停留在 New Customer”的可观测断言"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-016",
+    "requirement_ids": [
+      "REQ-008"
+    ],
+    "requirement_match": "matched",
+    "total_score": 90.0,
+    "max_score": 100.0,
+    "percentage": 90.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "已填写手机号码验证 REQ-008“Mobile no must not be blank”，场景与需求一致；预期结果显式把长度、号段、格式排除在判定范围外，未越界引入需求未规定的规则。未满分是因为仅断言“无空值错误提示”，缺正向接受的可观测结果。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "步骤可执行、顺序正确；但仅 3 步且未含登录/进入页面动作，也未说明在何处查看 Telephone Number 的校验结果。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "“已填写内容，未返回空值错误提示”可判定，且与步骤、数据一致；未给出提交被接受的正向观测点。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "给出角色、页面元素（Telephone Number、Submit、Reset）、浏览器与号码 9876543210；未说明其余字段是否填写，也未说明该号码是否需为系统可接受/未重复的号码（本条规则只需非空，故影响有限）。"
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "明确映射 REQ-008，字段名与需求“Telephone Number – Mobile no”一致。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Positive 类型与已填写输入、无空值报错预期一致；前置已声明登录但步骤起点未衔接，略有跳跃。"
+      }
+    ],
+    "strengths": [
+      "明确排除长度、号段、格式的判定，严格贴合本条非空规则",
+      "测试数据 9876543210 是具体可用的示例值，且不违反需求",
+      "字段名与需求原文一致，便于回溯"
+    ],
+    "weaknesses": [
+      "未说明其余字段是否已填写",
+      "步骤缺少登录/进入页面动作与提示展示位置",
+      "正向通过缺少可观测的接受信号"
+    ],
+    "recommendations": [
+      "在前置条件中补充“其余字段已填入可录入数据”",
+      "步骤 1 前补登录与进入 New Customer 页面，并指明提示展示位置",
+      "预期结果补充“提交未被系统拒绝”的可观测断言"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-017",
+    "requirement_ids": [
+      "REQ-008"
+    ],
+    "requirement_match": "matched",
+    "total_score": 90.0,
+    "max_score": 100.0,
+    "percentage": 90.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "手机号为空即提交覆盖 REQ-008 的反面情形，与“must not be blank”直接对应；未满分是因为未描述拒绝后的界面可观测状态。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "步骤明确“不填写，保持为空”，可执行；但未含登录/进入页面动作，未指明查看校验提示的位置。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "“系统不接受并返回错误提示，表明不可为空”可判定，且保留“具体提示文案以业务方确认为准”；未落到可观测的界面状态。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "角色、页面元素、浏览器与空值 \"\" 齐备；未说明其余字段数据，也未说明构造空值的方式（不输入 vs 清空后留空字符串）。"
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "单一映射 REQ-008，场景措辞与需求一致。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Negative 类型与空值输入、拒绝预期一致；步骤起点依赖前置条件，衔接略弱。"
+      }
+    ],
+    "strengths": [
+      "空值以 \"\" 明确表达，测试数据无歧义",
+      "保留提示文案待确认，未虚构确定业务规则",
+      "断言“表明该字段不可为空”，与需求规则直接对应"
+    ],
+    "weaknesses": [
+      "未说明其余字段数据，其他字段的空值校验可能与本条判定混淆",
+      "步骤缺少登录/导航与提示展示位置",
+      "未描述拒绝提交后的界面状态"
+    ],
+    "recommendations": [
+      "补充其余字段已填数据的前置说明",
+      "补充登录/进入页面步骤并指明提示展示位置",
+      "预期结果增加“提交被阻止、停留在 New Customer 页面”的断言"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-018",
+    "requirement_ids": [
+      "REQ-009"
+    ],
+    "requirement_match": "matched",
+    "total_score": 87.0,
+    "max_score": 100.0,
+    "percentage": 87.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "已填写邮箱验证 REQ-009“Email ID must not be blank”，场景对齐；预期结果把邮箱格式有效性排除在本用例之外，符合“只判定本条规则”的要求。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "步骤可执行、顺序正确；但未含登录/进入页面动作，也未指明 Email Id 校验提示的展示位置。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "“已填写内容，未返回空值错误提示”可判定；但预期结果中写入了“邮箱格式有效性由源需求所述的 T28 单独规定”，该来源编号不在本用例所附的 REQ-009 证据内，属于用例自行引入的需求外事实，削弱了结果陈述的严谨性。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "角色、页面元素、浏览器与邮箱 customer.test@example.com 齐备；未说明其余字段是否填写。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "主映射 REQ-009 清晰，但预期结果中额外引用了所附需求之外的 T28 编号，引入了本用例需求范围外的溯源信息。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 8.0,
+        "max_score": 10.0,
+        "reason": "Positive 类型与预期一致，但混入了需求上下文之外的 T28 引用；另外前置声明已登录而步骤未含登录，衔接需读者补全。"
+      }
+    ],
+    "strengths": [
+      "使用符合业务语义的示例邮箱，且与需求规则不冲突",
+      "明确把邮箱格式有效性排除在判定范围外，避免与本条非空规则混淆",
+      "场景与 REQ-009 的非空规则直接对应"
+    ],
+    "weaknesses": [
+      "预期结果引用了所附需求之外的 T28 来源编号，属于用例自引入的需求外事实",
+      "未说明其余字段是否已填写",
+      "步骤缺少登录/进入页面动作与提示展示位置"
+    ],
+    "recommendations": [
+      "删除 T28 引用或改为中性的“邮箱格式由其他独立规则规定”，避免引入需求外事实",
+      "在前置条件与测试数据中补充其余字段已填数据的说明",
+      "补充登录/进入页面步骤，并指明 Email Id 校验提示的展示位置"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-019",
+    "requirement_ids": [
+      "REQ-009"
+    ],
+    "requirement_match": "matched",
+    "total_score": 90.0,
+    "max_score": 100.0,
+    "percentage": 90.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "邮箱为空即提交覆盖 REQ-009 的反面情形，与“must not be blank”直接对应；未满分是因为未描述拒绝后的界面可观测状态。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "步骤明确“不填写 Email Id，保持为空”，可执行；但未含登录/进入页面动作，未指明提示展示位置。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "“系统不接受并返回错误提示，表明该字段不可为空”清晰可判定，并保留文案待确认；缺少界面级可观测的拒绝结果。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "角色、页面元素、浏览器与空值 \"\" 齐备；未说明其余字段数据，也未区分“不输入”与“输入空格”的构造方式。"
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "单一映射 REQ-009，字段名 Email Id 与需求一致，未引用需求外编号。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Negative 类型与空值输入、拒绝预期一致；步骤起点依赖前置条件，衔接略弱。"
+      }
+    ],
+    "strengths": [
+      "空值构造明确，测试数据以 \"\" 表示",
+      "保留提示文案待业务确认，未把未确认信息写成确定规则",
+      "断言与需求的非空规则一一对应"
+    ],
+    "weaknesses": [
+      "未说明其余字段数据，可能与其他字段的空值校验混淆",
+      "步骤缺少登录/导航与提示展示位置",
+      "未描述拒绝提交后的界面状态"
+    ],
+    "recommendations": [
+      "补充其余字段已填数据的前置说明",
+      "补充登录/进入页面步骤并指明提示展示位置",
+      "预期结果增加“提交被阻止、页面停留在 New Customer”的可观测断言"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-020",
+    "requirement_ids": [
+      "REQ-011"
+    ],
+    "requirement_match": "matched",
+    "total_score": 89.0,
+    "max_score": 100.0,
+    "percentage": 89.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "在 Balance enquiry 页面填写 Account No 验证 REQ-011“Account No must not be blank”，场景与需求及其 Balance enquiry 归属一致；预期结果把余额展示结果排除在判定外，未越界。未满分是因为仅断言“未因空值拒绝提交”，未给出正向可观测结果。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "步骤顺序正确（填写账号→Submit→查看 Account No 校验结果）、可执行；但未包含登录与进入 Balance enquiry 页面的动作，也未指明校验提示的展示位置。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "“系统未因 Account No 空值拒绝本次提交”可判定且与步骤一致，同时排除余额展示的判定；但未说明提交成功的可观测现象（如进入余额结果页面）。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 12.0,
+        "max_score": 15.0,
+        "reason": "给出页面元素（Account No、Submit、Reset）、执行角色 Manager、账号 ACC10001；但缺少“已登录系统”与浏览器环境的声明，且“可查询余额的账号号”未说明该账号在系统中已存在/如何确认，正向执行依赖未声明的状态。"
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "单一映射 REQ-011，页面与字段（Balance enquiry / Account No）与需求归属一致，可清晰回溯。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Positive 类型与预期一致；前置条件说“已进入页面”但未说明登录与浏览器环境，步骤同样未含登录，信息一致性有小缺口。"
+      }
+    ],
+    "strengths": [
+      "页面与字段归属正确对应 REQ-011 的 Balance enquiry 场景",
+      "使用具体示例账号 ACC10001，且明确余额展示不作为判定项",
+      "测试数据同时标注执行角色，责任归属清晰"
+    ],
+    "weaknesses": [
+      "前置条件未声明“已以 Manager 登录系统”及浏览器环境",
+      "未说明示例账号在系统中已存在且可查询，正向场景的前置状态不完整",
+      "步骤缺少登录/进入页面动作与提示展示位置"
+    ],
+    "recommendations": [
+      "前置条件补充“已以 Manager 角色登录系统”与浏览器版本要求",
+      "补充账号已在系统中存在并可查询余额的确认方式（如通过既有客户账号创建/查询获得）",
+      "步骤 1 前补登录与进入 Balance enquiry 页面，并指明 Account No 校验提示的展示位置"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-021",
+    "requirement_ids": [
+      "REQ-011"
+    ],
+    "requirement_match": "matched",
+    "total_score": 89.0,
+    "max_score": 100.0,
+    "percentage": 89.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "用例专属 REQ-011 只含一条显式规则“Account No must not be blank”，本用例以 Account No 留空提交这一 Negative 场景直接命中该规则，并在期望结果中原样引用规则文本，对齐度高。扣 2 分：期望结果只写到“给出反馈”即止，未把该场景下任何可观察的最小行为（如余额查询未返回结果、页面停留）落到 Attached Requirement 或用例自身证据中。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "步骤 1–3 顺序合理、可直接执行：保持字段为空→点击 Submit→查看该字段反馈，且第 3 步显式设置了观察点。扣 2 分：未区分提交后“页面停留在原页”与“提示出现位置”，也未说明是否需要在出现提示后再确认查询未执行。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "期望结果明确“系统不接受该输入并给出反馈，表明 Account No 不可为空”，并把反馈形式与文案标注为“以业务方确认为准”，未把未明确信息写成确定业务规则，处理得当。扣 3 分：缺任何可判定的观测锚点（字段级提示出现位置/提交是否被阻断），判定完全依赖后续业务确认。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "前置条件说明了已进入 Balance enquiry 页面及其包含字段，测试数据给出明确的空 Account No 与“Manager”角色，足够启动该场景。扣 2 分：前置条件写“Manager 或 Customer”二选一而测试数据锁定 Manager，未说明角色选择是否需要分别执行；进入该页面的方式也未给出。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "requirement_ids 明确标注 REQ-011，期望结果直接引用“must not be blank”规则文本，trace 路径清晰。扣 1 分：未在用例正文标注 Requirement 的 source_section（Balance enquiry / T30）或标题原文，追溯依赖外部映射。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "场景、类型（Negative）、优先级、前置条件、步骤、期望结果之间逻辑自洽，术语（Account No / Submit / Balance enquiry）前后一致，表述专业。扣 1 分：Account No 字段在页面上的确切控件名称未与前置条件中的字段清单进一步对齐（仅以同名处理）。"
+      }
+    ],
+    "strengths": [
+      "单一场景精准命中 REQ-011 唯一显式规则，Negative 类型与留空提交完全一致",
+      "期望结果保留“反馈形式与具体文案以业务方确认为准”，未将未明确项固化为确定业务规则",
+      "步骤包含专门的“查看系统对 Account No 字段返回的反馈”观察步骤，可执行性较好",
+      "测试数据给出了明确的空值与管理角色，前置条件列出了页面所含字段"
+    ],
+    "weaknesses": [
+      "期望结果缺少最小可判定锚点，仅表述为“给出反馈”，判定标准完全外置",
+      "前置条件保留 Manager/Customer 两种角色，而测试数据只用 Manager，角色版本未收窄",
+      "未说明提交后页面状态（是否停留、是否清空）或查询是否被阻断"
+    ],
+    "recommendations": [
+      "在期望结果补充一条可判定断言，例如“Account No 字段处出现非空提示，且本次余额查询未返回任何账户余额结果”",
+      "将前置条件收窄为测试数据所用的 Manager 角色，或注明 Customer 需另行执行同类用例",
+      "增加一步：确认提交后页面停留在 Balance enquiry 且未产生查询结果，同时记录提示出现位置"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-022",
+    "requirement_ids": [
+      "REQ-012"
+    ],
+    "requirement_match": "matched",
+    "total_score": 82.0,
+    "max_score": 100.0,
+    "percentage": 82.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 21.0,
+        "max_score": 25.0,
+        "reason": "用例专属 REQ-012 仅含“Amount Lower Limit is required”一条规则，本用例以填写该字段后提交来证明满足必填规则，方向正确。扣 4 分：期望结果额外断言“系统按所填 date 与 transaction value（Amount Lower Limit）条件过滤并展示交易”，该过滤/展示行为不在该 Rule 的显式证据内，属用例自行引入的事实性假设。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "步骤 1–4 顺序清晰、边界动作（Submit）明确，过滤条件的填写顺序合理。扣 3 分：期望结果要求验证“展示过滤后的交易”，但步骤中没有对应的“查看/记录返回结果”步骤，Observable 动作缺失。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 15.0,
+        "max_score": 20.0,
+        "reason": "核心断言“系统接受本次提交且不出现 Amount Lower Limit 未填写的校验反馈”与规则一致。扣 5 分：其余断言（按日期与金额下限过滤并展示交易）缺少可度量判据——未说明应展示多少条、金额是否全部 ≥100、数据如何准备校验；同时该行为超出单条必填规则的证据范围。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 12.0,
+        "max_score": 15.0,
+        "reason": "测试数据给出 Amount Lower Limit=100 及角色，前置条件声明了 From Date≤To Date 与“系统中存在可查询的账户及其交易”，对该 Positive 场景必要。扣 3 分：账号与日期均为占位符未提供可执行样例；前置条件引用“文档 3.1 列明字段”并断言“Manager 可查看任意账户”，这两项均不在 Attached Requirement 证据内。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "requirement_ids 标注 REQ-012，期望结果直接引用“Amount Lower Limit is required”。扣 1 分：未标注 source_section（Customized Statement Form / T37），且正文中出现未在证据中的外部文档引用（文档 3.1），削弱纯粹的需求追溯链。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 8.0,
+        "max_score": 10.0,
+        "reason": "整体结构完整、术语一致、Positive 类型与高优先级设置合理。扣 2 分：期望结果同时混入“必填校验通过”与“过滤结果正确性”两个判定目标，单一场景边界不清；外部文档引用使读者无法自证。"
+      }
+    ],
+    "strengths": [
+      "以 Positive 场景补齐了该必填规则“满足时应被接受”的一侧",
+      "测试数据给出明确的下限值 100，便于判断是否按该值过滤",
+      "前置条件声明了 From Date 不晚于 To Date 及可查询账户/交易存在，为执行提供必要准备",
+      "期望结果同时声明“不出现必填校验反馈”，与规则直接呼应"
+    ],
+    "weaknesses": [
+      "期望结果断言了“按日期与 transaction value 过滤并展示交易”的整体查询行为，超出 REQ-012 单条必填规则的证据范围",
+      "过滤结果缺少可度量判据（条数、金额边界、与准备数据的对应关系）",
+      "步骤缺少“查看/记录返回结果”的观察步骤，与期望结果不匹配",
+      "前置条件引用“文档 3.1”并断言 Manager 可查看任意账户，属 Attached Requirement 之外的假设"
+    ],
+    "recommendations": [
+      "将期望结果回调至本规则边界：“提交被接受且不出现 Amount Lower Limit 必填提示”，如需验证过滤结果请拆分为独立用例",
+      "若保留过滤断言，补充可度量判据并说明准备数据，例如预设 3 条交易中 2 条金额 ≥100，则结果应返回这 2 条",
+      "增加一步“查看系统返回的交易列表”以承载期望结果中的展示断言",
+      "将“文档 3.1 列明字段”“Manager 可查看任意账户”标注为需业务确认的假设，或直接改为列出字段清单"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-023",
+    "requirement_ids": [
+      "REQ-012"
+    ],
+    "requirement_match": "matched",
+    "total_score": 89.0,
+    "max_score": 100.0,
+    "percentage": 89.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "Negative 场景（留空 Amount Lower Limit 提交）精确对应 REQ-012 的“Amount Lower Limit is required”，期望结果原样引用规则文本并说明“反馈形式与文案以业务方确认为准”，未固化未明确项。扣 2 分：“系统未按所填条件返回过滤后的交易结果”作为拒绝后的连带结果，未被需求显式定义，属轻微外延。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "步骤 1–4 顺序正确，且明确“保持 Amount Lower Limit 为空”这一关键动作，并其余字段有效以隔离目标字段。扣 3 分：缺少第 5 步“查看系统对 Amount Lower Limit 返回的校验反馈”，期望结果的判定没有对应的观察动作。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "期望结果给出三层断言：不接受提交、针对 Amount Lower Limit 给出必填反馈、未返回过滤结果，且保留业务确认限定语，与规则一致且较易判定。扣 2 分：未说明应仅出现 Amount Lower Limit 的必填反馈（即其他字段不应报错），也未指明提示位置。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "明确了 Customer 身份、本人账号、Amount Lower Limit 留空及日期有效性，足以执行本场景。扣 2 分：Account No / From Date / To Date 均为占位符而无样例值；前置条件“Customer 仅可查看其本人账户”不在 REQ-012 证据内（虽对本场景无实质影响）。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "标注 REQ-012 并在期望结果中引用“Amount Lower Limit is required”。扣 1 分：未体现 source_section（Customized Statement Form / T37）或 Requirement 标题原文。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Negative 类型、High 优先级与场景匹配，字段命名（Account No、From Date、To Date、Amount Lower Limit）前后一致，隔离设计说明清楚。扣 1 分：Customer 仅可查看自有账户等权限性陈述与后置断言混编，略增歧义。"
+      }
+    ],
+    "strengths": [
+      "精准覆盖必填规则的 Negative 一侧，且通过有效填写其余字段隔离目标字段",
+      "期望结果同时给出“不接受提交 + 必填反馈 + 未返回过滤结果”三层断言，判定性较强",
+      "保留了“具体形式与文案以业务方确认为准”的限定语，未臆造系统行为",
+      "明确了 Customer 角色与其本人账户，数据隔离清晰"
+    ],
+    "weaknesses": [
+      "步骤缺少“查看 Amount Lower Limit 校验反馈”这一必需的观察步骤",
+      "未断言除 Amount Lower Limit 外不应出现其他字段级错误，可能出现误判为通过",
+      "日期与账号均为占位符，缺少可直接执行的样例数据",
+      "“Customer 仅可查看本人账户”属 Attached Requirement 之外的权限假设"
+    ],
+    "recommendations": [
+      "增加第 5 步“查看并记录系统对 Amount Lower Limit 字段返回的校验反馈”",
+      "在期望结果补充“其余已填写字段不应产生校验错误”，避免多错误掩盖目标断言",
+      "为 Account No、From Date、To Date 提供具体样例值（或注明由已有的有效数据集提供）",
+      "将“Customer 仅可查看本人账户”标为业务确认项，或说明其来源"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-024",
+    "requirement_ids": [
+      "REQ-013"
+    ],
+    "requirement_match": "matched",
+    "total_score": 86.0,
+    "max_score": 100.0,
+    "percentage": 86.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 22.0,
+        "max_score": 25.0,
+        "reason": "用例专属 REQ-013 只有“Account No must not be blank”，本用例以填写 Account Number 后提交来证明满足非空规则，方向正确且在第 6 步专门观察该字段反馈。扣 3 分：作为非空规则的 Positive 验证，除“未出现空值反馈”外未提供任何正面可观察证据，且本条独立不足以确认字段被真正读取。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "步骤 1–6 顺序合理，包含进入功能、填入三字段、提交、查看 Account No 字段校验结果，动作可执行。扣 3 分：未说明提交后应在何处观察（字段旁提示/页面顶部），也未要求确认页面未被回退或重置。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "期望结果明确把“存款是否最终执行成功”排除在判定依据之外，并列举了源需求未定义的因素（账号存在性、格式与长度、金额格式等），避免臆造规则，处理专业。扣 4 分：唯一的正面断言是“未因 Account No 为空拒绝/未出现空值反馈”，属否定式断言，缺少任何正向可观测结果，且提示文案与形式完全留白。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "测试数据给出 Amount Deposit=500、Description=Cash deposit 及 Manager 角色，并声明“仅校验 Account No 非空，不对其他字段做空值隔离”，与用例设计自洽。扣 2 分：Account Number 为占位符；前置条件引用“文档 3.1 列明字段”“Manager 可向任意账户存入款项”，不在 REQ-013 证据内。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "requirement_ids 标注 REQ-013，期望结果明示“REQ-013 Account No must not be blank”规则。扣 1 分：未标注 source_section（Deposit / T48），且 Account Number 与规则中的 Account No 的字段映射未在证据中说明。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "用例内部高度自洽：隔离说明、金额/描述已填写、期望结果的范围声明彼此一致，术语统一。扣 1 分：出现“文档 3.1”等外部文档引用，读者无法在给定证据内自证。"
+      }
+    ],
+    "strengths": [
+      "明确声明本用例仅校验 Account No 非空，并主动说明未对其他字段做空值隔离，范围界定清晰",
+      "期望结果主动排除“存款执行成功”结果，并列举源需求未定义的因素，未把缺失信息写成业务规则",
+      "第 6 步专门观察 Account No 字段返回的校验结果，针对性强",
+      "测试数据给出具体金额与描述，便于执行"
+    ],
+    "weaknesses": [
+      "期望结果仅依赖“未出现空值反馈”的否定式断言，无正向可观测结果",
+      "Account Number 仍为占位符，未给出准备好的具体账号",
+      "前置条件引用“文档 3.1”及“Manager 可向任意账户存入款项”，超出 Attached Requirement 证据",
+      "Account Number 与规则中 Account No 的字段映射未显式说明"
+    ],
+    "recommendations": [
+      "补充一条正向可观测断言，例如“Account Number 字段接受输入且提交后字段未被清空/未被回退”",
+      "为 Account Number 提供具体已存在的账号，或在测试数据表中注明其来源",
+      "将“文档 3.1 列明字段”“Manager 可向任意账户存入款项”改为用例自列的字段清单并标注为已确认背景",
+      "在前置条件中显式声明 Account Number 即规则所指的 Account No 字段"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-025",
+    "requirement_ids": [
+      "REQ-013"
+    ],
+    "requirement_match": "matched",
+    "total_score": 90.0,
+    "max_score": 100.0,
+    "percentage": 90.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "Negative 场景（Account Number 留空提交 Deposit）直接命中 REQ-013 的“Account No must not be blank”，并通过有效填写 Amount Deposit、Description 完成字段隔离。扣 2 分：期望结果中“本次存款未被接受执行；不产生存款成功结果”是规则拒绝后的后果推断，源需求并未定义，应标注为预期行为假设。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "步骤 1–4 顺序正确、动作明确：进入功能→保持目标字段为空→填写其余字段→提交，隔离设计落到步骤层。扣 2 分：缺少“查看/记录 Account Number 字段反馈”的显式观察步骤，也未要求确认无存款结果产生。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "期望结果给出“不接受该输入 + 给出反馈 + 未被接受执行 + 不产生存款成功结果”四层断言，且保留“反馈形式与文案以业务方确认为准”。扣 2 分：反馈位置未指明；“不产生存款成功结果”缺涣可核对方式（如无成功提示/余额未变）。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "前置条件明确 Amount Deposit 与 Description 已填有效值以隔离目标字段，测试数据显式标注 Account Number 留空并给出 500 与 Cash deposit。扣 2 分：Account Number 场景内无需值，但被填入的其他字段未提供“有效”的判定口径；未说明执行后如何核对资金变动。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "标注 REQ-013 并在期望结果中引用“Account No must not be blank”。扣 1 分：未标注 source_section（Deposit / T51?/T48）与 Requirement 标题原文。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Negative 类型、High 优先级、隔离策略与期望结果逻辑一致，术语（Account Number/Account No）在期望结果中以规则文本衔接，整体可读性好。扣 1 分：字段名称 Account Number 与规则中的 Account No 未显式声明为同一字段。"
+      }
+    ],
+    "strengths": [
+      "明确通过有效填写其余字段来隔离 Account Number 的空值校验，避免多字段错误干扰判定",
+      "期望结果覆盖“拒绝输入 + 反馈 + 不产生成功结果”，并保留文案以业务确认为准的限定语",
+      "步骤简洁可执行，留空动作被显式书写（“保持 Account Number 为空不填写”）",
+      "测试数据用“（留空，不填写）”明确表达空值意图，不易误解为缺省值"
+    ],
+    "weaknesses": [
+      "未在步骤中设置“查看 Account Number 字段反馈”的观察动作",
+      "“本次存款未被接受执行、不产生存款成功结果”属源需求未定义的后果推断，未标注为假设",
+      "未说明 Amount Deposit/Description “有效”的判定口径",
+      "Account Number 与规则中的 Account No 缺显式映射说明"
+    ],
+    "recommendations": [
+      "增加一步“查看并记录系统对 Account Number 字段返回的校验反馈（含提示位置）”",
+      "将“不产生存款成功结果”标注为待业务确认的预期行为，并给出核对方式，如账户余额与交易记录未发生变动",
+      "明确 Amount Deposit=500、Description=Cash deposit 在本场景下视为有效值的依据（或标明为样例）",
+      "在前置条件中声明 Account Number 即 REQ-013 所指 Account No 字段"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-026",
+    "requirement_ids": [
+      "REQ-014"
+    ],
+    "requirement_match": "matched",
+    "total_score": 87.0,
+    "max_score": 100.0,
+    "percentage": 87.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 22.0,
+        "max_score": 25.0,
+        "reason": "以填写 Amount Deposit 后提交来验证 REQ-014“Amount field must not be blank”被满足，场景方向与规则一致，并在第 5 步专门观察该字段校验结果。扣 3 分：作为非空规则的 Positive 侧，除“未出现空值反馈”外无正向可观测证据；金额字段到 Amount Deposit 的映射未在证据内确认。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "步骤 1–5 顺序合理、覆盖进入→填写其余字段→填写金额→提交→查看反馈，动作可执行且包含取舍说明。扣 3 分：未说明在何处观察金额字段反馈（字段旁/页面汇总区），也未包含提交后页面/字段状态的确认。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "期望结果明确标注引用 REQ-014 原文，并将“存款是否执行成功”排除出判定范围，同时列举源需求未明确的金额属性（数据格式、币种、小数位、上下限、是否允许负值），未臆造规则，质量较好。扣 3 分：唯一断言为“未因金额为空被拒/未出现空值反馈”的否定式表述，缺正向观测锚点，且提示形式完全留白。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "测试数据给出 Amount Deposit=1500、Description=Deposit by manager 与 Manager 角色，并声明仅校验金额非空、不对其他字段做空值隔离，自洽。扣 2 分：Account Number 为占位符；前置条件引用“文档 3.1 列明字段”“Manager 可向任意账户存入款项”，不在 REQ-014 证据内。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "requirement_ids 标注 REQ-014 且期望结果点名“REQ-014 Amount field must not be blank”，追溯明确。扣 1 分：未标注 source_section（Deposit / T51）；规则称“Amount field”而用例用“Amount Deposit”，映射未在证据中说明。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "场景、隔离说明、步骤与期望结果相互支撑，术语统一，专业性较好。扣 1 分：外部文档引用（文档 3.1）与字段名不一致（Amount field / Amount Deposit）带来轻微歧义。"
+      }
+    ],
+    "strengths": [
+      "清楚声明仅校验金额字段非空且未对其他字段做空值隔离，范围自洽",
+      "期望结果列举了源需求未明确的金额属性，未把缺失信息补成业务规则",
+      "测试数据给出具体金额 1500 与描述，执行成本低",
+      "第 5 步明确要求查看系统针对 Amount Deposit 字段的返回结果"
+    ],
+    "weaknesses": [
+      "期望结果缺少正向可观测断言，仅靠“未出现空值反馈”的否定式判断",
+      "“Amount field”与“Amount Deposit”的字段对应关系未在 Attached Requirement 证据中确认",
+      "Account Number 使用占位符，未给出具体账号",
+      "前置条件中的“文档 3.1 列明字段”“Manager 可向任意账户存入款项”超出给定证据"
+    ],
+    "recommendations": [
+      "补充正向可观测断言，如“金额被系统接受并带入提交请求/字段未被清空”",
+      "在前置条件显式写明 Amount Deposit 即规则所指金额字段（Amount field）",
+      "使用具体已存在的收款账号替换占位符，并在 front/precondition 说明其已就绪",
+      "移除或标注“文档 3.1”引用，改为在用例内直接列出 Deposit 字段清单"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-027",
+    "requirement_ids": [
+      "REQ-014"
+    ],
+    "requirement_match": "matched",
+    "total_score": 90.0,
+    "max_score": 100.0,
+    "percentage": 90.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "Amount Deposit 留空提交的 Negative 场景直接对应 REQ-014 的“Amount field must not be blank”，并通过有效填写 Account Number 与 Description 完成隔离。扣 2 分：“本次存款未被接受执行、不产生存款成功结果”为源需求未定义的后果推断，应标注为预期行为假设而非确定规则。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "步骤 1–4 顺序正确，显式书写“保持 Amount Deposit 为空不填写”，并把其余字段填写放在前面以隔离目标字段。扣 2 分：缺少“查看/记录金额字段反馈”的观察步骤，也未要求确认无成功结果产生。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "期望结果给出“不接受 + 反馈 + 未被执行 + 无成功结果”四层断言，且保留“反馈形式与文案以业务方确认为准”，未臆造提示内容。扣 2 分：反馈位置与“无成功结果”的核对方式（成功提示缺失/余额未变）未指明。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "前置条件说明 Account Number 与 Description 已填有效内容用于隔离，测试数据明确标注 Amount Deposit 留空并给出具体账号占位符与描述文本。扣 2 分：Account Number 为占位符，且“已填写有效内容”未给出有效口径；未定义核对资金变动所需的可observation 手段。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "标注 REQ-014 并在期望结果中引用“Amount field must not be blank”。扣 1 分：未标注 source_section（Deposit / T51）与 Requirement 标题；金额字段名映射未显式说明。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Negative 类型、High 优先级、隔离设计与期望结果一致，整体易读。扣 1 分：规则文本用“Amount field”，用例用“Amount Deposit”，未声明同义。"
+      }
+    ],
+    "strengths": [
+      "留空目标字段的同时有效填写其余字段，隔离出金额字段的空值校验",
+      "期望结果覆盖“拒绝 + 反馈 + 不产生成功结果”，并保留文案待业务确认的限定语",
+      "测试数据用“（留空，不填写）”精确表达空值意图",
+      "步骤简短明确，留空动作被显式书写"
+    ],
+    "weaknesses": [
+      "缺少“查看金额字段校验反馈”的观察步骤",
+      "“存款未被接受执行”属源需求未定义的推断，未标注为假设",
+      "Account Number 占位符且“有效内容”口径未定义",
+      "Amount Deposit 与规则中的 Amount field 缺显式映射说明"
+    ],
+    "recommendations": [
+      "增加一步“查看并记录系统对 Amount Deposit 字段返回的校验反馈（含提示位置）”",
+      "将“不产生存款成功结果”标注为待业务确认，并给出核对方式（无成功提示、账户余额与交易记录无变动）",
+      "给出具体 Account Number 并说明其在本场景中有效，或引用已准备的数据集",
+      "在前置条件中声明 Amount Deposit 即 REQ-014 所指金额字段"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-028",
+    "requirement_ids": [
+      "REQ-015"
+    ],
+    "requirement_match": "matched",
+    "total_score": 87.0,
+    "max_score": 100.0,
+    "percentage": 87.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 22.0,
+        "max_score": 25.0,
+        "reason": "以填写 Description 后提交来验证 REQ-015“Description must not be blank”被满足，场景方向正确，且第 5 步专门查看该字段返回的校验结果。扣 3 分：非空规则的 Positive 侧仅靠“未出现空值反馈”这一否定式断言，无正向可观测证据；Description 字段边界（长度、字符）虽被正确标为未明确，但也使期望结果缺乏可核判定。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "步骤 1–5 顺序合理，包含进入→填写其余字段→填写 Description→提交→查看该字段反馈，可执行性良好。扣 3 分：未指明观察反馈的具体位置，也未包含提交后描述是否被系统接受的确认动作。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "期望结果点名 REQ-015 原文，明确将“存款是否执行成功”排除出判定范围，并指出源需求未明确 Description 的长度限制与允许字符，未臆造规则，表述克制。扣 3 分：唯一断言是“未因 Description 为空被拒/未出现空值反馈”，无正向结果锚点，提示形式完全留白。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "测试数据给出 Description=Monthly cash deposit、Amount Deposit=2000 与 Manager 角色，并声明仅校验 Description、不对其他字段做空值隔离，自洽。扣 2 分：Account Number 为占位符；前置条件引用“文档 3.1 列明字段”“Manager 可向任意账户存入款项”，不在 REQ-015 证据内。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "requirement_ids 标注 REQ-015 且期望结果直接引用“REQ-015 Description must not be blank”。扣 1 分：未标注 source_section（Deposit / T54）。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "各字段在场景、前置条件、步骤、期望结果中命名一致，隔离说明与正面场景设计吻合，表述专业。扣 1 分：“文档 3.1”外部引用无法在给定证据内自证。"
+      }
+    ],
+    "strengths": [
+      "明确声明仅校验 Description 非空且未对其他字段做空值隔离，防止多重错误干扰判定",
+      "正确指出源需求未明确 Description 的长度与允许字符，未补造业务规则",
+      "测试数据给出具体描述文本与金额，便于执行",
+      "第 5 步专门查看系统针对 Description 字段的返回结果"
+    ],
+    "weaknesses": [
+      "期望结果缺正向可观测断言，仅依赖“未出现空值反馈”",
+      "Account Number 使用占位符，未给出具体账号",
+      "前置条件中的“文档 3.1 列明字段”与 Manager 存款权限陈述超出 Attached Requirement 证据",
+      "未说明提交后 Description 值应被保留/带入请求的可观测表现"
+    ],
+    "recommendations": [
+      "增加正向断言，如“Description 被系统接受且提交后该字段值未被清空”",
+      "为 Account Number 提供具体已存在的账号并说明来源",
+      "移除或标注“文档 3.1”引用，改为用例内直接列出 Deposit 字段清单",
+      "若业务方后续确认长度/字符规则，再补一条独立的边界用例而非混入本条"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-029",
+    "requirement_ids": [
+      "REQ-015"
+    ],
+    "requirement_match": "matched",
+    "total_score": 90.0,
+    "max_score": 100.0,
+    "percentage": 90.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "Description 留空提交的 Negative 场景直接命中 REQ-015，且 Account Number 与 Amount Deposit 有效填写以隔离目标字段。扣 2 分：期望结果中“本次存款未被接受执行；不产生存款成功结果”为源需求未定义的后果推断，应标注为预期行为假设。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "步骤 1–4 顺序清晰，显式写出“保持 Description 为空不填写”，隔离顺序合理，可直接执行。扣 2 分：缺少“查看/记录 Description 字段反馈”的显式观察步骤，也未要求确认无成功结果产生。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "期望结果包含“依据规则不接受 + 给出反馈 + 未被执行 + 无成功结果”，并保留“反馈形式与文案以业务方确认为准”。扣 2 分：反馈位置与“无成功结果”的具体核对方式（如无成功提示/余额未动）未给出。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "前置条件说明其余字段已填有效内容用于隔离；测试数据明确标注 Description 留空并给出 2000 的金额。扣 2 分：Account Number 仍为占位符；未定义“已填写有效内容”的判定口径与后续核对资金变动的手段。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "标注 REQ-015 并在期望结果引用“Description must not be blank”。扣 1 分：未标注 source_section（Deposit / T54）与 Requirement 标题原文。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Negative 类型、High 优先级与隔离设计、期望结果彼此一致，术语统一、书写规范。扣 1 分：未显式区分“提交被阻断”与“仅提示后仍继续执行”两种可能的系统表现。"
+      }
+    ],
+    "strengths": [
+      "有效填写其余字段以隔离 Description 的空值校验",
+      "期望结果四层断言且保留文案待确认的限定语，未臆造系统提示",
+      "测试数据明确标注留空，且金额样例具体",
+      "步骤简洁、留空动作被显式书写"
+    ],
+    "weaknesses": [
+      "缺少查看 Description 字段反馈的观察步骤",
+      "“存款未被接受执行、不产生成功结果”为需求外的推断，未标注为假设",
+      "Account Number 占位符，“有效内容”口径未定义",
+      "未明确“阻断提交”与“仅提示”两种系统表现如何区分判定"
+    ],
+    "recommendations": [
+      "增加一步“查看并记录系统对 Description 字段返回的校验反馈（含提示位置）”",
+      "将“不产生存款成功结果”标注为待业务确认的结论，并补充核对方式（无成功提示、余额与交易记录无变动）",
+      "给出具体 Account Number 并说明其在场景中有效",
+      "在期望结果中明确“提交被阻断”的判定依据，而非仅写“未被接受执行”"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-030",
+    "requirement_ids": [
+      "REQ-016"
+    ],
+    "requirement_match": "matched",
+    "total_score": 86.0,
+    "max_score": 100.0,
+    "percentage": 86.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 22.0,
+        "max_score": 25.0,
+        "reason": "以填写非空 User-ID 提交来验证 REQ-016“User-ID must not be blank”被满足，方向正确，并显式把“提交后的凭据认证结果”排除在本条非空校验范围之外，界限清晰。扣 3 分：作为非空规则的 Positive 侧，仅断言“不产生 User-ID 非空校验反馈”这一否定式结果，无正向观测证据；且本条单独无法确认 User-ID 值是否被真正接收。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "步骤 1–4 顺序正确、动作明确：进入 Login→输入 User-ID→输入 Password→提交，并通过非空 Password 隔离目标字段。扣 3 分：提交后无“查看 User-ID 字段反馈/页面响应”的观察步骤，期望结果的判定缺少承载动作。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "期望结果明确“系统未因 User-ID 为空拒绝本次提交，不产生 User-ID 非空校验反馈”，并把凭据认证结果列为范围外，避免把未定义行为写成规则，表述严谨。扣 3 分：仅有否定式断言，无正向观测锚点；未说明当 User-ID 非空而认证失败时如何区分“非空通过”与“登录失败”。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 12.0,
+        "max_score": 15.0,
+        "reason": "测试数据给出 User-ID 与 Password 均为非空占位值并指定 Manager 角色；前置条件说明已进入 Login 且适用角色为 Manager 与 Customer。扣 3 分：未说明系统初始处于未登录/已登出状态（执行前提）；前置条件引用 REQ-017 的 Password 规则，而 REQ-017 不在本用例被匹配的 Requirement 证据内，属外部引用。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "requirement_ids 标注 REQ-016，期望结果直接引用“must not be blank”规则文本，追溯清晰。扣 1 分：未标注 source_section（Login / T92）与 Requirement 标题；同时引用了不在范围内的 REQ-017，追溯链混杂。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "场景、类型（Positive）、优先级与范围声明逻辑自洽，术语（User-ID、Password、Login）前后统一，专业度较好。扣 1 分：对“不产生 User-ID 反馈但可能产生其他反馈（如认证失败）”的情形未作区分说明，存在判定歧义。"
+      }
+    ],
+    "strengths": [
+      "显式将凭据认证结果划出本条非空校验范围，避免与本规则无关的失败干扰判定",
+      "通过填写非空 Password 来隔离 User-ID 字段，隔离设计落到步骤与数据",
+      "测试数据明确标注 User-ID、Password 均为非空值",
+      "期望结果引用规则原文，Requirement 对应关系清楚"
+    ],
+    "weaknesses": [
+      "期望结果仅有无 Left-value 的否定式断言（“不产生 User-ID 非空反馈”），缺正向观测锚点",
+      "未说明系统初始应处于未登录/已登出状态，执行前提不完整",
+      "前置条件引用 REQ-017（Password must not be blank），该 Requirement 不在本用例匹配证据内",
+      "提交后无查看 User-ID 字段反馈的观察步骤；未区分“非空校验通过但认证失败”的情形"
+    ],
+    "recommendations": [
+      "增加一步“查看系统对 User-ID 字段返回的反馈”，为期望结果提供观测承载",
+      "补充前置条件“系统当前处于未登录/已登出状态”，并给出具体 User-ID 样例值",
+      "将 REQ-017 的引用改为“Password 填写非空值以隔离 User-ID 校验”的用例内说明，或在 traced requirement 中正式挂接 REQ-017",
+      "在期望结果中说明：即使出现登录失败提示（如凭据错误），只要未出现 User-ID 非空提示即判定本规则通过"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-031",
+    "requirement_ids": [
+      "REQ-016"
+    ],
+    "requirement_match": "matched",
+    "total_score": 89.0,
+    "max_score": 100.0,
+    "percentage": 89.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 22.0,
+        "max_score": 25.0,
+        "reason": "用例直接命中 REQ-016 唯一规则 “User-ID must not be blank” 的反向场景（留空 User-ID 提交），并以非空 Password 作隔离，Negative/High 与场景匹配。需求未定义错误载体与文案，用例未臆造，故不作扣分；轻微扣分在于未说明在何界面/控件观察该反馈，覆盖深度受限于需求本身的信息量。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "4 个步骤顺序清晰、可执行，明确写出 “保持 User-ID 为空不填写” 与 “提交登录”。扣分点：缺少明确的观察/取证步骤（如查看页面提示区域），执行人需自行判断在哪里确认反馈。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "给出了可观测锚点 “本次登录未被接受（不进入登录成功状态）”，与步骤一致；但 “给出反馈” 的具体形式与文案完全交由业务方确认，判定依据较宽，缺少可当场核对的判定口径。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "已声明功能（Login）、角色（Customer）与 User-ID 留空、Password 非空，隔离条件明确；Password 仅为占位符 “<非空密码>”，无具体取值，执行时仍需准备实际数据。"
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "requirement_ids 明确标注 REQ-016，expected_result 中原样引用 “User-ID must not be blank”，可清晰回溯到源需求句。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "场景、前置、步骤、预期一致，Negative/High 与场景相符，无自相矛盾；仅存在占位符式测试数据这一小的表达瑕疵。"
+      }
+    ],
+    "strengths": [
+      "精准对应 REQ-016 的单一非空规则，Negative 场景选取正确。",
+      "用非空 Password 隔离变量，避免与密码校验结果混淆。",
+      "预期结果中明确保留 “反馈形式与文案以业务方确认为准”，未把未定义项写成既定业务规则。"
+    ],
+    "weaknesses": [
+      "未指明在界面何处观察反馈，取证位置依赖执行人判断。",
+      "Password 使用占位符 “<非空密码>”，未给出具体测试数据。",
+      "预期结果除 “不进入登录成功状态” 外缺少可核对的判定口径。"
+    ],
+    "recommendations": [
+      "在步骤中增加一步：“查看登录页面/表单区域的提示信息”，明确取证位置。",
+      "业务确认错误文案后，将其回填为预期结果的具体判定依据，现阶段可保留 “是否出现非空校验提示” 作为判定标准。",
+      "将测试数据替换为实际可用的非空密码值（或注明由测试环境数据准备提供）。"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-032",
+    "requirement_ids": [
+      "REQ-017"
+    ],
+    "requirement_match": "matched",
+    "total_score": 76.0,
+    "max_score": 100.0,
+    "percentage": 76.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 19.0,
+        "max_score": 25.0,
+        "reason": "用例作为 REQ-017 的正向对照（Password 非空则不应触发非空校验）方向正确，并明确将凭据认证结果排除在本条校验范围外。扣分项：该判定成立的前提是能区分 “Password 非空校验反馈” 与 “登录失败反馈”，而用例未提供任何区分手段，场景自身的覆盖有效性因此被削弱。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 15.0,
+        "max_score": 20.0,
+        "reason": "4 个步骤顺序合理但过于简略：无观察/记录系统返回信息的步骤，也无确认所出现提示类型的动作，导致正向 “无 Password 非空提示” 无法被稳定取证。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 13.0,
+        "max_score": 20.0,
+        "reason": "判据为 “不产生 Password 非空的校验反馈”，属于对未出现结果的断言；需求未定义该提示的标识或文案，且用例未要求使用有效凭据，若出现 “用户名或密码错误” 一类反馈，执行人无法判定本条应 Pass 还是 Fail，可判定性明显不足。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 11.0,
+        "max_score": 15.0,
+        "reason": "已声明功能与角色、User-ID 与 Password 均非空；但两个字段都是占位符（“<非空的用户标识>”“<非空密码>”），且未说明二者构成一组有效凭据，而这正是隔离出 “非空校验已通过” 结论的必要前提。"
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "requirement_ids 明确标注 REQ-017，expected_result 引用 “must not be blank” 规则，回溯清晰。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 8.0,
+        "max_score": 10.0,
+        "reason": "整体表述一致，但 “系统未因 Password 为空而拒绝本次提交” 与 “提交后的凭据认证结果不属于本条非空校验范围” 之间留有判定边界模糊，执行时易产生歧义。"
+      }
+    ],
+    "strengths": [
+      "方向正确：以非空 Password 作为 REQ-017 的正向对照，覆盖非错误分支。",
+      "明确声明凭据认证结果不在本条非空校验范围内，避免范围膨胀。",
+      "引用 REQ-017 规则原文，追溯关系清楚。"
+    ],
+    "weaknesses": [
+      "判据是对 “未出现提示” 的断言，而需求未定义该提示，可判定性弱。",
+      "未要求 User-ID/Password 构成有效凭据，登录失败反馈会干扰判定。",
+      "步骤缺少观察与记录系统返回信息的动作。",
+      "测试数据全为占位符，无具体取值。"
+    ],
+    "recommendations": [
+      "将测试数据改为一组已确认有效的 User-ID/Password，或在预期结果中限定 “仅当出现与 Password 为空相关的提示时判 Fail”。",
+      "增加步骤：“提交后记录系统返回的提示内容与是否进入登录成功状态”，为判定留证。",
+      "业务确认非空校验提示文案后回填到预期结果，使 “无该提示” 成为可核对判据。"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-033",
+    "requirement_ids": [
+      "REQ-017"
+    ],
+    "requirement_match": "matched",
+    "total_score": 89.0,
+    "max_score": 100.0,
+    "percentage": 89.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 22.0,
+        "max_score": 25.0,
+        "reason": "用例直接命中 REQ-017 “Password must not be blank” 的反向场景（留空 Password 提交），并以非空 User-ID 作隔离，Negative/High 匹配。需求未定义提示形式，用例未臆造；轻微扣分在于未说明观察反馈的位置。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "4 个步骤顺序清晰可执行，明确 “保持 Password 为空不填写” 并 “提交登录”；缺少明确的查看/取证步骤。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "提供可观测锚点 “本次登录未被接受（不进入登录成功状态）”；但反馈形式与文案全部交由业务确认，判定口径偏宽。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "功能、角色、User-ID 非空与 Password 留空均已声明，隔离明确；User-ID 仅为占位符 “<非空的用户标识>”，无具体数据。"
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "requirement_ids 标注 REQ-017，expected_result 中原样引用 “Password must not be blank”，回溯明确。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "各要素一致，Negative/High 与场景匹配；仅存在占位符式数据这一小瑕疵。"
+      }
+    ],
+    "strengths": [
+      "精准对应 REQ-017 的非空规则，Negative 场景正确。",
+      "以非空 User-ID 隔离变量，避免与账号校验结果混淆。",
+      "保留 “反馈形式以业务方确认为准”，未将未定义项写成既定规则。"
+    ],
+    "weaknesses": [
+      "未指明观察系统反馈的具体位置。",
+      "User-ID 为占位符，未给出具体测试数据。",
+      "预期结果除 “不进入登录成功状态” 外缺少可核对的判定口径。"
+    ],
+    "recommendations": [
+      "增加 “查看登录页面提示信息” 的观察步骤，明确取证位置。",
+      "业务确认提示文案后回填到预期结果，现阶段以 “是否出现 Password 非空校验提示” 为判定依据。",
+      "将 User-ID 占位符替换为测试环境中实际存在的用户标识。"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-034",
+    "requirement_ids": [
+      "REQ-018"
+    ],
+    "requirement_match": "matched",
+    "total_score": 79.0,
+    "max_score": 100.0,
+    "percentage": 79.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 19.0,
+        "max_score": 25.0,
+        "reason": "用例覆盖 REQ-018 的非错误分支（Customer Id 未关联账户时不出现该错误），主断言与需求一致。扣分项：预期结果进一步断言 “该 Customer Id 通过本条校验并可由 Manager 执行删除”，而 REQ-018 仅规定 “关联账户时系统显示错误”，并未规定无关联时必然允许删除，属于用例自行引入的事实。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "4 个步骤顺序清晰，含 Submit 与结果查看；但未给出确认删除是否真正执行的动作（如再次查询该 Customer Id），且步骤 4 的 “处理结果” 未指明查看对象。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 15.0,
+        "max_score": 20.0,
+        "reason": "主断言 “不出现 account associate with Customer Id 相关错误提示” 可观测，且正确地把删除成功表现排除在判定之外；但与同一段中 “可由 Manager 执行删除” 的结论相互拉扯，判定依据部分缺乏需求支撑。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 12.0,
+        "max_score": 15.0,
+        "reason": "给出了 “未关联任何账户的客户” 前置与示例 C-2002，数据可用；但引入了 “current account / saving account” 分类以及 “Delete Customer 功能（文档 3.1 列明字段…）” 等功能细节，这些均不在 REQ-018 保留的需求证据中。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "requirement_ids 标注 REQ-018 并引用其原文；但用例主体围绕 Delete Customer 功能展开，而需求条目本身未包含该功能名与字段，链路略显间接。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 8.0,
+        "max_score": 10.0,
+        "reason": "整体可读，但 “可由 Manager 执行删除” 与 “删除成功后表现文档未定义、不作为判定依据” 之间存在逻辑张力，执行人对以何为准会产生歧义。"
+      }
+    ],
+    "strengths": [
+      "正确覆盖 REQ-018 的正向/无错误分支。",
+      "明确把删除成功后的系统表现排除在判定之外，未臆造成功结果。",
+      "测试数据中给出具体示例 Customer Id（C-2002），便于准备数据。"
+    ],
+    "weaknesses": [
+      "自行断言 “可由 Manager 执行删除”，超出 REQ-018 的证据范围。",
+      "引入了需求未包含的 Delete Customer 功能名、字段清单与账户类型分类。",
+      "缺少确认删除是否真正执行的验证动作（如复核查询）。",
+      "“可删除” 与 “删除表现不作为判定依据” 表述相互矛盾。"
+    ],
+    "recommendations": [
+      "将预期结果收敛为 “不出现与 account associate with Customer Id 相关的错误提示”，删除 “可由 Manager 执行删除” 的断言。",
+      "若确需验证删除结果，应新增独立用例并明确其需求依据，而非在本条内附加。",
+      "将功能名/字段清单的来源标注清楚，或改为 “按系统实际 Delete Customer 功能执行”。"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-035",
+    "requirement_ids": [
+      "REQ-018"
+    ],
+    "requirement_match": "matched",
+    "total_score": 84.0,
+    "max_score": 100.0,
+    "percentage": 84.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 21.0,
+        "max_score": 25.0,
+        "reason": "用例直接命中 REQ-018 的核心场景：Customer Id 关联账户时提交删除，系统显示错误。扣分项：预期结果额外写入 “A customer can be deleted only if he/she has no active current or saving accounts” 与 “不完成该客户的删除”，其中 “active” 限定与 “不完成删除” 均不在 REQ-018 保留证据中，属附加事实。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "4 个步骤顺序清晰、可执行，包含 Submit 与查看返回提示；未设置复核步骤确认客户未被删除，但该部分用例已自行声明超出判定范围，故仅小幅扣分。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "主断言 “显示与账户关联相关的错误提示” 可观测，且明确 “错误文案以业务方确认为准，以是否出现该提示作为判定依据”，处理得当；扣分在于 “且不完成该客户的删除” 缺乏需求依据。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 12.0,
+        "max_score": 15.0,
+        "reason": "前置明确了 “客户已关联 active 的 current account 或 saving account” 并给出示例 C-1001，可执行；但 “active / current / saving” 的限定维度是需求未定义的附加口径。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "requirement_ids 标注 REQ-018 并原文引用其规则；但预期结果中同时引用了一条不在 REQ-018 证据内的规则串，回溯精度略降。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 8.0,
+        "max_score": 10.0,
+        "reason": "主体逻辑一致，但把需求未定义的 “不完成删除” 与 “active 账户” 口径写成确定结论，与 “错误文案待确认” 的谨慎表述不一致。"
+      }
+    ],
+    "strengths": [
+      "精准覆盖 REQ-018 的核心异常场景，Negative/High 匹配。",
+      "明确以 “是否出现该错误提示” 作为判定依据，错误文案交由业务确认，处理合理。",
+      "前置条件与测试数据（C-1001）具体，便于数据准备。"
+    ],
+    "weaknesses": [
+      "引入 “A customer can be deleted only if he/she has no active current or saving accounts” 这条需求外规则并作为判定表述。",
+      "断言 “不完成该客户的删除”，但 REQ-018 仅规定显示错误。",
+      "前置条件中 “active / current / saving” 的分类口径缺乏需求依据。",
+      "缺少复核客户是否仍存在的验证动作。"
+    ],
+    "recommendations": [
+      "将预期结果收敛为 “系统显示与 account associate with Customer Id 相关的错误提示”，删除 “不完成删除” 的断言或标注其为业务确认项。",
+      "若删除不可执行确为业务规则，应在需求中补充后再回填，或单独建例。",
+      "将 “active current or saving account” 标注为数据准备口径，而非判定条件。"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-036",
+    "requirement_ids": [
+      "REQ-019"
+    ],
+    "requirement_match": "matched",
+    "total_score": 82.0,
+    "max_score": 100.0,
+    "percentage": 82.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 21.0,
+        "max_score": 25.0,
+        "reason": "用例覆盖 REQ-019 的非错误分支（Email Id 在系统中不存在时不出现重复错误），主断言与需求一致。扣分项：判定的成立依赖 “其余录入内容” 完整且合法，而该部分在用例中未定义也未隔离，若提交因其他字段失败，本条的 “无重复错误” 结论无法稳定成立。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "5 个步骤顺序合理，但步骤 3 “按功能要求完成其余录入内容” 完全依赖未文档化的字段集合，执行可行性受限；未指明查看提示的具体位置。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "主断言 “不出现 same Email Id exist in the system 相关重复错误提示” 可观测，并正确地把新增成功表现排除在判定之外；但未说明当提交因其他原因被拒时如何区分，判定存在漏洞。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 12.0,
+        "max_score": 15.0,
+        "reason": "给出了具体邮箱 new.customer@example.com 及 “系统中不存在该邮箱记录” 的前置，数据可用；但其余必填字段与取值全部标为未明确，执行前需另行准备。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "requirement_ids 标注 REQ-019 并引用原文；但 New Customer 功能名与字段清单不在 REQ-019 证据中，链路略间接。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 8.0,
+        "max_score": 10.0,
+        "reason": "表述清楚且未臆造规则；但 “完成其余录入内容（文档未明确）” 与 “以是否出现重复错误为判定” 之间存在执行依赖，逻辑上略显悬空。"
+      }
+    ],
+    "strengths": [
+      "正确覆盖 REQ-019 的正向/无重复错误分支。",
+      "明确将新增成功后的表现排除在判定之外，未臆造成功结果。",
+      "给出了具体、可用的 Email Id 测试数据，并前置声明该邮箱在系统中不存在。"
+    ],
+    "weaknesses": [
+      "其余必填字段未定义，步骤 3 依赖执行人自行补全，可行性受限。",
+      "未说明在提交被其他原因拒绝时如何区分，判定可能被污染。",
+      "功能名与字段清单来自需求外的文档信息。"
+    ],
+    "recommendations": [
+      "业务确认 New Customer 必填字段后，在步骤中列出最小必填集合，避免 “按功能要求” 的模糊表述。",
+      "在预期结果中增加 “若因其他字段校验失败导致提交被拒，应修正数据后重测，本条仅判定是否出现重复邮箱错误”。",
+      "标注 New Customer 功能与字段信息的来源，或改为按系统实际界面执行。"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-037",
+    "requirement_ids": [
+      "REQ-019"
+    ],
+    "requirement_match": "matched",
+    "total_score": 91.0,
+    "max_score": 100.0,
+    "percentage": 91.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "用例直接命中 REQ-019 的核心场景（提交系统中已存在的 Email Id），并采用与已存在记录完全一致的邮箱录入以避免引入未确认口径；查重口径（大小写、首尾空格、历史/已删除邮箱）明确标注为待业务确认且未写成规则，处理得当。仅因步骤 3 其余字段未定义而小幅扣分。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "5 个步骤顺序清晰、可执行，含 Submit 与结果查看；步骤 3 “按功能要求完成其余录入内容” 依赖未文档化字段，为唯一扣分点。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "主断言 “系统显示与该 Email Id 已存在相关的错误提示” 可观测，并明确 “以是否出现该重复错误提示作为判定依据、文案以业务确认为准”；同时明确将报错后是否终止新增/是否落库列为待确认且不作失败依据，未把未定义项写成规则。仅缺少对 “未新增记录” 的复核（已合理声明延后）。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "明确已有客户记录及其邮箱 existing.customer@example.com，测试数据具体；其余录入字段标为未明确待确认，未臆造字段名与必填规则，仅小幅扣分。"
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "requirement_ids 标注 REQ-019，expected_result 原文引用 “If same Email Id exist in the system, system shows an error”，回溯清晰。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "各要素一致，Negative/High 匹配，待确认项与判定项边界清楚，无自相矛盾；仅步骤 3 表述略泛。"
+      }
+    ],
+    "strengths": [
+      "精准覆盖 REQ-019 的核心异常场景，Negative/High 合理。",
+      "以 “是否出现该重复错误提示” 为判定依据，错误文案交由业务确认，未臆造。",
+      "明确识别并列示查重口径待确认项，未将其转换为既定业务规则。",
+      "测试数据具体且与已存在记录完全一致，避免引入额外变量。"
+    ],
+    "weaknesses": [
+      "步骤 3 依赖未文档化的其余录入字段，执行前需补全必填集合。",
+      "未对 “是否实际落库/部分保存” 设置复核（虽已合理声明为待确认）。"
+    ],
+    "recommendations": [
+      "业务确认 New Customer 必填字段后，将最小必填集合写入步骤 3。",
+      "待确认项落地后，补充 “查询系统确认未新增重复客户记录” 的复核步骤作为独立或附加验证。",
+      "保留当前 “以是否出现重复错误提示” 的判定口径，避免引入文案依赖。"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-038",
+    "requirement_ids": [
+      "REQ-020"
+    ],
+    "requirement_match": "matched",
+    "total_score": 89.0,
+    "max_score": 100.0,
+    "percentage": 89.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 22.0,
+        "max_score": 25.0,
+        "reason": "用例覆盖 REQ-020 的非错误分支（From Date 早于 To Date 时不出现日期先后错误），主断言与需求一致；并明确将 From Date 等于 To Date 及日期比较口径列为待业务确认后再验证，未把未定义项写成规则。扣分在于未定义 “成功查询” 的观测锚点。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "5 个步骤顺序清晰，两个日期取值具体且先后关系明确，含 Submit 与结果查看；未明确查看提示/结果的具体位置，为小幅扣分。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "“不显示 From Date is greater than To Date 相关错误提示、系统未因日期先后拒绝查询” 可观测；但未说明如何区分 “无错误但无数据” 与 “查询被拒”，判定口径略宽。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "给出了具体日期 2026-03-01 / 2026-03-31 及功能与字段信息；日期输入格式与其余过滤字段标为未明确待确认，未臆造字段名，属于可接受的谨慎处理，仅因执行依赖而小幅扣分。"
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "requirement_ids 标注 REQ-020，expected_result 引用 “From Date is greater than To Date” 原句，回溯清晰。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "表述一致，Positive/Medium 匹配，待确认项与判定项边界清楚；仅 “其余过滤字段待确认” 使执行准备略显不完整。"
+      }
+    ],
+    "strengths": [
+      "正确覆盖 REQ-020 的正向/无错误分支，日期先后关系明确。",
+      "明确将 From Date 等于 To Date 与日期比较口径列为待确认延后验证，未臆造规则。",
+      "测试数据具体（2026-03-01 / 2026-03-31），便于执行。",
+      "正确将后续交易展示形式排除在判定之外。"
+    ],
+    "weaknesses": [
+      "未定义 “查询被接受” 的观测锚点，难以区分无错误但空结果与查询被拒。",
+      "日期输入格式与其余过滤字段未明确，执行前需业务确认。",
+      "未指明查看系统返回提示的具体位置。"
+    ],
+    "recommendations": [
+      "增加判据：“提交后页面未出现日期先后错误提示且返回交易列表/结果区域（可为空）”，明确成功锚点。",
+      "业务确认日期输入格式与其余必填过滤字段后回填到前置与步骤。",
+      "在步骤中补充 “查看页面提示区域与查询结果区域” 的取证动作。"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-039",
+    "requirement_ids": [
+      "REQ-020"
+    ],
+    "requirement_match": "matched",
+    "total_score": 91.0,
+    "max_score": 100.0,
+    "percentage": 91.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "用例直接命中 REQ-020 的核心异常场景（From Date 晚于 To Date），并明确仅覆盖该情形、From Date 等于 To Date 与比较口径留待业务确认，未把未定义项写成规则。仅因其余录入字段待确认而小幅扣分。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "6 个步骤顺序清晰，两个日期取值具体且关系明确，含 Submit 与结果查看；步骤 4 依赖未文档化的其余字段，为唯一扣分点。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "主断言 “系统显示与 From Date 大于 To Date 相关的错误提示” 可观测，明确 “以是否出现该错误提示作为判定依据、文案以业务确认为准”；并明确将报错后中止查询/返回空结果/部分结果列为待确认且不作为失败依据，处理严谨。未设置查询是否被中止的复核（已合理声明延后）。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "具体日期 2026-03-10 / 2026-03-01 与功能/字段信息明确；其余录入字段集合与日期输入格式标为未明确待确认，未臆造字段名，仅因执行准备依赖而小幅扣分。"
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "requirement_ids 标注 REQ-020，expected_result 原文引用 “If From Date is greater than To Date, System displays an error”，回溯清晰。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "各要素一致，Negative/High 匹配，判定项与待确认项边界清楚，无自相矛盾；仅步骤 4 的字段集合表述略泛。"
+      }
+    ],
+    "strengths": [
+      "精准覆盖 REQ-020 的核心异常场景，Negative/High 合理。",
+      "以 “是否出现该错误提示” 为判定依据，文案交由业务确认，未臆造。",
+      "明确将报错后系统是否中止查询/部分返回列为待确认且不作失败依据，处理严谨。",
+      "测试数据具体（2026-03-10 / 2026-03-01），日期先后关系无歧义。"
+    ],
+    "weaknesses": [
+      "步骤 4 依赖未文档化的其余录入字段，执行前需业务确认必填集合。",
+      "日期输入格式未明确，可能影响输入可执行性。",
+      "未设置查询是否被中止/是否有结果返回的复核步骤（虽已声明延后）。"
+    ],
+    "recommendations": [
+      "业务确认 Customized Statement 的必填字段与日期格式后，回填到前置条件和步骤 4。",
+      "待确认项落地后，补充 “确认系统未返回交易数据/查询被中止” 的复核步骤。",
+      "保留当前以 “是否出现日期先后错误提示” 为核心的判定口径，避免引入文案依赖。"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  }
+]

@@ -1,0 +1,202 @@
+[
+  {
+    "case_id": "TC-TRANSFER-004",
+    "requirement_ids": [
+      "REQ-001"
+    ],
+    "requirement_match": "matched",
+    "total_score": 80.0,
+    "max_score": 100.0,
+    "percentage": 80.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 21.0,
+        "max_score": 25.0,
+        "reason": "The case targets REQ-001 AC4 (debit reversed when provider confirms failure after debit), which is the correct business object and condition. The scenario, preconditions (sufficient balance, simulated provider failure) and core expected outcome (₦20,000 returned) are directly supported. Minor overreach: 'status is REVERSED' and 'reversal record linked to original transaction' are not stated in REQ-001 (record linkage appears only in REQ-002, which is not a linked supporting requirement here), slightly extending the claimed objective beyond the primary source."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 14.0,
+        "max_score": 20.0,
+        "reason": "Steps are ordered and executable: initiate transfer, simulate post-debit provider failure, check reversal — this genuinely exercises the AC4 condition. Weakness: step 1 does not explicitly apply the stated ₦20,000 amount, and step 3 'Check the reversal' is an abstract observation point with no concrete check (balance value, record field) specified, so the pass/fail observation is under-specified."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 14.0,
+        "max_score": 20.0,
+        "reason": "The core outcome — the ₦20,000 debit is returned — is directly supported by AC4 and gives a verifiable result. However, 'final transaction status is REVERSED' and 'a reversal record is linked' are postconditions not confirmed by REQ-001 (no status naming or record-linkage rule exists in the primary requirement), so part of the expected result asserts unconfirmed behavior."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 12.0,
+        "max_score": 15.0,
+        "reason": "Setup is reproducible and isolated: sufficient balance stated, concrete fixture (₦100,000 balance, ₦20,000 transfer) makes the reversal arithmetic checkable, and the provider failure is declared as simulatable. Illustrative amounts do not contradict the requirement. Minor gap: no explicit confirmation that the transfer reaches the debited state before the failure injection, which the scenario depends on."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Primary ID REQ-001 is correct and the scenario explicitly cites AC4; the stated objective (reversal of a debited failed external transfer) traces unambiguously to confirmed source evidence."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Scenario, data, steps and outcome are internally consistent (₦100,000 − ₦20,000 debit then returned). No contradictions or placeholders; only mild vagueness in the final check step."
+      }
+    ],
+    "strengths": [
+      "Correctly targets REQ-001 AC4 with a failure-after-debit scenario that genuinely exercises the reversal condition.",
+      "Concrete, coherent test data (₦100,000 / ₦20,000) makes the reversal outcome arithmetically verifiable."
+    ],
+    "weaknesses": [
+      "Expected result asserts a REVERSED status and linked reversal record not supported by the primary REQ-001 evidence.",
+      "Final step 'Check the reversal' lacks a concrete, checkable observation point.",
+      "Test steps never explicitly apply the declared ₦20,000 transfer amount."
+    ],
+    "recommendations": [
+      "Make step 1 explicitly apply the ₦20,000 amount and step 3 specify concrete observations (wallet balance restored to ₦100,000, reversal entry present).",
+      "Either add REQ-002 as a supporting requirement to justify the REVERSED status and linked-record assertions, or trim the expected result to the REQ-001 AC4-supported outcome (debit reversed, balance restored).",
+      "Add a precondition or step confirming the wallet is verifiably debited before the provider failure is simulated."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.2.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "TC-TXN-003",
+    "requirement_ids": [
+      "REQ-002"
+    ],
+    "requirement_match": "matched",
+    "total_score": 86.0,
+    "max_score": 100.0,
+    "percentage": 86.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "The case tests REQ-002 AC1–AC3 directly: a debited-then-failed transaction is reversed, the balance returns to the correct amount, and a reversal record is linked to the original transaction. Condition, business object and objective all match confirmed source evidence. Only minor overreach is 'complete audit record', which REQ-002 does not state."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "Steps simulate the post-debit failure, trigger the reversal, and check both balance and reversal record — the claimed rule is genuinely exercised with a checkable observation point. Slight abstraction: 'Trigger the reversal' does not state how the reversal is initiated, but for a Functional/API/Database test this is an executable action and the observation (balance value + record) is concrete."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "Core outcomes are well supported and observable: balance returns to ₦30,000 (AC2), reversal linked to original transaction (AC3). 'Transaction status is REVERSED' is a reasonable interpretation of AC5's updated status but the exact label is unconfirmed; 'complete audit record' is not stated in REQ-002."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 12.0,
+        "max_score": 15.0,
+        "reason": "The tested state (wallet already debited, transaction subsequently failed) is explicitly established and isolated, and concrete figures (₦30,000 balance, ₦8,000 debit) make the restoration arithmetically verifiable. Minor gap: no fixture detail for how the pre-debited failed transaction is created or identified in the environment."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Primary ID REQ-002 is correct and the scenario explicitly cites AC1–AC3; the objective (reversal restores balance with linked record) traces unambiguously to the source."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Internally consistent: ₦30,000 − ₦8,000 debit, reversal restores ₦30,000. Scenario, steps and outcome align with no contradictions or placeholders."
+      }
+    ],
+    "strengths": [
+      "Directly and correctly covers REQ-002 AC1–AC3 with a focused, single-condition scenario.",
+      "Balance arithmetic is explicit and verifiable (₦30,000 restored after ₦8,000 debit reversed)."
+    ],
+    "weaknesses": [
+      "'Trigger the reversal' is abstract about the mechanism that initiates the reversal.",
+      "'Complete audit record' and the exact 'REVERSED' status label go beyond confirmed REQ-002 wording.",
+      "No identifier is provided for the original transaction whose linkage must be verified."
+    ],
+    "recommendations": [
+      "Specify how the reversal is triggered (e.g., system job, API call, or automatic on failure confirmation) so the step is reproducible across testers.",
+      "Replace 'complete audit record' with the AC3-supported assertion (reversal record linked to the original transaction ID) or cite the source that requires an audit trail.",
+      "Add setup detail identifying the original transaction (e.g., a transaction reference) used to verify the linkage."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.2.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "TC-TXN-005",
+    "requirement_ids": [
+      "REQ-002"
+    ],
+    "requirement_match": "matched",
+    "total_score": 61.0,
+    "max_score": 100.0,
+    "percentage": 61.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 15.0,
+        "max_score": 25.0,
+        "reason": "The stated applicable objective (REQ-002 AC3: reversal record linked to original transaction) is correctly identified, but the case as written dilutes it: the scenario invokes US-TXN-003 (not provided or linked) and repeatedly tests 'reversal or refund', while refund behavior is entirely absent from REQ-002. The expected result's 'no unlinked orphan records' and 'complete audit trail' are also rules not stated in REQ-002, so the claimed coverage extends beyond confirmed evidence."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 13.0,
+        "max_score": 20.0,
+        "reason": "Steps (retrieve original transaction and corresponding reversal/refund, verify relationship) are executable as a database/audit check and address linkage. However, 'verify the relationship' does not specify the matching key or criterion, and verifying 'no unlinked orphan records' would require a global scan query that no step describes — that part of the expected result cannot be produced by the given steps."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 11.0,
+        "max_score": 20.0,
+        "reason": "The core outcome (reversal traceable to original transaction) is supported by AC3 and observable. The remainder is unsupported: refund traceability, absence of orphan records, and a complete audit trail are not rules stated anywhere in REQ-002, so a substantial portion of the pass criteria asserts unconfirmed behavior."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 9.0,
+        "max_score": 15.0,
+        "reason": "The precondition (a reversal or refund already processed) is relevant, but the test data is non-specific — 'a traceable original transaction together with its associated reversal or refund record' provides no concrete transaction reference, amount, or record identifier, making the setup difficult to reproduce and the linkage check unanchored."
+      },
+      {
+        "name": "Traceability",
+        "score": 7.0,
+        "max_score": 10.0,
+        "reason": "Primary ID REQ-002 is correct and the scenario names AC3 as the applicable objective, which keeps the primary mapping valid. Deduction for the ambiguous co-citation of US-TXN-003 (an unprovided, unlinked source) woven into the scenario and expected result, which blurs what the case actually traces to."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 6.0,
+        "max_score": 10.0,
+        "reason": "The persistent 'reversal or refund' alternation leaves the test target ambiguous (one record type or both?), and the scenario references US-TXN-003, which is unavailable in this context, so the reader cannot resolve the full scope. The case is otherwise readable."
+      }
+    ],
+    "strengths": [
+      "Correctly identifies REQ-002 AC3 as the applicable objective and uses an appropriate Database/Audit test type for a record-linkage check.",
+      "The core traceability outcome (reversal linked to original transaction) is genuinely supported by the source."
+    ],
+    "weaknesses": [
+      "Imports refund behavior and a US-TXN-003 reference that are not part of REQ-002 or any linked supporting requirement.",
+      "Expected result asserts orphan-record absence and audit-trail completeness with no supporting requirement evidence.",
+      "Test data lacks any concrete transaction identifier, so the linkage check cannot be reproduced as written.",
+      "'Reversal or refund' phrasing leaves the actual test target ambiguous."
+    ],
+    "recommendations": [
+      "Restrict the case to reversal records only (the REQ-002 AC3 objective) and remove refund/US-TXN-003 references, or formally link the requirement that governs refunds.",
+      "Provide concrete test data: a specific original transaction ID and its reversal record ID to be retrieved and matched.",
+      "Define the linkage criterion (e.g., reversal record's original_transaction_id equals the original transaction's ID) and drop or separately justify the 'no orphan records' global check.",
+      "Remove 'complete audit trail' from the expected result unless a source requirement supports it."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.2.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  }
+]

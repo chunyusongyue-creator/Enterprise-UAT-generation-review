@@ -1,0 +1,98 @@
+[
+  {
+    "test_case_id": "AI-TC-001",
+    "requirement_id": "REQ-001",
+    "scenario": "Sender with sufficient wallet balance initiates an external transfer and the system creates a transfer transaction (AC1)",
+    "preconditions": "A customer (sender) with a platform wallet is provisioned and verified to hold a balance sufficient for the transfer amount; illustrative test fixture: wallet balance 1000.00\nAn external bank account is provisioned and verified as the transfer recipient fixture\nThe transfer transaction records exposed by the platform are accessible to the tester for observation",
+    "test_data": "{\"transfer_amount\": \"200.00\"}",
+    "test_steps": "1. Record the sender's wallet balance before the request and confirm the fixture balance (1000.00) is sufficient for the transfer amount 200.00\n2. As the sender, initiate an external transfer of 200.00 to the external bank account fixture\n3. Inspect the transfer transaction records the platform exposes and record whether a transfer transaction corresponding to this external transfer request has been created",
+    "expected_result": "A transfer transaction record corresponding to this external transfer request is created (REQ-001 AC1). Scope is limited to the creation of the transfer transaction; the final status of the transaction and provider confirmation outcome are not judged in this case.",
+    "test_type": "Positive",
+    "priority": "High",
+    "_evaluation_source_sheet": "UAT Test Cases"
+  },
+  {
+    "test_case_id": "AI-TC-002",
+    "requirement_id": "REQ-001",
+    "scenario": "External provider confirms success; transaction is marked SUCCESSFUL and the customer receives the transaction notification (AC2, AC7)",
+    "preconditions": "A customer (sender) with a platform wallet is provisioned and verified to hold a balance sufficient for the transfer amount; illustrative test fixture: wallet balance 1000.00\nAn external bank account is provisioned and verified as the transfer recipient fixture\nThe external provider confirmation result for this transfer is controllable in the test environment and is set to return a success confirmation for this test",
+    "test_data": "{\"transfer_amount\": \"200.00\"}",
+    "test_steps": "1. As the sender, initiate an external transfer of 200.00 to the external bank account fixture\n2. Let the external provider return the success confirmation for this transfer\n3. Inspect the transaction status for this transfer and record whether it is marked SUCCESSFUL\n4. Check whether the customer receives a transaction notification for this transfer through the channel the platform actually uses, and record the observation",
+    "expected_result": "The transaction status for this transfer is marked SUCCESSFUL (REQ-001 AC2), and the customer receives a transaction notification for this successful transfer (REQ-001 AC7). The requirement does not specify the notification channel or form; verify receipt through the channel the platform actually exposes, without asserting any particular channel or message wording.",
+    "test_type": "Positive",
+    "priority": "High",
+    "_evaluation_source_sheet": "UAT Test Cases"
+  },
+  {
+    "test_case_id": "AI-TC-003",
+    "requirement_id": "REQ-001",
+    "scenario": "Provider confirmation is delayed; the transaction remains PENDING (AC5)",
+    "preconditions": "A customer (sender) with a platform wallet is provisioned and verified to hold a balance sufficient for the transfer amount; illustrative test fixture: wallet balance 1000.00\nAn external bank account is provisioned and verified as the transfer recipient fixture\nThe external provider confirmation for this transfer is controllable in the test environment and is held in a delayed (not yet returned) state for the duration of this test\nThe transaction status exposed by the platform is accessible to the tester for observation",
+    "test_data": "{\"transfer_amount\": \"200.00\"}",
+    "test_steps": "1. As the sender, initiate an external transfer of 200.00 to the external bank account fixture\n2. Keep the external provider confirmation for this transfer in the delayed state (no success or failure confirmation returned yet)\n3. Inspect the transaction status for this transfer while the confirmation is still delayed, and record the observed status",
+    "expected_result": "The transaction status for this transfer remains PENDING while the provider confirmation is delayed (REQ-001 AC5). Scope is limited to the status remaining PENDING during the delay; the requirement specifies no timeout or later state transition, so no behavior after an eventual confirmation is judged in this case.",
+    "test_type": "Positive",
+    "priority": "Medium",
+    "_evaluation_source_sheet": "UAT Test Cases"
+  },
+  {
+    "test_case_id": "AI-TC-004",
+    "requirement_id": "REQ-001",
+    "scenario": "External provider fails the transfer before the debit; the sender's wallet balance is not reduced (AC3)",
+    "preconditions": "A customer (sender) with a platform wallet is provisioned and verified; illustrative test fixture: wallet balance 1000.00\nAn external bank account is provisioned and verified as the transfer recipient fixture\nThe external provider confirmation result for this transfer is controllable in the test environment and is set to fail the transfer before the debit occurs",
+    "test_data": "{\"transfer_amount\": \"200.00\"}",
+    "test_steps": "1. Record the sender's wallet balance before the request (fixture value 1000.00)\n2. As the sender, initiate an external transfer of 200.00 to the external bank account fixture\n3. Let the external provider fail this transfer before the debit occurs\n4. Inspect the sender's wallet balance after the failure and compare it with the recorded pre-request balance, recording any change",
+    "expected_result": "The wallet balance is not reduced by the transfer amount: it remains at the recorded pre-request balance of 1000.00 (REQ-001 AC3). Scope is limited to the wallet-balance rule; no claim is made about the transaction's status name, since the requirement does not define a failure state name.",
+    "test_type": "Negative",
+    "priority": "High",
+    "_evaluation_source_sheet": "UAT Test Cases"
+  },
+  {
+    "test_case_id": "AI-TC-005",
+    "requirement_id": "REQ-001",
+    "scenario": "Sender is debited and the external provider later confirms failure; the system reverses the debit (AC4)",
+    "preconditions": "A customer (sender) with a platform wallet is provisioned and verified; illustrative test fixture: initial wallet balance 1000.00\nAn external bank account is provisioned and verified as the transfer recipient fixture\nThe external provider confirmation result for this transfer is controllable in the test environment: the sender is debited first, and the provider later returns a failure confirmation for this test",
+    "test_data": "{\"transfer_amount\": \"200.00\"}",
+    "test_steps": "1. Record the sender's wallet balance before the request (fixture value 1000.00)\n2. As the sender, initiate an external transfer of 200.00 to the external bank account fixture\n3. Confirm that the debit has occurred by inspecting the wallet balance (expected debit observation in this scenario: balance 800.00) and record the observed post-debit balance\n4. Let the external provider later return the failure confirmation for this transfer\n5. Inspect the sender's wallet balance after the failure confirmation and record the final balance and any reversal of the 200.00 debit",
+    "expected_result": "The 200.00 debit is reversed: the wallet balance returns to the pre-debit amount of 1000.00, i.e. the debited amount is returned to the sender (REQ-001 AC4; the returned debit equals the debited amount, consistent with REQ-002's reversal rule for failed debited transactions). Scope is limited to the reversal of the debit; no other postconditions are asserted.",
+    "test_type": "Negative",
+    "priority": "High",
+    "_evaluation_source_sheet": "UAT Test Cases"
+  },
+  {
+    "test_case_id": "AI-TC-006",
+    "requirement_id": "REQ-001",
+    "scenario": "Duplicate transfer request is submitted; the sender is not debited twice (AC6)",
+    "preconditions": "A customer (sender) with a platform wallet is provisioned and verified; illustrative test fixture: initial wallet balance 1000.00\nAn external bank account is provisioned and verified as the transfer recipient fixture\nThe same transfer request can be submitted twice in the test environment to reproduce the duplicate-submission scenario (AC6)\nThe wallet balance is observable before and after the submissions",
+    "test_data": "{\"transfer_amount\": \"200.00\"}",
+    "test_steps": "1. Record the sender's wallet balance before the request (fixture value 1000.00)\n2. As the sender, initiate an external transfer of 200.00 to the external bank account fixture\n3. Submit the same transfer request again as a duplicate submission\n4. Inspect the sender's wallet balance after the duplicate submission and record the total amount debited for this transfer across both submissions",
+    "expected_result": "The sender is not debited twice: the total debit caused by the duplicate submissions is a single 200.00, and the wallet balance reflects only one debit for this transfer (REQ-001 AC6). Scope is limited to the no-double-debit rule; no claim is made about how the system detects or responds to the duplicate request itself.",
+    "test_type": "Negative",
+    "priority": "High",
+    "_evaluation_source_sheet": "UAT Test Cases"
+  },
+  {
+    "test_case_id": "AI-TC-007",
+    "requirement_id": "REQ-002",
+    "scenario": "Customer is debited and the transaction later fails; the debit is reversed, the wallet balance returns to the correct amount, a reversal record linked to the original transaction is generated, and the customer sees the updated transaction status (AC1, AC2, AC3, AC5)",
+    "preconditions": "A customer with a platform wallet is provisioned and verified; illustrative test fixture: pre-debit wallet balance 1000.00\nA transaction in which this customer was debited 200.00 and which subsequently failed is provisioned and verified (consistent with the REQ-001 provider-failure-after-debit scenario); verify before execution that the current wallet balance reflects the debit (fixture observation: 800.00) and that the transaction has failed\nThe wallet balance, the transaction records and the customer-visible transaction status are accessible to the tester for observation",
+    "test_data": "{\"debited_amount\": \"200.00\"}",
+    "test_steps": "1. Verify the test fixture: the customer's failed transaction with the 200.00 debit exists and the current wallet balance reflects that debit (fixture observation: 800.00)\n2. Let the failed debited transaction be processed through the reversal handling for the failed debit\n3. Inspect the customer's wallet balance after the reversal and record whether the 200.00 debit has been reversed and the balance has returned to the pre-debit amount\n4. Inspect the transaction records exposed by the platform and record whether a reversal record for this reversal exists and is linked to the original transaction\n5. As the customer, view the original transaction and record whether the updated transaction status is visible",
+    "expected_result": "The 200.00 debit is reversed and the wallet balance returns to the correct amount, i.e. the pre-debit balance of 1000.00 (REQ-002 AC1 and AC2; the reversed amount equals the debited amount, consistent with REQ-001's rule that a failed debited transfer's debit is returned), a reversal record for this reversal is generated and linked to the original transaction (REQ-002 AC3), and the customer can see the updated transaction status for the original transaction (REQ-002 AC5). Scope is limited to these reversal outcomes; the requirement does not define a specific final status name or notification, so those are not asserted.",
+    "test_type": "Positive",
+    "priority": "High",
+    "_evaluation_source_sheet": "UAT Test Cases"
+  },
+  {
+    "test_case_id": "AI-TC-008",
+    "requirement_id": "REQ-002",
+    "scenario": "Reversal execution fails; the case is available for operations review (AC4)",
+    "preconditions": "A customer with a platform wallet is provisioned and verified; a transaction in which this customer was debited and which subsequently failed is provisioned as the original case; illustrative test fixture: debited amount 200.00\nThe reversal handling for this case can be made to fail in the test environment so the AC4 reversal-failure scenario is reproducible\nAccess for the tester to check the availability of the case for operations review by the Operations role (a role named in REQ-002)",
+    "test_data": "{\"debited_amount\": \"200.00\"}",
+    "test_steps": "1. Verify the test fixture: the customer's failed debited transaction (200.00 debit) exists as the case to be reversed\n2. Process the failed debited transaction through the reversal handling and let the reversal execution fail\n3. Check whether the case of this failed reversal is available for operations review, and record the observation of its availability to the Operations role",
+    "expected_result": "The case of the failed reversal is available for operations review, i.e. the case is accessible to the Operations role for review (REQ-002 AC4). Scope is limited to the availability of the case for operations review; the requirement does not define any further handling after the failed reversal, so no retry, compensation or other follow-up outcome is asserted.",
+    "test_type": "Negative",
+    "priority": "High",
+    "_evaluation_source_sheet": "UAT Test Cases"
+  }
+]

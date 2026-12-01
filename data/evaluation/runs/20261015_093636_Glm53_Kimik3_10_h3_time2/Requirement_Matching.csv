@@ -1,0 +1,16 @@
+﻿No.,Case ID,Source Requirement ID,Requirement ID,Requirement Match,Gap Type,Scoring Eligibility,Scoreable Requirement ID,Supporting Requirement ID,Full Gap Requirement ID,Missing Requirement ID,Title
+1,AI-TC-001,,REQ-001,Matched,VALID,Eligible,REQ-001,,,,Manager 为已存在客户新增账户时填写了 Customer Id，验证必填规则不被触发
+2,AI-TC-002,,REQ-001,Matched,VALID,Eligible,REQ-001,,,,Manager 为已存在客户新增账户时 Customer Id 未填写（为空）即提交，验证 Customer ID 必填规则
+3,AI-TC-003,,REQ-002,Matched,VALID,Eligible,REQ-002,,,,Manager 新增账户时 Customer Id 首字符不为空格，验证首字符空格规则不被触发
+4,AI-TC-004,,REQ-002,Matched,VALID,Eligible,REQ-002,,,,Manager 新增账户时 Customer Id 首字符为空格，验证首字符空格校验规则
+5,AI-TC-005,,REQ-004,Matched,VALID,Eligible,REQ-004,,,,Customer 转账时填写了 Payees account no，验证不能为空规则不被触发
+6,AI-TC-006,,REQ-004,Matched,VALID,Eligible,REQ-004,,,,Customer 转账时 Payees account no 未填写（为空）即提交，验证收款账户不能为空规则
+7,AI-TC-007,,REQ-006,Matched,VALID,Eligible,REQ-006,,,,Customer 转账时填写了 Description，验证不能为空规则不被触发
+8,AI-TC-008,,REQ-006,Matched,VALID,Eligible,REQ-006,,,,Customer 转账时 Description 未填写（为空）即提交，验证 Description 不能为空规则
+9,AI-TC-009,,REQ-007,Matched,VALID,Eligible,REQ-007,,,,Manager 转账时 source 与 destination 账户号码均有效，验证不因本规则显示错误
+10,AI-TC-010,,REQ-007,Matched,VALID,Eligible,REQ-007,,,,Manager 转账时输入的 source（Payers）与 destination（Payees）账户号码均无效，验证系统显示错误
+11,AI-TC-011,,REQ-008,Matched,VALID,Eligible,REQ-008,,,,Customer 发起转账时 source（Payers account no）与 destination（Payees account no）输入不同的有效账户号码，验证不因本规则显示错误
+12,AI-TC-012,,REQ-008,Matched,VALID,Eligible,REQ-008,,,,Customer 发起转账时 source（Payers account no）与 destination（Payees account no）输入相同的账户号码，验证系统按规则显示错误
+13,AI-TC-013,,REQ-009,Matched,VALID,Eligible,REQ-009,,,,Customer 发起转账时 source（Payers account no）账户可用余额（夹具值 100）低于转账金额（150），验证系统按规则显示错误
+14,AI-TC-014,,REQ-010,Matched,VALID,Eligible,REQ-010,,,,Manager 为已存在客户新增账户时 Initial deposit 输入小于 500 的值（499），验证系统按规则显示错误
+15,AI-TC-015,,REQ-010,Matched,VALID,Eligible,REQ-010,,,,"Manager 为已存在客户新增账户时 Initial deposit 恰好等于 500，验证不触发""小于 500""的错误（等于 500 不属于 less than 500）"

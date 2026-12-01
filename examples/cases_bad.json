@@ -1,0 +1,5 @@
+{
+  "test_cases": [
+    {"test_case_id":"AI-TC-ERR", "requirement_id":"REQ-001", "risk_id":"TRANSFER_MIN", "scenario":"错误的金额边界", "test_data":"转账金额: 30", "expected_result":"转账成功", "evidence_quote":"最低转账金额为人民币50元"}
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "archived_at": "2026-10-06T10:29:12",
+  "fingerprint": "de8890d6ce1e5163429cb20ce578c229cfc92720fee0901f73ecc2950b9987c2",
+  "left_label": "AI Generated",
+  "right_label": "Human Written",
+  "input_files": {
+    "left_evaluation": {
+      "name": "evaluation_results.json",
+      "sha256": "6a8ec6d161a0e268b0cd94018a051436e64410c0df2d16c10d4aa22a1d59ba35"
+    },
+    "right_evaluation": {
+      "name": "evaluation_results.json",
+      "sha256": "4d36be10a57fa4d4bc0506574f868a8e086c60f38f8edf2e8db43134400ab837"
+    },
+    "enhanced_requirements": null,
+    "base_requirements": {
+      "name": "Guru99_Bank_Benchmark_Input_NewAccount_FundTransfer.docx",
+      "sha256": "a415f023e750705156df1869aa7bc40079477a8dd28abd9c277e63c105932da8"
+    },
+    "left_raw_uat": null,
+    "right_raw_uat": null,
+    "ai_initial_evaluation": null,
+    "manual_matched_pairs": null
+  },
+  "enhanced_metadata": {},
+  "comparison": {
+    "left_total_cases": 39,
+    "right_total_cases": 30,
+    "left_overall_average": 86.82051282051282,
+    "right_overall_average": 80.16666666666667,
+    "left_requirement_coverage_rate": 0.8,
+    "right_requirement_coverage_rate": 1.0,
+    "shared_requirement_count": 20,
+    "left_shared_requirement_macro_average": 86.55,
+    "right_shared_requirement_macro_average": 81.54166666666666,
+    "matched_scenario_pair_count": 0,
+    "scenario_similarity_threshold": 0.3,
+    "matched_pair_method": "None",
+    "benchmark_rubric_compatible": true,
+    "pipeline_ablation_available": false
+  }
+}

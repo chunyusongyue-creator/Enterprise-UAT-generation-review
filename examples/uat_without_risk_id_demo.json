@@ -1,0 +1,18 @@
+{
+  "test_cases": [
+    {
+      "test_case_id": "AI-TC-001",
+      "requirement_id": "REQ-001",
+      "scenario": "低于50元的转账被拒绝",
+      "test_steps": "在手机银行提交49元",
+      "expected_result": "系统拒绝提交"
+    },
+    {
+      "test_case_id": "AI-TC-002",
+      "requirement_id": "REQ-002",
+      "scenario": "网络超时后重复提交",
+      "test_steps": "使用相同请求流水号重复提交",
+      "expected_result": "幂等处理且不得重复扣款"
+    }
+  ]
+}

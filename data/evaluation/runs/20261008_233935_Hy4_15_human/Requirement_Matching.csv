@@ -1,0 +1,17 @@
+﻿No.,Case ID,Source Requirement ID,Requirement ID,Requirement Match,Gap Type,Scoring Eligibility,Scoreable Requirement ID,Full Gap Requirement ID,Missing Requirement ID,Title
+1,NewAcc1-2,T2,REQ-001,Matched,VALID,Eligible,REQ-001,,,Verify that system doesn't allow to create New Account if special characters are entered to Customer ID field
+2,NewAcc1-3,T3,REQ-002,Matched,VALID,Eligible,REQ-002,,,Verify that system doesn't allow to create New Account if any characters are entered to Customer ID field
+3,FunTra-11-82,T82,REQ-003,Matched,VALID,Eligible,REQ-003,,,Verify that system doesn't allow to make Fund Transfer when Payers Account No field is left blank
+4,FunTra-11-84,T84,REQ-004,Matched,VALID,Eligible,REQ-004,,,Verify that system doesn't allow tomake Fund Transfer when characters are entered to Payers Account No field
+5,FunTra-11-86,T86,REQ-005,Matched,VALID,Eligible,REQ-005,,,Verify that system doesn't allow to make Fund Transfer when special characters are entered to Payees Account No field
+6,FunTra-11-87,T87,REQ-006,Matched,VALID,Eligible,REQ-006,,,Verify that system doesn't allow to make Fund Transfer when characters are entered to Payees Account No field
+7,FunTra-11-88,T88,REQ-007,Matched,VALID,Eligible,REQ-007,,,Verify that system doesn't allow to make  Fund Transfer when Amount field is left blank
+8,FunTra-11-90,T90,REQ-008,Matched,VALID,Eligible,REQ-008,,,Verify that system doesn't allow to make Fund Transfer when special characters are entered to Amount field
+9,FunTra-17-6,F6,REQ-009,Matched,VALID,Eligible,REQ-009,,,Verify that system doesn't allow manager to make Fund Transfer when Source Account number matches Destination Account number
+10,FunTra-17-7,F7,REQ-010,Matched,VALID,Eligible,REQ-010,,,Verify that system doesn't allow manager to make Fund Transfer when Source Account does not have necessary balance
+11,FunTra-17-8,F8,REQ-011,Matched,VALID,Eligible,REQ-011,,,Verify that system doesn't allow manager to make Fund Transfer when Source Account is not associated with manager
+12,FunTra-17-9,F9,REQ-012,Matched,VALID,Eligible,REQ-012,,,Verify that system doesn't allow customer to make Fund Transfer when Destination Account number doesn't exist in database
+13,FunTra-17-12,F12,REQ-013,Matched,VALID,Eligible,REQ-013,,,Verify that system doesn't allow customer to make Fund Transfer when Source Account is not associated with customer
+14,NewAcc-23-30,F30,REQ-014,Matched,VALID,Eligible,REQ-014,,,Verify that system doesn't allow manager to add New Account when  Customer ID doesn't exist in database
+15,NewAcc-23-32-A,F32,REQ-015,Matched,VALID,Eligible,REQ-015,,,Verify that system allows manager to  add New Account when Customer ID associates with manager
+16,NewAcc-23-32-B,F32,REQ-015,Matched,VALID,Eligible,REQ-015,,,Verify that system doesn't allow manager to  add New Account when Customer ID does not associate with manager

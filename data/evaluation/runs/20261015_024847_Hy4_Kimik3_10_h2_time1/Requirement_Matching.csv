@@ -1,0 +1,15 @@
+﻿No.,Case ID,Source Requirement ID,Requirement ID,Requirement Match,Gap Type,Scoring Eligibility,Scoreable Requirement ID,Supporting Requirement ID,Full Gap Requirement ID,Missing Requirement ID,Title
+1,AI-TC-001,,REQ-001,Matched,VALID,Eligible,REQ-001,,,,Manager 在 New Account 中填写 Customer Id 后提交，验证必填规则（T1）被满足
+2,AI-TC-002,,REQ-001,Matched,VALID,Eligible,REQ-001,,,,Manager 在 New Account 中留空 Customer Id 提交，验证 Customer Id 必填校验（T1）
+3,AI-TC-003,,REQ-002,Matched,VALID,Eligible,REQ-002,,,,Manager 在 New Account 中输入首字符非空格的 Customer Id 并提交，验证首字符校验（T3.1）被满足
+4,AI-TC-004,,REQ-002,Matched,VALID,Eligible,REQ-002,,,,Manager 在 New Account 中输入首字符为空格的 Customer Id 并提交，验证首字符校验（T3.1）
+5,AI-TC-005,,REQ-003,Matched,VALID,Eligible,REQ-003,,,,在 Fund Transfer 中以仅含数字的输入值提交，验证不含特殊字符时 T83 规则被满足
+6,AI-TC-006,,REQ-004,Matched,VALID,Eligible,REQ-004,,,,在 Fund Transfer 中填写 Payees account no 后提交，验证非空校验（T85）被满足
+7,AI-TC-007,,REQ-004,Matched,VALID,Eligible,REQ-004,,,,在 Fund Transfer 中留空 Payees account no 提交，验证收款人账号非空校验（T85）
+8,AI-TC-008,,REQ-006,Matched,VALID,Eligible,REQ-006,,,,在 Fund Transfer 中填写 Description 后提交，验证非空校验（T91）被满足
+9,AI-TC-009,,REQ-006,Matched,VALID,Eligible,REQ-006,,,,在 Fund Transfer 中留空 Description 提交，验证 Description 非空校验（T91）
+10,AI-TC-010,,REQ-008,Matched,VALID,Eligible,REQ-008,,,,Customer 提交的源账户号与目标账户号为不同账号时，不触发 F10 相同账号错误
+11,AI-TC-011,,REQ-008,Matched,VALID,Eligible,REQ-008,,,,Customer 提交的 Payers account no 与 Payees account no 为同一账号时，系统显示错误（F10）
+12,AI-TC-012,,REQ-009,Matched,VALID,Eligible,REQ-009,,,,转账金额远大于源账户可用余额（源账户不具备所需余额）时提交，系统显示错误（F11）
+13,AI-TC-013,,REQ-010,Matched,VALID,Eligible,REQ-010,,,,Initial deposit 填写 499（最低阈值 500 减 1）时提交，系统显示错误（F31）
+14,AI-TC-014,,REQ-010,Matched,VALID,Eligible,REQ-010,,,,Initial deposit 填写 500（等于最低阈值）时提交，不触发 F31 错误

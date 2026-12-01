@@ -1,0 +1,1559 @@
+[
+  {
+    "case_id": "NewCus-2-4",
+    "requirement_ids": [
+      "REQ-001"
+    ],
+    "requirement_match": "matched",
+    "total_score": 91.0,
+    "max_score": 100.0,
+    "percentage": 91.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "Case targets exactly the single rule in REQ-001 (numbers not allowed in Customer Name) with a negative input 'test1' that contains digits. Deduction: the scenario wording claims the system 'doesn't allow to create a new customer', but the steps stop at a field-level Tab validation and never attempt Submit, so the 'cannot create' outcome is asserted rather than observed."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "Two ordered, simple, executable steps tied to the defined test data. Deduction: no step confirms the customer record is actually rejected (no Submit attempt) and no instruction to capture or record the displayed message."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Expected result is a concrete, observable error string 'Numbers are not allowed' that mirrors the REQ-001 wording, so pass/fail is unambiguous. Deduction: it does not state the downstream consequence (submission blocked / customer not created) implied by the scenario statement."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Only case in this batch with explicit preconditions: application URL, manager login and New Customer page are all stated; test data 'test1' is concrete and consistent with the scenario. Minor deduction: no note on the state of the other mandatory fields during this negative check."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "requirement_ids lists REQ-001, and the scenario and expected message map one-to-one onto the REQ-001 statement; traceability is explicit and unambiguous."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Consistent terminology ('Customer name field') and matching scenario/steps/expected result. Minor deduction: inconsistent capitalisation of 'Customer name' and the gap between 'doesn't allow to create' and a Tab-only validation."
+      }
+    ],
+    "strengths": [
+      "Only case in the batch that specifies preconditions (URL, manager login, New Customer page).",
+      "Expected error message 'Numbers are not allowed' mirrors the REQ-001 wording exactly.",
+      "Test data 'test1' is a concrete value that directly triggers the rule under test."
+    ],
+    "weaknesses": [
+      "Scenario claims the system 'doesn't allow to create a new customer', but no Submit/creation attempt is included, so blocking of creation is never observed.",
+      "No instruction to capture or verify where/how the error is displayed (inline vs pop-up).",
+      "No statement about the state of the other mandatory New Customer fields during the check."
+    ],
+    "recommendations": [
+      "Add a step: 'Click Submit with the invalid Customer name retained' and extend the expected result to 'Submission is blocked and no new customer ID is generated'.",
+      "Add 'Record the error message displayed next to the Customer name field' to make the observation reproducible.",
+      "Add a precondition note that other mandatory fields may hold valid data so only the Customer name rule is exercised."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "NewCus-2-6",
+    "requirement_ids": [
+      "REQ-002"
+    ],
+    "requirement_match": "matched",
+    "total_score": 83.0,
+    "max_score": 100.0,
+    "percentage": 83.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 22.0,
+        "max_score": 25.0,
+        "reason": "Scenario (blank Customer name is rejected) directly matches the single rule in REQ-002 and the test data is a true empty value. Deduction: the scenario asserts the customer cannot be created, but no Submit step validates that outcome."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "Steps are short, ordered and executable for a blank-field check. Deductions: no navigational context (the case has no preconditions stating the New Customer page is open), no Submit attempt, and no instruction to observe/record the message."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Expected result is a specific, verifiable string 'Customer name must not be blank' consistent with REQ-002. Deduction: does not state that submission remains blocked after the error."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 8.0,
+        "max_score": 15.0,
+        "reason": "Test data is explicit (Customer name = \"\"), but the case has no preconditions at all - no application URL, no login role, no statement that the New Customer page is open - so the tester cannot set up the run from this case alone."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "requirement_ids lists REQ-002 and the scenario/expected result correspond exactly to that requirement statement."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Internally consistent scenario, data, steps and expected result. Minor deduction: no context for where the field is located and no consequence stated after the error."
+      }
+    ],
+    "strengths": [
+      "Expected message 'Customer name must not be blank' matches the REQ-002 wording.",
+      "Test data uses a genuine empty value, the correct input for a not-blank rule.",
+      "Steps are minimal and directly execute the claimed scenario."
+    ],
+    "weaknesses": [
+      "No preconditions section - missing URL, login role and New Customer page context.",
+      "No Submit attempt, so 'doesn't allow to create' is not actually verified.",
+      "Leaving a field blank as a 'step' is ambiguous: unclear whether the field should be cleared after entry or simply skipped."
+    ],
+    "recommendations": [
+      "Add preconditions: 'Log in as manager and open the New Customer page at the application URL'.",
+      "Clarify step 1 as 'Ensure the Customer name field contains no characters (delete any pre-filled value)', then 'Press Tab'.",
+      "Extend the expected result to include that submission is blocked when Submit is pressed."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "NewCus-2-8",
+    "requirement_ids": [
+      "REQ-003"
+    ],
+    "requirement_match": "matched",
+    "total_score": 83.0,
+    "max_score": 100.0,
+    "percentage": 83.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 22.0,
+        "max_score": 25.0,
+        "reason": "Scenario (Address left blank is rejected) maps one-to-one onto REQ-003, with empty test data. Deduction: the scenario claims creation is prevented, but no Submit step confirms the record is not created."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "Steps are ordered and understandable. Deductions: no preconditions means the steps start without page context; no Submit attempt; no explicit instruction to read/record the displayed error."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Expected error 'Address field must not be blank' is concrete and consistent with REQ-003. Deduction: no assertion about the resulting state (submission blocked / no customer created)."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 8.0,
+        "max_score": 15.0,
+        "reason": "Address = \"\" is clearly specified as test data, but there are no preconditions (no URL, no login role, no New Customer page), so the execution environment is undefined."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "requirement_ids lists REQ-003 and the case content matches that requirement's single stated rule."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Scenario, data, steps and expected result are mutually consistent and use the same field name ('Address'). Minor deduction: 'New Customer' capitalisation inconsistency and no page reference."
+      }
+    ],
+    "strengths": [
+      "Expected message 'Address field must not be blank' is specific and testable.",
+      "Test data is a true empty value matching the not-blank rule in REQ-003.",
+      "Single, focused negative scenario with no scope creep."
+    ],
+    "weaknesses": [
+      "No preconditions section - execution context (URL, login, page) is absent.",
+      "No Submit attempt to verify that customer creation is actually prevented.",
+      "Blank-entry step is ambiguous about clearing versus skipping the field."
+    ],
+    "recommendations": [
+      "Add preconditions stating the logged-in manager session and the New Customer page.",
+      "Reword step 1 to explicitly clear the Address field before pressing Tab.",
+      "Add an expected outcome that Submit is rejected while Address remains blank."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "NewCus-2-12",
+    "requirement_ids": [
+      "REQ-004"
+    ],
+    "requirement_match": "matched",
+    "total_score": 81.0,
+    "max_score": 100.0,
+    "percentage": 81.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 22.0,
+        "max_score": 25.0,
+        "reason": "Scenario covers the single rule in REQ-004 (City must not be blank) with an empty value. Deduction: the 'doesn't allow to create' claim is not backed by any Submit/creation step."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "Steps are sequential and simple to perform. Deductions: absent preconditions leave no starting page/state; no Submit attempt; no step to capture the displayed error text."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "An error condition is stated, but the wording 'City Field must be not blank' is grammatically garbled and does not reproduce the REQ-004 phrasing 'City Field must not be blank', creating ambiguity when comparing against the actual screen text; it also omits the blocked-submission outcome."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 8.0,
+        "max_score": 15.0,
+        "reason": "City = \"\" is explicitly given as test data; no preconditions are provided (no URL, login role or New Customer page)."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "requirement_ids lists REQ-004 and the scenario aligns with that requirement statement."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 8.0,
+        "max_score": 10.0,
+        "reason": "Deduction: the expected message text is malformed ('must be not blank') and diverges from the requirement wording, and the case mixes 'City field'/'City Field' capitalisation with no page context."
+      }
+    ],
+    "strengths": [
+      "Focused negative case against the City not-blank rule in REQ-004.",
+      "Test data is a genuine empty value.",
+      "Steps are short and repeatable."
+    ],
+    "weaknesses": [
+      "Expected message 'City Field must be not blank' is grammatically incorrect and inconsistent with the REQ-004 wording, risking a false failure against the real screen text.",
+      "No preconditions (URL, login, page) are defined.",
+      "No Submit attempt, so the 'cannot create' claim is unverified."
+    ],
+    "recommendations": [
+      "Correct the expected message to 'City Field must not be blank' or record the exact message observed during UAT.",
+      "Add preconditions: manager login and New Customer page open.",
+      "Add a Submit step with the expected outcome that no customer record is created."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "NewCus-2-16",
+    "requirement_ids": [
+      "REQ-005"
+    ],
+    "requirement_match": "matched",
+    "total_score": 83.0,
+    "max_score": 100.0,
+    "percentage": 83.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 22.0,
+        "max_score": 25.0,
+        "reason": "Scenario matches the single rule in REQ-005 (State must not be blank) with empty test data. Deduction: the scenario's 'doesn't allow to create' outcome is not exercised because no Submit occurs."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "Steps are ordered and easy to execute. Deductions: no preconditions leave the starting page/session undefined; no Submit attempt; no instruction to observe/record the error message."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Expected error 'State must not be blank' is concrete and matches the REQ-005 wording, giving a clear pass/fail. Deduction: does not assert that submission is blocked."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 8.0,
+        "max_score": 15.0,
+        "reason": "State = \"\" is explicitly specified; however the case has no preconditions at all (no URL, no login role, no New Customer page context)."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "requirement_ids lists REQ-005 and the scenario/expected result correspond directly to that requirement."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Consistent use of 'State field' across scenario, data and steps. Minor deduction: no page reference and no consequence stated after the error."
+      }
+    ],
+    "strengths": [
+      "Expected message matches the REQ-005 wording exactly.",
+      "Empty-value test data is correct for a not-blank validation.",
+      "Single, well-scoped negative scenario."
+    ],
+    "weaknesses": [
+      "No preconditions section defining URL, login role or starting page.",
+      "No Submit attempt to confirm customer creation is blocked.",
+      "Ambiguous whether 'leave blank' means clear the field or skip it."
+    ],
+    "recommendations": [
+      "Add preconditions (manager logged in, New Customer page open).",
+      "Specify step 1 as explicitly clearing the State field before pressing Tab.",
+      "Add 'Submit is rejected and no customer ID is generated' to the expected result."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "NewCus-2-19",
+    "requirement_ids": [
+      "REQ-006"
+    ],
+    "requirement_match": "matched",
+    "total_score": 83.0,
+    "max_score": 100.0,
+    "percentage": 83.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 22.0,
+        "max_score": 25.0,
+        "reason": "Scenario covers the single rule in REQ-006 (PIN Code must not be blank) using an empty PIN. Deduction: the scenario states creation must not be allowed, yet no Submit step verifies the record is not created."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "Two ordered, executable steps. Deductions: no preconditions provide the starting state; no Submit attempt; no step instructing the tester to capture the displayed message."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Expected error 'PIN Code must not be blank' is specific and mirrors REQ-006, making the result measurable. Deduction: no statement of the resulting submission state."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 8.0,
+        "max_score": 15.0,
+        "reason": "PIN = \"\" is clearly given as test data; no preconditions are stated (no URL, login role or New Customer page), so setup is incomplete."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "requirement_ids lists REQ-006 and the case content maps directly to that requirement statement."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Scenario, test data, steps and expected result are aligned on the same field concept. Minor deduction: the field is called 'PIN' in some places and 'PIN Code' in others, and no page context is given."
+      }
+    ],
+    "strengths": [
+      "Expected error text matches the REQ-006 wording.",
+      "Test data is a true empty value appropriate for the rule.",
+      "Case stays within a single, focused negative scenario."
+    ],
+    "weaknesses": [
+      "No preconditions (URL, login, New Customer page) are provided.",
+      "No Submit attempt to verify that creation is actually prevented.",
+      "Inconsistent field naming between 'PIN' and 'PIN Code'."
+    ],
+    "recommendations": [
+      "Add preconditions specifying the logged-in manager session and New Customer page.",
+      "Use one consistent field label ('PIN Code') throughout.",
+      "Add a Submit step and extend the expected result to 'no new customer record is created'."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "NewCus-2-21-A",
+    "requirement_ids": [
+      "REQ-007"
+    ],
+    "requirement_match": "matched",
+    "total_score": 77.0,
+    "max_score": 100.0,
+    "percentage": 77.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 22.0,
+        "max_score": 25.0,
+        "reason": "Case covers the positive side of REQ-007 (a 6-digit PIN) using data '123456'. Deduction: the expected result only asserts the absence of an error and does not confirm that a 6-digit PIN is accepted/saved, which is the actual point of the 'must have 6 digits' rule."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 15.0,
+        "max_score": 20.0,
+        "reason": "Steps are ordered and end with a real Submit action, appropriate for a positive case. Deductions: 'Fill in other fields with valid data' is undefined (no field list, no values) and no step tells the tester where to look for the success outcome."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 15.0,
+        "max_score": 20.0,
+        "reason": "'No system error message' is observable but weak: it is a negative assertion that does not verify the positive outcome of REQ-007 (customer created / success page / generated customer ID), and it gives no screen or location for the check."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 7.0,
+        "max_score": 15.0,
+        "reason": "PIN = '123456' is concrete, but the other required fields are covered only by the vague phrase 'valid data' with no values, and there are no preconditions (no URL, login role or New Customer page)."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "requirement_ids lists REQ-007 and the 6-digit scenario is the direct positive expression of that requirement."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 8.0,
+        "max_score": 10.0,
+        "reason": "Deduction: 'valid data' is undefined so the case is not reproducibly executable, the success criteria remain implicit, and no page or session context is stated."
+      }
+    ],
+    "strengths": [
+      "Includes a real Submit action, unlike the negative cases in this batch.",
+      "Test data '123456' is exactly the 6-digit length required by REQ-007.",
+      "Scenario is clearly scoped to the positive acceptance of a 6-digit PIN."
+    ],
+    "weaknesses": [
+      "Expected result only states 'No system error message' and does not confirm the customer was created (success page/customer ID).",
+      "'Fill in other fields with valid data' is undefined - no field list or values.",
+      "No preconditions (application URL, manager login, New Customer page)."
+    ],
+    "recommendations": [
+      "Replace 'Fill in other fields with valid data' with the concrete field list and values used.",
+      "Extend the expected result to 'Customer is created successfully and a Customer ID is displayed with no validation error'.",
+      "Add preconditions: manager logged in and New Customer page open."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "NewCus-2-21-B",
+    "requirement_ids": [
+      "REQ-007"
+    ],
+    "requirement_match": "matched",
+    "total_score": 80.0,
+    "max_score": 100.0,
+    "percentage": 80.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 22.0,
+        "max_score": 25.0,
+        "reason": "Scenario tests 7 digits against REQ-007's 'must have 6 digits', a valid negative boundary of the stated rule. Deduction: the scenario says creation is not allowed but no Submit step confirms the record is rejected."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "Steps are ordered and executable for an input-length check, and the data '1234567' is concrete. Deductions: no preconditions give the starting page/session, no Submit attempt, and no step to capture the displayed message."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "An error is clearly expected, but the exact wording 'You cannot submit more than 6 digits' is not derived from REQ-007 (which states no message text), so the case introduces an unverified screen string as fact; it also omits the blocked-submission outcome."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 8.0,
+        "max_score": 15.0,
+        "reason": "PIN = '1234567' is explicit and directly exercises the over-6-digit condition; the case provides no preconditions (no URL, login role or page)."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "requirement_ids lists REQ-007 and the 7-digit scenario is directly derived from the 'must have 6 digits' rule."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 8.0,
+        "max_score": 10.0,
+        "reason": "Deduction: the expected message is asserted without any source in REQ-007 and its phrasing differs from the other PIN cases in this batch; the case also lacks navigation context."
+      }
+    ],
+    "strengths": [
+      "Covers the over-length boundary (7 digits) implied by the 6-digit rule in REQ-007.",
+      "Concrete test data '1234567' makes the boundary unambiguous.",
+      "Clear negative scenario statement."
+    ],
+    "weaknesses": [
+      "Expected message 'You cannot submit more than 6 digits' is invented wording not found in REQ-007.",
+      "No Submit attempt to verify the customer is not created.",
+      "No preconditions defining URL, login role or New Customer page."
+    ],
+    "recommendations": [
+      "Confirm the actual over-6-digit message with the business/system and record the verified text, or state the expectation as 'a validation error is displayed'.",
+      "Add a Submit step with the expected outcome that no customer record is created.",
+      "Add preconditions for the logged-in manager session and New Customer page."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "NewCus-2-21-C",
+    "requirement_ids": [
+      "REQ-007"
+    ],
+    "requirement_match": "matched",
+    "total_score": 83.0,
+    "max_score": 100.0,
+    "percentage": 83.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 22.0,
+        "max_score": 25.0,
+        "reason": "Scenario tests 5 digits, the short-length boundary of REQ-007's 'must have 6 digits'. Deduction: the 'doesn't allow to create' claim is unsupported because the steps end at Tab with no Submit."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "Steps are ordered and executable with concrete data '12345'. Deductions: no preconditions establish the starting state, no Submit attempt, and no instruction to observe/record the error."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Expected error 'PIN Code must have 6 Digits' reproduces the REQ-007 wording, so the check is measurable. Deduction: it does not state that submission is blocked."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 8.0,
+        "max_score": 15.0,
+        "reason": "PIN = '12345' is explicitly specified and exercises the under-6-digit condition; no preconditions are given (no URL, login role or New Customer page)."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "requirement_ids lists REQ-007 and the 5-digit negative case is a direct expression of that requirement's rule."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Scenario, data, steps and expected result are consistent and use the same field. Minor deduction: no page or session context and no post-error consequence stated."
+      }
+    ],
+    "strengths": [
+      "Covers the short-length boundary (5 digits) of the REQ-007 rule.",
+      "Expected message matches the REQ-007 wording 'PIN Code must have 6 Digits'.",
+      "Concrete test data makes the boundary unambiguous."
+    ],
+    "weaknesses": [
+      "No Submit attempt to confirm customer creation is actually prevented.",
+      "No preconditions (application URL, manager login, New Customer page).",
+      "No instruction to capture where the error message is displayed."
+    ],
+    "recommendations": [
+      "Add a Submit step and extend the expected result to 'submission is blocked, no customer ID generated'.",
+      "Add preconditions specifying the manager session and New Customer page.",
+      "Add an explicit verification note that the entered value is 5 characters in length."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "NewCus-2-23",
+    "requirement_ids": [
+      "REQ-008"
+    ],
+    "requirement_match": "matched",
+    "total_score": 83.0,
+    "max_score": 100.0,
+    "percentage": 83.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 22.0,
+        "max_score": 25.0,
+        "reason": "Scenario matches the single rule in REQ-008 (Mobile no must not be blank) with empty test data. Deduction: the scenario asserts creation is prevented but no Submit step verifies it."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "Steps are ordered and executable for a blank-field check. Deductions: no preconditions provide the starting page/session, no Submit attempt, and no step to observe/record the message."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Expected error 'Mobile no must not be blank' is concrete and mirrors the REQ-008 wording. Deduction: no assertion about the resulting submission state."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 8.0,
+        "max_score": 15.0,
+        "reason": "Mobile number = \"\" is explicitly specified as test data; no preconditions are stated (no URL, login role or New Customer page)."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "requirement_ids lists REQ-008 and the case content corresponds directly to that requirement statement."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Scenario, data, steps and expected result are aligned on the 'Mobile number' field. Minor deduction: the expected message uses the abbreviated 'Mobile no' form and no page context is given."
+      }
+    ],
+    "strengths": [
+      "Expected message matches the REQ-008 wording.",
+      "Empty-value test data is correct for a not-blank validation.",
+      "Single, focused negative scenario with no scope creep."
+    ],
+    "weaknesses": [
+      "No preconditions (URL, login role, New Customer page).",
+      "No Submit attempt to confirm the customer cannot be created.",
+      "Step 1 wording 'leave empty' does not say whether to clear a pre-filled value or skip entry."
+    ],
+    "recommendations": [
+      "Add preconditions: manager logged in and New Customer page open at the application URL.",
+      "Clarify step 1 as 'Clear the Mobile number field so it contains no characters'.",
+      "Add a Submit step with the expected result that submission is blocked."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "NewCus-2-27",
+    "requirement_ids": [
+      "REQ-009"
+    ],
+    "requirement_match": "matched",
+    "total_score": 79.0,
+    "max_score": 100.0,
+    "percentage": 79.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "Case scenario (New Customer, Email left blank → error) maps 1:1 onto REQ-009 'Email : Email ID must not be blank' (source: New Customer / T27). The single rule contained in that requirement is exercised in the correct screen context; no sibling scenario is required at case level. Minor: the case adds the New Customer creation context implicitly without stating it as an execution precondition."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 15.0,
+        "max_score": 20.0,
+        "reason": "Two ordered, unambiguous steps (leave Email empty → press Tab) that a tester can follow. However there is no explicit observation/verification step and no Submit action, so the steps never demonstrate whether the error actually renders or whether creation is blocked."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "One concrete, observable and measurable error string tied directly to the Tab trigger, consistent with the steps. Deducted because the exact wording 'Email-ID must not be blank' is authored by the case rather than evidenced in REQ-009, and no downstream outcome (customer record not created) is asserted."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 8.0,
+        "max_score": 15.0,
+        "reason": "Test data Email = \"\" is explicit and directly realises the requirement's blank rule. No preconditions are stated at all — no application URL, no login/user role, no navigation to the New Customer form — so the starting state is undefined."
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Single correct requirement ID (REQ-009) is carried on the case and the scenario restates the requirement's exact field and rule, giving a clear bidirectional trace. The source identifier (原编号 T27) is not referenced."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 7.0,
+        "max_score": 10.0,
+        "reason": "Professionally concise and internally consistent, but the scenario claims the system 'doesn't allow to create New Customer' while the steps contain no create/Submit attempt, leaving a claim-versus-execution gap."
+      }
+    ],
+    "strengths": [
+      "Scenario mirrors the single rule of REQ-009 exactly, in the correct 'New Customer' context.",
+      "Test data (Email = \"\") is explicit and unambiguous.",
+      "Steps are ordered and use a deterministic trigger (Tab out of the field)."
+    ],
+    "weaknesses": [
+      "No preconditions (URL, user login/role, navigation to New Customer form) are provided.",
+      "No observation/verification step; nothing shows the error is actually displayed or that creation is blocked.",
+      "Exact error-message wording is asserted although REQ-009 does not prescribe it."
+    ],
+    "recommendations": [
+      "Add preconditions: open http://demo.guru99.com/V4/, log in with an authorised user, navigate to the New Customer form.",
+      "Add a third step: 'Observe the inline error message next to the Email field' and optionally 'Press Submit and confirm no customer record is created'.",
+      "Flag the quoted message text as expected UI copy to be confirmed against the build rather than a requirement-mandated string."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "NewCus-2-28",
+    "requirement_ids": [
+      "REQ-010"
+    ],
+    "requirement_match": "matched",
+    "total_score": 79.0,
+    "max_score": 100.0,
+    "percentage": 79.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "Scenario (New Customer, Email not valid → error) matches REQ-010 'Email : Email ID is not valid' (source: New Customer / T28) one-for-one. The claimed negative scenario is fully within requirement scope; constituency-based reasons for invalidity beyond this one value are out of scope at case level."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 15.0,
+        "max_score": 20.0,
+        "reason": "Steps are ordered, short and executable (enter value → Tab). Deducted because there is no explicit step to observe/verify the displayed error and no Submit action, and because validation is only triggered on field blur."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "Single specific, measurable error string is consistent with the steps. Deducted because 'Email-ID is not valid' is exact UI copy not evidenced in REQ-010, and because no assertion is made that the customer record is not created despite the invalid input."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 8.0,
+        "max_score": 15.0,
+        "reason": "Test data Email = \"test@gmail\" is concrete, illustrative and does not contradict REQ-010, making the 'not valid' claim executable. No preconditions are specified (no URL, no login/role, no navigation to the New Customer page)."
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Single correct requirement ID (REQ-010) with scenario wording mirroring the requirement text, so traceability is clear. Original source reference (T28) not included."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 7.0,
+        "max_score": 10.0,
+        "reason": "Readable and consistent in terminology, but the scenario asserts the new customer is not created while the steps stop at Tab with no submit attempt, creating an unverified claim."
+      }
+    ],
+    "strengths": [
+      "Direct mapping to REQ-010's single validation rule.",
+      "Concrete illustrative invalid value ('test@gmail') that is executable without inventing a business rule.",
+      "Consistent field naming across scenario, data, steps and result."
+    ],
+    "weaknesses": [
+      "No preconditions — starting URL, user session and New Customer page navigation are missing.",
+      "Steps end at Tab; no explicit observation step and no Submit, so the 'cannot create customer' outcome is not exercised.",
+      "Exact error wording introduced by the case is not backed by requirement evidence."
+    ],
+    "recommendations": [
+      "Add preconditions: application URL, logged-in user/role, New Customer page navigation.",
+      "Add verification step 'Confirm error is displayed for the Email field' and a Submit step asserting the customer is not created.",
+      "Record the expected message as UI text to be validated against the implementation rather than a requirement rule."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "BalEnq-3-30",
+    "requirement_ids": [
+      "REQ-011"
+    ],
+    "requirement_match": "matched",
+    "total_score": 84.0,
+    "max_score": 100.0,
+    "percentage": 84.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "Scenario (Balance enquiry, Account No blank → error) aligns exactly with REQ-011 'Account No must not be blank' (source: Balance enquiry / T30) and names the correct functional context. Nothing further is required at case level."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "Steps are ordered, unambiguous and terminated by a real action (press Submit), which is the appropriate trigger for a balance-enquiry validation. Only weakness is the absence of an explicit observation step stating where the error is displayed."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "A single clear, verifiable error message tied to the Submit action. Minor deduction: message text reads 'Account Number must not be blank' while REQ-011 names the field 'Account No', and no assertion that the enquiry result is not returned."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 10.0,
+        "max_score": 15.0,
+        "reason": "Strongest setup among the batch: URL, logged-in session and Balance Enquiry page navigation are given, and Account No = \"\" is explicit. Deducted because the role is ambiguous ('manager/customer') and no login credentials or test account are provided."
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Requirement ID REQ-011 is carried and source context (Balance enquiry, T30) is reflected in the scenario; source identifier not explicitly cited."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 7.0,
+        "max_score": 10.0,
+        "reason": "Precondition list has duplicated numbering ('2. Login' followed by '2. Navigate'), and step 1 says 'Enter test data to Account No field' although the data is an empty value, which reads inconsistently."
+      }
+    ],
+    "strengths": [
+      "Includes an explicit precondition block with URL, login and target page.",
+      "Uses Submit rather than Tab, properly exercising server/field validation on the enquiry form.",
+      "Scenario, data, steps and result all reference the same field consistently."
+    ],
+    "weaknesses": [
+      "Ambiguous user role ('manager/customer') and no credentials or seeded account provided.",
+      "Duplicate step numbering in preconditions and 'Enter test data' phrasing for a blank value.",
+      "No explicit step asserting no balance result is returned for the blank account."
+    ],
+    "recommendations": [
+      "Fix precondition numbering to 1/2/3 and pin the role (e.g. login as manager) with valid credentials.",
+      "Reword step 1 to 'Leave Account No empty' for consistency with the test data.",
+      "Add 'Verify no balance details are displayed' to the expected result to complete the negative assertion."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "CusSta-4-37",
+    "requirement_ids": [
+      "REQ-012"
+    ],
+    "requirement_match": "matched",
+    "total_score": 74.0,
+    "max_score": 100.0,
+    "percentage": 74.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 21.0,
+        "max_score": 25.0,
+        "reason": "The case exercises a mandatory (required) lower-bound amount field in the Customized Statement context and REQ-012 ('Amount Lower Limit – Amount Lower Limit is required', source: Customized Statement Form / T37) covers that point. However the case substitutes the field name 'Minimum Transaction Value' for the requirement's 'Amount Lower Limit' without evidence that the two labels denote the same control, so the traced field is not fully confirmed."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 15.0,
+        "max_score": 20.0,
+        "reason": "Steps are ordered and executable (leave field empty → Tab) but rely purely on blur-time validation, include no Submit action for the statement form and contain no explicit observation/verification step."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 15.0,
+        "max_score": 20.0,
+        "reason": "Message 'Minimum Transaction Value must not be blank' uses a field label absent from REQ-012 and converts the requirement's 'is required' into a 'must not be blank' mandatory copy; additionally no assertion is made that the statement is not generated."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 8.0,
+        "max_score": 15.0,
+        "reason": "Test data Minimum Transaction Value = \"\" is explicit for the claimed scenario, but no preconditions exist: no URL, no login/role, no navigation to the Customized Statement Form."
+      },
+      {
+        "name": "Traceability",
+        "score": 8.0,
+        "max_score": 10.0,
+        "reason": "REQ-012 is correctly referenced and the Customized Statement context matches, but the unreconciled field-label change ('Amount Lower Limit' → 'Minimum Transaction Value') weakens the precision of the trace."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 7.0,
+        "max_score": 10.0,
+        "reason": "Internally consistent terminology across all fields of the case, but the field name diverges from requirement terminology and the scenario's 'doesn't allow to make Customized Statement' claim is not exercised by a Submit action."
+      }
+    ],
+    "strengths": [
+      "Targets the exact 'field is required' rule of REQ-012 in the Customized Statement context.",
+      "Test data is explicit and unambiguous (empty value).",
+      "Steps are concise and ordered."
+    ],
+    "weaknesses": [
+      "Field label differs from requirement wording with no mapping explanation.",
+      "No preconditions for URL, session or form navigation.",
+      "Validation triggered only on Tab; no Submit, no verification step, no statement-generation outcome asserted."
+    ],
+    "recommendations": [
+      "Either use the requirement's field label 'Amount Lower Limit' or add a note stating that Minimum Transaction Value is the UI label for it.",
+      "Add preconditions: application URL, logged-in role, navigate to Customized Statement Form.",
+      "Add a Submit step plus expected assertion that no statement is produced, and keep the required/blank distinction aligned with requirement wording."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "DepFor-7-48",
+    "requirement_ids": [
+      "REQ-013"
+    ],
+    "requirement_match": "matched",
+    "total_score": 84.0,
+    "max_score": 100.0,
+    "percentage": 84.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "Scenario (Deposit, Account No blank → error) covers REQ-013 'Account No must not be blank' (source: Deposit / T48) exactly, in the correct Deposit context. No additional scenario is needed at case level."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "Ordered, clear and reproducible steps (leave Account No empty → Tab). Deducted because there is no explicit observation step naming where the error appears and no Submit action to prove the transaction is refused."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "A single concrete, measurable error string that matches the requirement's field name and rule. Minor deduction: no assertion that the deposit transaction is rejected/not posted."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 10.0,
+        "max_score": 15.0,
+        "reason": "Explicit Account No = \"\" test data plus a precondition block with URL, manager login and Deposit page navigation. Deducted for the absence of login credentials and of any seeded valid account reference needed to contrast the negative case."
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Requirement ID REQ-013 is stated and the Deposit context matches the requirement source (T48); the source identifier itself is not cited."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 8.0,
+        "max_score": 10.0,
+        "reason": "Consistent field naming and logically coherent; only residual issue is that the 'does not allow the deposit' claim is not actually exercised because no Submit is performed."
+      }
+    ],
+    "strengths": [
+      "Clear Deposit-context precondition block (URL, role, page).",
+      "Test data explicitly defines the blank condition.",
+      "Expected message wording matches the requirement field name and rule."
+    ],
+    "weaknesses": [
+      "No login credentials provided for the stated manager role.",
+      "Validation triggered only by Tab, with no Submit step and no explicit error-observation step.",
+      "No assertion that the deposit is not posted for the blank account."
+    ],
+    "recommendations": [
+      "Provide the manager credentials (or reference a credential store) in the preconditions.",
+      "Add 'Observe the Account No field error' step and optionally 'Press Submit and confirm no deposit is recorded'.",
+      "State that quoted message text is expected UI copy to be confirmed in the build."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "DepFor-7-51",
+    "requirement_ids": [
+      "REQ-014"
+    ],
+    "requirement_match": "matched",
+    "total_score": 79.0,
+    "max_score": 100.0,
+    "percentage": 79.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "Scenario (Deposit, Amount blank → error) directly realises REQ-014 'Amount field must not be blank' (source: Deposit / T51). Case-level coverage of that single rule is complete."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 15.0,
+        "max_score": 20.0,
+        "reason": "Two ordered, easy-to-follow steps, but validation depends solely on Tab/blur, there is no Submit action on the Deposit form, and no step instructs the tester to observe the error."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "Single measurable message 'Amount Field must not be blank' consistent with the steps and closely matching REQ-014 wording. Deducted because the exact copy is not requirement-evidenced and the deposit being rejected is not asserted."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 8.0,
+        "max_score": 15.0,
+        "reason": "Test data Amount = \"\" is explicit and appropriate. No preconditions are provided — no URL, no login/role, no navigation to the Deposit page."
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Correct single requirement ID REQ-014 with matching Deposit context; only the source tag (T51) is absent."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 7.0,
+        "max_score": 10.0,
+        "reason": "Terminology is consistent, but the scenario's claim that a deposit cannot be made is unsupported by the steps, which never submit the form."
+      }
+    ],
+    "strengths": [
+      "Scenario matches REQ-014's rule without adding unstated business rules.",
+      "Explicit blank Amount test data.",
+      "Steps are concise and correctly ordered."
+    ],
+    "weaknesses": [
+      "No preconditions defined for application access or Deposit page.",
+      "Tab-only trigger with no Submit and no verification step.",
+      "Scenario claim ('doesn't allow to make Deposit') exceeds what the steps execute."
+    ],
+    "recommendations": [
+      "Add preconditions: URL, logged-in role, navigate to Deposit page.",
+      "Add an explicit 'Observe the Amount field error' step and a Submit step asserting no deposit is posted.",
+      "Mark the quoted error string as UI copy pending confirmation against the system."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "DepFor-7-54",
+    "requirement_ids": [
+      "REQ-015"
+    ],
+    "requirement_match": "matched",
+    "total_score": 79.0,
+    "max_score": 100.0,
+    "percentage": 79.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "Scenario (Deposit, Description blank → error) maps exactly to REQ-015 'Description must not be blank' (source: Deposit / T54) and exercises the whole rule in the correct context."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 15.0,
+        "max_score": 20.0,
+        "reason": "Ordered and executable two-step sequence, but it stops at Tab with no Submit action and no explicit instruction to observe the resulting error."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "One specific error text aligned with the field and the requirement subject, making it measurable. Deducted for unevidenced exact copy ('Description can not be blank' vs requirement 'must not be blank') and for not asserting that the deposit is refused."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 8.0,
+        "max_score": 15.0,
+        "reason": "Description = \"\" is explicitly specified. No preconditions exist: missing URL, login/role and Deposit page navigation."
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Single requirement ID REQ-015 with Deposit context matching the requirement source; T54 identifier not cited."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 7.0,
+        "max_score": 10.0,
+        "reason": "Consistent naming, but the 'doesn't allow to make Deposit' scenario claim is not exercised since no Submit is performed."
+      }
+    ],
+    "strengths": [
+      "Faithful 1:1 coverage of REQ-015's single blank-field rule.",
+      "Explicit blank test data.",
+      "Clear, ordered execution sequence."
+    ],
+    "weaknesses": [
+      "No preconditions for access, role or page.",
+      "No error-observation step; no Submit; no assertion the deposit is blocked.",
+      "Expected message wording ('can not be blank') not sourced from the requirement."
+    ],
+    "recommendations": [
+      "Add preconditions: open application URL, log in with the relevant role, navigate to Deposit.",
+      "Add 'Verify error shown for Description field' step and a Submit step asserting the deposit is not created.",
+      "Align expected copy with requirement wording or label it as UI text requiring confirmation."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "LogIn-12-92",
+    "requirement_ids": [
+      "REQ-016"
+    ],
+    "requirement_match": "matched",
+    "total_score": 84.0,
+    "max_score": 100.0,
+    "percentage": 84.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "Scenario (Login, User ID blank → error) is exactly REQ-016 'User-ID must not be blank' (source: Login / T92) in the Login context. Nothing beyond this scenario is required at case level."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "Ordered, unambiguous and executable (leave User ID empty → Tab). Better than Tab-only peers in that the Login flow needs no page submission to reach the field, but still lacks an explicit step asserting the error message is displayed."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "Single clear error string consistent with the trigger step. The exact copy 'User-ID must not be blank' is introduced by the case, and no assertion is made that login is refused / no session established."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 11.0,
+        "max_score": 15.0,
+        "reason": "Preconditions (open URL, navigate to Login page) are appropriate and sufficient for this flow, and User ID = \"\" is explicit. Deducted for not stating that no active session exists and that no password value is required for the scenario."
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Correct single requirement ID REQ-016 with Login context consistent with requirement source T92; source tag not explicitly referenced."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 8.0,
+        "max_score": 10.0,
+        "reason": "Professionally concise and internally consistent field naming; the 'doesn't allow to Login' claim is plausible for this screen though still not exercised by a Login button submit."
+      }
+    ],
+    "strengths": [
+      "Clean 1:1 mapping to REQ-016 in the correct Login context.",
+      "Minimal but adequate preconditions tailored to this scenario.",
+      "Explicit blank test data and consistent terminology."
+    ],
+    "weaknesses": [
+      "No explicit step observing the User ID error message.",
+      "Expected exact message text not evidenced in the requirement.",
+      "No assertion that authentication is refused and no session created."
+    ],
+    "recommendations": [
+      "Add a verification step: 'Observe the User ID field error and confirm no navigation occurs'.",
+      "Optionally add a Login click step asserting authentication is refused.",
+      "Mark quoted message copy as UI text to confirm against the system build."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "LogIn-12-93",
+    "requirement_ids": [
+      "REQ-017"
+    ],
+    "requirement_match": "matched",
+    "total_score": 79.0,
+    "max_score": 100.0,
+    "percentage": 79.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "Scenario (Login, Password blank → error) directly matches REQ-017 'Password must not be blank' (source: Login / T93) with correct screen context; full case-level coverage of that rule."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 15.0,
+        "max_score": 20.0,
+        "reason": "Two ordered, executable steps, but validation is only triggered by Tab, there is no Login button click, and no step tells the tester to observe the resulting error."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "Concrete single-message expectation aligned with the steps, yet the exact copy is not supported by REQ-017 and there is no assertion that login fails or no session is granted."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 8.0,
+        "max_score": 15.0,
+        "reason": "Password = \"\" is explicitly stated, but unlike the sibling login case there is no precondition block at all — no application URL, no Login page navigation, and no indication of whether a valid User ID is entered alongside."
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Single requirement ID REQ-017 with Login context matching the requirement source; T93 not cited."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 7.0,
+        "max_score": 10.0,
+        "reason": "Consistent terminology, but the scenario's 'doesn't allow to Login' claim is not executed (no Login click) and the required companion User ID value is undefined."
+      }
+    ],
+    "strengths": [
+      "Direct coverage of REQ-017's single blank-password rule in the Login context.",
+      "Explicit blank test data.",
+      "Steps are short, ordered and repeatable."
+    ],
+    "weaknesses": [
+      "No preconditions (URL, Login page) and no stated User ID counterpart value.",
+      "No Login submit step and no explicit error-observation step.",
+      "Expected message copy not sourced from the requirement; login refusal not asserted."
+    ],
+    "recommendations": [
+      "Add preconditions: open http://demo.guru99.com/V4/, navigate to Login page, and state whether a valid User ID is entered.",
+      "Add steps to click Login and to observe the Password field error, asserting authentication is refused.",
+      "Label the quoted error string as UI copy requiring confirmation rather than a requirement rule."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "DelCus-20-24",
+    "requirement_ids": [
+      "REQ-018"
+    ],
+    "requirement_match": "matched",
+    "total_score": 63.0,
+    "max_score": 100.0,
+    "percentage": 63.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 19.0,
+        "max_score": 25.0,
+        "reason": "Partially aligned: REQ-018 (source: Manager / F24) states 'If account associate with Customer Id, System displays an error', i.e. the trigger is an account associated with the Customer Id. The case reframes this to 'Customer ID is associated with manager itself' (self-deletion), a narrower condition not stated in the requirement, and asserts a specific message 'You cannot delete yourself' that the requirement does not evidence. The error-on-conflict outcome itself is aligned."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 12.0,
+        "max_score": 20.0,
+        "reason": "Steps are brief and in order but insufficient to test the claimed outcome: entering a Customer ID and pressing Tab does not execute a Delete Customer action, so no deletion attempt — the very event that would raise the error — takes place. There is also no observation step."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 12.0,
+        "max_score": 20.0,
+        "reason": "The requirement only says 'System displays an error'; the case asserts the exact text 'You cannot delete yourself' without evidence, and does not state the verifiable outcome that the deletion is blocked and the customer record remains."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 6.0,
+        "max_score": 15.0,
+        "reason": "Customer ID = \"344415\" is concrete, but the essential precondition — that this Customer ID belongs to the logged-in manager and/or has an associated account — is never stated, nor are the URL, manager login credentials or Delete Customer page navigation."
+      },
+      {
+        "name": "Traceability",
+        "score": 8.0,
+        "max_score": 10.0,
+        "reason": "REQ-018 is correctly referenced and the Manager/Delete Customer context is consistent with the requirement source, but the condition in the case is a restatement rather than reproduction of the requirement's stated condition, softening the trace."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 6.0,
+        "max_score": 10.0,
+        "reason": "Several internal inconsistencies: 'Customer ID is associated with manager itself' is ambiguous (account association vs. identity of the logged-in manager), the trigger condition differs from the requirement's wording, and step 2 (Tab) cannot plausibly produce the expected delete-conflict error."
+      }
+    ],
+    "strengths": [
+      "Correct requirement ID (REQ-018) and Manager/Delete Customer context.",
+      "Concrete Customer ID test data gives a defined input.",
+      "Correctly identifies the expected outcome type (system error) for the conflict condition."
+    ],
+    "weaknesses": [
+      "Replaces the requirement's stated condition (account associated with Customer Id) with a self-deletion condition not evidenced in REQ-018.",
+      "Steps never execute a Delete action, so the expected error cannot be triggered.",
+      "No preconditions establishing manager login, Delete Customer page or the customer/account association.",
+      "Asserts specific message copy not supported by the requirement and omits the 'deletion blocked / record retained' outcome."
+    ],
+    "recommendations": [
+      "Restate the scenario and condition using the requirement's own trigger (account associated with the Customer Id → error), or explicitly flag the self-deletion interpretation for business confirmation instead of presenting it as rule.",
+      "Add preconditions: application URL, login as the relevant manager with credentials, navigate to Delete Customer, and confirm Customer ID 344415 has an associated account.",
+      "Add steps to submit the deletion and to observe the error, and add an expected result that the deletion is refused and the customer record still exists; reduce the exact message text to 'an error is displayed' unless the copy is confirmed."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "NewCus-24-33-A",
+    "requirement_ids": [
+      "REQ-019"
+    ],
+    "requirement_match": "matched",
+    "total_score": 63.0,
+    "max_score": 100.0,
+    "percentage": 63.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 15.0,
+        "max_score": 25.0,
+        "reason": "REQ-019 states only one rule: 'If same Email Id exist in the system, system shows an error.' This Case claims the inverse condition ('Email ID doesn't exist in database') and asserts an outcome ('User registration details are shown') that no evidence in REQ-019 describes. The scenario is relevant to the same field/function but is not the rule the requirement states, so case-level alignment is only partial."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 13.0,
+        "max_score": 20.0,
+        "reason": "Steps 1-2 ('Enter test data to Email ID field', 'Press Tab') are clear, ordered and individually executable, and navigation is covered in preconditions. However, there is no step that establishes or verifies that 'alelo@nisk.com' is absent from the database (the defining condition of the scenario), and no action that corresponds to the stated objective 'add New Customer' (no submission step)."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 10.0,
+        "max_score": 20.0,
+        "reason": "'User registration details are shown' is ambiguous and not measurable: it does not state whether this means no error is displayed, which fields/section appear, or what the tester should observe. The Case never states the negative assertion ('no duplicate-email error is displayed') that would make the outcome verifiable and consistent with the scenario."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 11.0,
+        "max_score": 15.0,
+        "reason": "Preconditions are concrete and useful (URL http://demo.guru99.com/V4/, login as manager, navigate to New Customer page) and one email value is supplied. But the essential precondition for this scenario - that 'alelo@nisk.com' does not already exist in the database - is never stated or guaranteed, so the specified data cannot be relied on to trigger the intended path."
+      },
+      {
+        "name": "Traceability",
+        "score": 8.0,
+        "max_score": 10.0,
+        "reason": "The Case carries requirement_ids ['REQ-019'] and its scenario sits in the same functional area (duplicate-email check on New Customer), so it is traceable; but it traces to an unstated complementary path rather than to the error rule that REQ-019 actually records."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 6.0,
+        "max_score": 10.0,
+        "reason": "Internal inconsistency: the scenario states 'allows manager to add New Customer', yet the steps only enter an email and press Tab and never submit the form, and the expected result describes 'registration details' that the steps never trigger. The expected-result wording is also undefined."
+      }
+    ],
+    "strengths": [
+      "Preconditions are concrete and actionable: application URL, manager role, and target page (New Customer) are all named.",
+      "Test steps are short, ordered, and use a precise trigger action (enter email into Email ID field, then Tab out).",
+      "A concrete email value is supplied as test data rather than a placeholder.",
+      "The Case is scoped to a single, narrow scenario and targets the same email-uniqueness function covered by REQ-019."
+    ],
+    "weaknesses": [
+      "The scenario (email not existing -> allowed) is not the behaviour stated in REQ-019, which only defines the duplicate-email error.",
+      "The critical precondition - that 'alelo@nisk.com' is absent from the database - is never stated or verified.",
+      "Expected result 'User registration details are shown' is ambiguous, unmeasurable, and does not state the expected absence of an error message.",
+      "Scenario claims to 'add New Customer' but no step fills the remaining fields or submits the form.",
+      "The outcome asserted ('registration details are shown') is introduced by the Case and is not supported by any evidence in REQ-019."
+    ],
+    "recommendations": [
+      "Re-state the expected result as an observable, binary assertion, e.g. 'No error message is displayed on the Email ID field after Tab-out; the field is accepted' - and remove or justify the unsupported 'registration details are shown' claim.",
+      "Add a precondition/setup step confirming that the email 'alelo@nisk.com' does not exist in the database (e.g. search/verify before execution, or use a freshly generated unique address).",
+      "Either align the Case with REQ-019's stated rule (duplicate email -> error) or trace it to the Requirement that actually covers successful New Customer creation, so the Case is not testing an unstated rule under REQ-019.",
+      "If the scenario is meant to cover successful creation, extend the steps to complete and submit the New Customer form; if it is only a field-level check, change the scenario wording to match (e.g. 'Email ID field accepts a non-duplicate address')."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "NewCus-24-33-B",
+    "requirement_ids": [
+      "REQ-019"
+    ],
+    "requirement_match": "matched",
+    "total_score": 84.0,
+    "max_score": 100.0,
+    "percentage": 84.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "The Case scenario ('system doesn't allow manager to add New Customer when same Email ID exists in database') directly mirrors REQ-019 ('If same Email Id exist in the system, system shows an error'), and the expected result is an error. One point withheld because the Case fixes the trigger as Tab-out of the Email ID field, which is the Case's own choice and not stated in REQ-019."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 15.0,
+        "max_score": 20.0,
+        "reason": "Steps 1-2 are clear, ordered and executable at action level ('Enter test data to Email ID field', 'Press Tab'). Deducted because there is no setup step creating/confirming a customer already registered with 'alelo@nisk.com' (without which the duplicate condition cannot occur) and no step for reaching the New Customer page, since the Case has no preconditions section at all."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "The expected result is specific and measurable - an exact system message 'Email Address Already Exist !!' - and it is consistent with the Tab-out step and with REQ-019's 'system shows an error'. Slightly reduced because it does not state where the message appears (e.g. in-line at the Email ID field) nor that the duplicate customer is not created, leaving the blocking effect only implied by the scenario wording."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 9.0,
+        "max_score": 15.0,
+        "reason": "A concrete email value ('alelo@nisk.com') is supplied, but the Case contains no preconditions at all: no application URL/login as manager, no navigation to the New Customer page, and above all no statement that this email already exists in the system - the one condition REQ-020... REQ-019 requires for the error to occur. Without it the specified data cannot reproduce the scenario."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "The Case carries requirement_ids ['REQ-019'] and its scenario text restates the requirement condition (same Email ID exists) and outcome (system error), giving a direct, unambiguous one-to-one trace to the source requirement."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 8.0,
+        "max_score": 10.0,
+        "reason": "Scenario, test data, steps and expected result are mutually consistent and professionally phrased. Reduced because the Case omits preconditions entirely (leaving the duplicate-email state assumed) and asserts the exact error wording, which is not specified in REQ-019, without flagging it as an implementation detail to be confirmed."
+      }
+    ],
+    "strengths": [
+      "Scenario maps one-to-one onto REQ-019: same Email ID already in the system -> system error.",
+      "Expected result gives an exact, verifiable message string ('Email Address Already Exist !!'), making pass/fail unambiguous.",
+      "A concrete email value is provided as test data.",
+      "Steps are minimal, ordered, and describe a precise trigger (enter email, then Tab out of the field).",
+      "requirement_ids is populated with the single correct source requirement, giving clean traceability."
+    ],
+    "weaknesses": [
+      "No preconditions section at all - no URL/login as manager/navigation to New Customer page is stated.",
+      "The defining condition, that 'alelo@nisk.com' already exists in the database, is never established or referenced.",
+      "No setup step registers or verifies a pre-existing customer with that email, so the duplicate state is assumed rather than created.",
+      "Expected result does not state where the error appears nor explicitly that the customer is not created.",
+      "Exact error wording is asserted although REQ-019 says only 'shows an error', so the message text is an unconfirmed implementation detail."
+    ],
+    "recommendations": [
+      "Add a preconditions block: application URL, login as manager, navigate to New Customer page, and 'a customer with Email ID alelo@nisk.com already exists in the database'.",
+      "Add an explicit setup/verification step (e.g. 'Create/confirm customer with Email ID alelo@nisk.com exists') before step 1 so the duplicate condition is reproducible.",
+      "Extend the expected result to state the location and blocking effect, e.g. 'Error \"Email Address Already Exist !!\" is displayed at the Email ID field and the customer is not saved'.",
+      "Mark the exact message text as an implementation detail to be confirmed, or relax it to 'an error indicating the email address already exists' to stay within REQ-019's wording."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "CusSta-27-40",
+    "requirement_ids": [
+      "REQ-020"
+    ],
+    "requirement_match": "matched",
+    "total_score": 78.0,
+    "max_score": 100.0,
+    "percentage": 78.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 22.0,
+        "max_score": 25.0,
+        "reason": "The scenario (From Date greater than To Date -> system does not allow the Customized Statement) matches REQ-020 ('If From Date is greater than To Date, System dispalys an error') and the chosen data is internally consistent (02/08/2021 after 26/07/2021 under dd/mm/yyyy). Reduced because the scenario claims the statement is not allowed but no step or assertion verifies that generation is actually blocked, and the date format is never declared."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 14.0,
+        "max_score": 20.0,
+        "reason": "Steps 1-3 are ordered and clear for the date entry and the Tab trigger. Deducted because the Case has no preconditions and the steps omit navigation/login and never use the supplied Account No (no step enters it or opens the Customized Statement page), and there is no explicit submit/attempt-to-generate step matching 'make Customized Statement'."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "The expected result is a concrete, measurable message ('Choose correct date') tied to the Tab-out action and consistent with REQ-020's error outcome. Reduced because it does not state where the message is displayed and does not assert the blocking outcome the scenario claims (the Customized Statement is not produced)."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 9.0,
+        "max_score": 15.0,
+        "reason": "Concrete data is given (Account No 95420, From Date 02/08/2021, To Date 26/07/2021) and the two dates genuinely satisfy From > To. However no preconditions are stated (no login as manager, no navigation to the Customized Statement screen, no confirmation that account 95420 exists), the date format dd/mm/yyyy is not declared, and the Account No is never used by any step."
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "The Case carries requirement_ids ['REQ-020'] and its scenario restates the requirement's condition and error outcome, so it is clearly traceable. One point reduced because the Case pulls in context not named in REQ-020 (Customized Statement screen, Account No 95420), so part of the trace depends on unstated context."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 7.0,
+        "max_score": 10.0,
+        "reason": "Inconsistencies: Account No is supplied as test data but no step enters it; the scenario speaks of 'make Customized Statement' while the steps never trigger generation; and the date format is undeclared, leaving 02/08/2021 open to dd/mm vs mm/dd interpretation even though 26/07/2021 implies dd/mm."
+      }
+    ],
+    "strengths": [
+      "Scenario matches REQ-020 exactly: From Date greater than To Date produces a system error.",
+      "Concrete test data is supplied and the two dates correctly satisfy the From > To condition.",
+      "Expected result names a specific, verifiable error message ('Choose correct date').",
+      "Steps are ordered and use a defined trigger (Tab out of the To Date field).",
+      "requirement_ids is populated with the single correct source requirement."
+    ],
+    "weaknesses": [
+      "No preconditions stated: no manager login, no navigation to the Customized Statement screen, no confirmation that account 95420 exists.",
+      "Account No = '95420' is provided as test data but no step enters it or selects the account.",
+      "Date format is not declared; 02/08/2021 is ambiguous until inferred from 26/07/2021.",
+      "The scenario claims the statement 'is not allowed' but no step attempts to generate it and no assertion confirms it was blocked.",
+      "Expected result does not state where the message appears or that no statement is produced."
+    ],
+    "recommendations": [
+      "Add a preconditions block: manager login, navigate to the Customized Statement screen, and account 95420 exists and is accessible.",
+      "Add a step to enter/select Account No 95420 so the supplied test data is actually used.",
+      "Declare the date format explicitly (e.g. dd/mm/yyyy) to remove ambiguity for 02/08/2021.",
+      "Add a step that attempts to generate the Customized Statement and extend the expected result to state both parts: 'Error \"Choose correct date\" is displayed and no statement is generated'.",
+      "Mark the exact message text as an implementation detail to confirm, since REQ-020 only states that an error is displayed."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  }
+]

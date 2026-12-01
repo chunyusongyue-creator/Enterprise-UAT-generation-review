@@ -1,0 +1,14 @@
+﻿No.,Case ID,Source Requirement ID,Requirement ID,Requirement Match,Gap Type,Scoring Eligibility,Scoreable Requirement ID,Supporting Requirement ID,Full Gap Requirement ID,Missing Requirement ID,Title
+1,AI-TC-001,,REQ-001,Matched,VALID,Eligible,REQ-001,,,,Manager 在 New Account 新增账户时，Customer Id 已填写有效值，不触发必填校验
+2,AI-TC-002,,REQ-001,Matched,VALID,Eligible,REQ-001,,,,Manager 在 New Account 新增账户时，Customer Id 留空，触发必填校验
+3,AI-TC-003,,REQ-002,Matched,VALID,Eligible,REQ-002,,,,Manager 在 New Account 中输入首字符为非空格字符的 Customer Id，不触发首字符校验
+4,AI-TC-004,,REQ-002,Matched,VALID,Eligible,REQ-002,,,,Manager 在 New Account 中输入首字符为空格的 Customer Id，触发首字符校验
+5,AI-TC-005,,REQ-004,Matched,VALID,Eligible,REQ-004,,,,转账时 Payees Account Number 已填写非空值，不触发非空校验
+6,AI-TC-006,,REQ-004,Matched,VALID,Eligible,REQ-004,,,,转账时 Payees Account Number 留空，触发非空校验
+7,AI-TC-007,,REQ-006,Matched,VALID,Eligible,REQ-006,,,,转账时 Description 已填写非空值，不触发非空校验
+8,AI-TC-008,,REQ-006,Matched,VALID,Eligible,REQ-006,,,,转账时 Description 留空，触发非空校验
+9,AI-TC-009,,REQ-007,Matched,VALID,Eligible,REQ-007,,,,Manager 转账时 source 与 destination account numbers 均无效，系统显示错误
+10,AI-TC-010,,REQ-008,Matched,VALID,Eligible,REQ-008,,,,Customer 转账时 source 与 destination account numbers 相同，系统显示错误
+11,AI-TC-011,,REQ-009,Matched,VALID,Eligible,REQ-009,,,,Customer 转账时 source account 不具备 necessary balance，系统显示错误
+12,AI-TC-012,,REQ-010,Matched,VALID,Eligible,REQ-010,,,,新增账户时 Initial deposit 低于阈值 500（MIN-1=499），验证系统是否显示错误
+13,AI-TC-013,,REQ-010,Matched,VALID,Eligible,REQ-010,,,,新增账户时 Initial deposit 等于阈值 500（MIN=500），验证是否不触发该错误规则

@@ -1,0 +1,8 @@
+{
+  "generation_run_id": "20261011_235410_Hy4_10_h4",
+  "source_run_id_verified": true,
+  "verification_method": "EXACT_FILE_SHA256",
+  "source_case_variant": "Final+Initial",
+  "input_sha256": "6b939fdfdd85033487321539699e842dbaeaf13d5198bfd1ea6388c093465a91",
+  "status": "VERIFIED"
+}

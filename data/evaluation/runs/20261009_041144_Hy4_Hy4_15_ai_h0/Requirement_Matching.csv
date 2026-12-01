@@ -1,0 +1,21 @@
+﻿No.,Case ID,Source Requirement ID,Requirement ID,Requirement Match,Gap Type,Scoring Eligibility,Scoreable Requirement ID,Full Gap Requirement ID,Missing Requirement ID,Title
+1,AI-TC-001,,REQ-001,Matched,VALID,Eligible,REQ-001,,,Manager 在 New Account 的 Customer Id 字段输入不含特殊字符的取值，验证不触发 T2 限制
+2,AI-TC-002,,REQ-001,Matched,VALID,Eligible,REQ-001,,,Manager 在 New Account 的 Customer Id 字段输入包含特殊字符的取值，验证 T2「Customer Id 不允许包含特殊字符」限制
+3,AI-TC-003,,REQ-002,Matched,VALID,Eligible,REQ-002,,,Manager 在 New Account 的 Customer Id 字段输入不含字符的取值，验证不触发 T3 限制
+4,AI-TC-004,,REQ-002,Matched,VALID,Eligible,REQ-002,,,Manager 在 New Account 的 Customer Id 字段输入包含字符（字母）的取值，验证 T3「Customer Id 不允许包含字符」限制
+5,AI-TC-005,,REQ-003,Matched,VALID,Eligible,REQ-003,,,用户在 Fund Transfer 的 Payers account no 字段输入非空取值，验证满足 T82 必填要求
+6,AI-TC-006,,REQ-003,Matched,VALID,Eligible,REQ-003,,,用户在 Fund Transfer 的 Payers account no 字段留空，验证 T82「Payers Account Number 不得为空」必填规则
+7,AI-TC-007,,REQ-007,Matched,VALID,Eligible,REQ-007,,,Amount 字段输入非空取值时满足必填规则
+8,AI-TC-008,,REQ-007,Matched,VALID,Eligible,REQ-007,,,Amount 字段留空时，不满足「Amount Field must not be blank」必填规则
+9,AI-TC-009,,REQ-009,Matched,VALID,Eligible,REQ-009,,,Manager 输入的 source account number 与 destination account number 不同时，不因本条规则显示该错误
+10,AI-TC-010,,REQ-009,Matched,VALID,Eligible,REQ-009,,,Manager 输入的 source account number 与 destination account number 相同时，系统显示错误
+11,AI-TC-011,,REQ-010,Matched,VALID,Eligible,REQ-010,,,源账户具备本次转账所需必要余额时，不因本条规则显示该错误
+12,AI-TC-012,,REQ-010,Matched,VALID,Eligible,REQ-010,,,源账户不具备本次转账的必要余额时，系统显示错误
+13,AI-TC-013,,REQ-011,Matched,VALID,Eligible,REQ-011,,,Manager 提交 Fund Transfer 时，Payers account no（源账号）与该 Manager 存在关联关系，不因本条规则显示错误
+14,AI-TC-014,,REQ-011,Matched,VALID,Eligible,REQ-011,,,Manager 提交 Fund Transfer 时，Payers account no（源账号）与该 Manager 无关联关系，系统应显示错误
+15,AI-TC-015,,REQ-012,Matched,VALID,Eligible,REQ-012,,,Customer 提交 Fund Transfer 时，Payees account no（目标账号）为有效账号号，不因本条规则显示错误
+16,AI-TC-016,,REQ-012,Matched,VALID,Eligible,REQ-012,,,Customer 提交 Fund Transfer 时，Payees account no（目标账号）为无效账号号，系统应显示错误
+17,AI-TC-017,,REQ-013,Matched,VALID,Eligible,REQ-013,,,Customer 提交 Fund Transfer 时，Payers account no（源账号）为其自有账号，不因本条规则显示错误
+18,AI-TC-018,,REQ-013,Matched,VALID,Eligible,REQ-013,,,Customer 提交 Fund Transfer 时，Payers account no（源账号）不归属于该 Customer 本人，系统应显示错误
+19,AI-TC-019,,REQ-014,Matched,VALID,Eligible,REQ-014,,,Manager 在 New Account 提交开户数据时，Customer Id 中包含特殊字符，系统按 T2（Customer Id 不允许特殊字符）不允许该输入并显示错误
+20,AI-TC-020,,REQ-014,Matched,VALID,Eligible,REQ-014,,,Manager 在 New Account 提交开户数据时，Customer Id 中包含字母字符，系统按 T3（Customer Id 不允许字符）不允许该输入并显示错误

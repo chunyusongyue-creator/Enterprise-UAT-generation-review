@@ -1,0 +1,46 @@
+{
+  "archived_at": "2026-10-06T02:43:38",
+  "fingerprint": "dafcb2be6faff3ec05acba14e78d5fe189f6946572e28fab50fc2b8d37cd4d7a",
+  "left_label": "AI Generated",
+  "right_label": "Human Written",
+  "input_files": {
+    "left_evaluation": {
+      "name": "evaluation_results.json",
+      "sha256": "653a417e96e5837b1ffec296fe0fa9956d42de26e20f0a9679983b247adb98c0"
+    },
+    "right_evaluation": {
+      "name": "evaluation_results.json",
+      "sha256": "7b44232cb226aebe846bba1a83987319792acd1103e9f68e691b7c158cf39588"
+    },
+    "enhanced_requirements": {
+      "name": "Requirements_Enhanced.json",
+      "sha256": "b943407e4895de03b432fe4abba7ec11619f93846fa0e90ad103bdd21e6e3671"
+    },
+    "left_raw_uat": {
+      "name": "UAT_Cases_CodeBuddy_Generated.json",
+      "sha256": "58adee14e0f3ab938858a71b4e758b236a1eb4709704070cd6115df15f8e9480"
+    },
+    "right_raw_uat": {
+      "name": "Guru99_Human_Ground_Truth_NewAccount_FundTransfer.xlsx",
+      "sha256": "00e679acd34e5582454c55dcf33a07df3998c8dad42acaaa8fc5358a8e2ad71b"
+    }
+  },
+  "enhanced_metadata": {
+    "run_id": "20261005_054527",
+    "stage": "ai_enhanced",
+    "count": 25
+  },
+  "comparison": {
+    "left_total_cases": 39,
+    "right_total_cases": 30,
+    "left_overall_average": 88.46153846153847,
+    "right_overall_average": 74.2,
+    "left_requirement_coverage_rate": 0.8,
+    "right_requirement_coverage_rate": 1.0,
+    "shared_requirement_count": 20,
+    "left_shared_requirement_macro_average": 88.46666666666667,
+    "right_shared_requirement_macro_average": 74.45833333333334,
+    "matched_scenario_pair_count": 9,
+    "scenario_similarity_threshold": 0.3
+  }
+}

@@ -1,0 +1,1212 @@
+[
+  {
+    "case_id": "AI-TC-001",
+    "requirement_ids": [
+      "REQ-001"
+    ],
+    "requirement_match": "matched",
+    "total_score": 87.0,
+    "max_score": 100.0,
+    "percentage": 87.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 21.0,
+        "max_score": 25.0,
+        "reason": "Scenario directly matches REQ-001 (Customer ID is required) on its positive side: a filled Customer Id should not be rejected by the T1 mandatory rule. Case-level coverage of its own claimed scenario is adequate."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Four ordered, executable steps (fill Customer Id C1001, select Saving, deposit 600, Submit) are clear and sufficient for the scenario."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 15.0,
+        "max_score": 20.0,
+        "reason": "Expected result is phrased only in the negative ('不因 T1 必填规则被拒绝'); it does not state any positive observable outcome (e.g., submission accepted / proceeds to next step), so measurability of what the tester should actually observe is weak."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Role, function entry, and an existing customer C1001 are specified; JSON test data is complete and consistent with the steps. 'Manager 角色' is an assumption not stated in the Requirement but is used only as execution context."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Explicitly traces to REQ-001 and original编号 T1 in scenario and expected result."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Scenario, data, steps and expected result are internally consistent and unambiguous."
+      }
+    ],
+    "strengths": [
+      "Scenario is a faithful positive counterpart of the T1 mandatory rule with concrete, consistent test data",
+      "Clear traceability to REQ-001 / 原编号 T1"
+    ],
+    "weaknesses": [
+      "Expected result only asserts absence of rejection, giving no positive observable outcome to verify",
+      "Manager role is introduced as execution context without Requirement support (minor)"
+    ],
+    "recommendations": [
+      "Extend the expected result to include the positive observable outcome after passing T1 validation (e.g., form submission is accepted / no T1-related validation failure is raised and processing continues)"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-002",
+    "requirement_ids": [
+      "REQ-001"
+    ],
+    "requirement_match": "matched",
+    "total_score": 88.0,
+    "max_score": 100.0,
+    "percentage": 88.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 22.0,
+        "max_score": 25.0,
+        "reason": "Directly tests the core of REQ-001: submitting New Account with Customer Id blank must fail the T1 mandatory check. Scenario, data and expected result all align with the rule."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Steps are ordered and executable; step 1 explicitly keeps Customer Id empty, matching the negative scenario."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 15.0,
+        "max_score": 20.0,
+        "reason": "States the input fails T1 mandatory validation, but describes no observable system behavior (submission blocked, error shown, record not created); '未通过 T1 必填校验' is an internal judgment rather than a measurable observation."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Preconditions and test data are complete and consistent; blank Customer Id is unambiguously defined in the JSON data."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Explicit reference to REQ-001 and T1 in scenario and expected result."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Logically consistent and clearly written; test type Negative matches the scenario."
+      }
+    ],
+    "strengths": [
+      "Precisely targets the mandatory-blank negative scenario of T1 with unambiguous blank input definition",
+      "High priority assignment is appropriate for a required-field negative case"
+    ],
+    "weaknesses": [
+      "Expected result lacks any observable/verifiable system behavior (e.g., submission rejected, account not created), reducing measurability"
+    ],
+    "recommendations": [
+      "Add at least one concrete observable outcome to the expected result, such as 'the New Account form is not submitted / no account is created', so pass/fail can be judged objectively"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-003",
+    "requirement_ids": [
+      "REQ-002"
+    ],
+    "requirement_match": "matched",
+    "total_score": 85.0,
+    "max_score": 100.0,
+    "percentage": 85.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 21.0,
+        "max_score": 25.0,
+        "reason": "Matches REQ-002 (first character cannot be space) on its positive side: input C1001 with leading 'C' must not be rejected by T3.1. Coverage of the claimed scenario is sufficient."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "Two steps are executable and target the rule, but the step flow is minimal (only Customer Id then Submit) with no observation step; still adequate for this narrow scenario."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 15.0,
+        "max_score": 20.0,
+        "reason": "Expected result is again framed only as absence of rejection by T3.1; no positive observable outcome is stated, weakening measurability."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "Test data clearly marks first character as 'C'; precondition citing existing customer C1001 supports executability. Manager role is an unsupported contextual assumption (minor)."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Clear trace to REQ-002 / 原编号 T3.1 in scenario and expected result."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Consistent and unambiguous; the annotation '首字符为字母 C' removes doubt about the test intent."
+      }
+    ],
+    "strengths": [
+      "Test data explicitly annotates the first-character condition being verified",
+      "Clean case-level traceability to T3.1"
+    ],
+    "weaknesses": [
+      "Expected result is a negative-form assertion with no positive observable behavior",
+      "Steps omit any explicit observation/verification action"
+    ],
+    "recommendations": [
+      "Add a positive observable outcome to the expected result (e.g., no T3.1-related validation failure is raised and submission proceeds) and a corresponding observation step"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-004",
+    "requirement_ids": [
+      "REQ-002"
+    ],
+    "requirement_match": "matched",
+    "total_score": 88.0,
+    "max_score": 100.0,
+    "percentage": 88.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 22.0,
+        "max_score": 25.0,
+        "reason": "Directly exercises REQ-002: Customer Id ' C1001' with a leading half-width space must fail T3.1. This is the exact prohibited condition of the rule."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Steps are clear and the leading-space input is explicitly described; executable as written."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 15.0,
+        "max_score": 20.0,
+        "reason": "Correctly expects T3.1 rejection but names no observable behavior (error display, submission blocked); judgment remains abstract ('未通过 T3.1 校验')."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Test data precisely defines the leading half-width space followed by C1001; preconditions are complete for this scenario."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Explicit trace to REQ-002 / T3.1."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Unambiguous specification of the space character ('首字符为半角空格') avoids confusion with other whitespace; internally consistent."
+      }
+    ],
+    "strengths": [
+      "Precise definition of the violating input (leading half-width space) removes execution ambiguity",
+      "Appropriate Negative type and High priority for a validation rule"
+    ],
+    "weaknesses": [
+      "Expected result lacks any observable system response, making pass/fail judgment dependent on tester interpretation"
+    ],
+    "recommendations": [
+      "Specify at least one observable rejection behavior in the expected result (e.g., submission is blocked and no account is created) so the tester can objectively判定 the outcome"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-005",
+    "requirement_ids": [
+      "REQ-003"
+    ],
+    "requirement_match": "matched",
+    "total_score": 83.0,
+    "max_score": 100.0,
+    "percentage": 83.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 20.0,
+        "max_score": 25.0,
+        "reason": "Covers the positive side of REQ-003 (special characters not allowed): all-digit inputs contain no special characters and should not trigger T83. As a pure positive case for a prohibition rule its verification value is limited, but it matches its own claimed scenario."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Four ordered steps across Payers/Payees/Amount and Submit are clear and executable."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 14.0,
+        "max_score": 20.0,
+        "reason": "Expected result asserts only '未出现 T83 对应的拒绝结果' — no positive observable outcome (transfer accepted, confirmation shown) is defined, so the tester cannot distinguish a pass from an unrelated failure."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "Test data is concrete and consistent. The precondition states 'Manager 角色（Fund Transfer 适用角色）' as fact; the Requirement defines no applicable role, so this is an unsupported assumption introduced by the case."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Explicitly traces to REQ-003 / 原编号 T83."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 8.0,
+        "max_score": 10.0,
+        "reason": "Internally consistent, but presenting the Manager role as the requirement-defined applicable role slightly misrepresents the source, and the expected result's purely negative phrasing reduces clarity of what 'pass' looks like."
+      }
+    ],
+    "strengths": [
+      "All three Fund Transfer inputs are digits, cleanly isolating the no-special-character condition",
+      "Clear traceability to T83"
+    ],
+    "weaknesses": [
+      "Expected result cannot distinguish rule pass from unrelated system failure (negative-form only)",
+      "Manager role asserted as 'Fund Transfer 适用角色' without Requirement support"
+    ],
+    "recommendations": [
+      "Add a positive observable outcome (e.g., transfer submission is accepted) alongside the T83 non-rejection statement",
+      "Rephrase the role precondition as an execution assumption (e.g., '操作人可执行 Fund Transfer') rather than claiming it is the rule-defined applicable role"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-006",
+    "requirement_ids": [
+      "REQ-004"
+    ],
+    "requirement_match": "matched",
+    "total_score": 85.0,
+    "max_score": 100.0,
+    "percentage": 85.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 21.0,
+        "max_score": 25.0,
+        "reason": "Covers the positive side of REQ-004 (Payees Account Number must not be blank): a filled Payees account no should not be rejected by T85. Matches its claimed scenario."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Ordered, executable steps with a filled Payees account no (1002002) directly exercising the rule."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 14.0,
+        "max_score": 20.0,
+        "reason": "Expected result only states absence of T85 rejection; no positive observable outcome is defined, so a transfer failing for other reasons would be indistinguishable from a pass."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "Data complete and consistent; 'Manager 角色（Fund Transfer 适用角色）' is asserted as fact although the Requirement specifies no role — an unsupported assumption."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Explicit trace to REQ-004 / 原编号 T85."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Consistent across scenario, data, steps and expected result."
+      }
+    ],
+    "strengths": [
+      "Scenario and test data isolate the Payees-filled condition cleanly",
+      "Good traceability to T85"
+    ],
+    "weaknesses": [
+      "Negative-form expected result lacks any observable success behavior",
+      "Manager role presented as the rule's applicable role without Requirement evidence"
+    ],
+    "recommendations": [
+      "Include a positive observable outcome in the expected result (e.g., submission accepted / no T85 rejection raised)",
+      "Soften the role precondition to an execution assumption instead of a rule-derived fact"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-007",
+    "requirement_ids": [
+      "REQ-004"
+    ],
+    "requirement_match": "matched",
+    "total_score": 87.0,
+    "max_score": 100.0,
+    "percentage": 87.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 22.0,
+        "max_score": 25.0,
+        "reason": "Directly tests the core of REQ-004: blank Payees account no must be judged invalid under T85. Scenario, blank input definition, and expected result all align."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Step 2 explicitly keeps Payees account no empty; the flow is ordered and executable."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 15.0,
+        "max_score": 20.0,
+        "reason": "Correctly expects T85 rejection but specifies no observable system response (submission blocked, transfer not executed), leaving the judgment abstract."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "Blank condition is unambiguously defined in the JSON data. Manager role asserted as 'Fund Transfer 适用角色' is unsupported by the Requirement (minor deduction)."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Explicit trace to REQ-004 / T85."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Internally consistent and clearly written; Negative type matches the scenario."
+      }
+    ],
+    "strengths": [
+      "Unambiguous blank definition for Payees account no makes the negative condition reproducible",
+      "Appropriate High priority for a mandatory-field negative case"
+    ],
+    "weaknesses": [
+      "Expected result names no observable rejection behavior",
+      "Role precondition asserts an unstated fact"
+    ],
+    "recommendations": [
+      "Add an observable outcome such as 'the transfer is not submitted/executed' to the expected result",
+      "Rephrase the Manager role as an execution assumption rather than a rule-derived fact"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-008",
+    "requirement_ids": [
+      "REQ-005"
+    ],
+    "requirement_match": "matched",
+    "total_score": 81.0,
+    "max_score": 100.0,
+    "percentage": 81.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 19.0,
+        "max_score": 25.0,
+        "reason": "Covers the positive side of REQ-005 (characters not allowed) using all-digit inputs. The Requirement's term 'characters' is undefined in scope; the case interprets it as letters ('未输入字母等字符'), which is a reasonable reading but is the case's own interpretation of an unresolved scope rather than stated rule content."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Four ordered, executable steps with concrete digit-only data."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 14.0,
+        "max_score": 20.0,
+        "reason": "Expected result is negative-form only ('未出现 T89 对应的拒绝结果'); no positive observable outcome, so passes cannot be distinguished from unrelated failures."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 12.0,
+        "max_score": 15.0,
+        "reason": "Test data is consistent, but the precondition asserts 'Customer 角色（Fund Transfer 适用角色）' as the applicable role — unsupported by the Requirement and stated as fact, an assumption the case itself introduces."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Explicit trace to REQ-005 / 原编号 T89."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 8.0,
+        "max_score": 10.0,
+        "reason": "Mostly consistent, but two introduced-as-fact elements (Customer role as the applicable role; 'characters' equated to letters) slightly overstate what the source Requirement defines."
+      }
+    ],
+    "strengths": [
+      "Digit-only inputs cleanly avoid the prohibited-character condition",
+      "Clear traceability to T89"
+    ],
+    "weaknesses": [
+      "Customer role asserted as the rule-defined applicable role without Requirement support",
+      "The undefined scope of 'characters' in REQ-005 is silently interpreted as letters without flagging it as an open interpretation",
+      "Expected result lacks any positive observable outcome"
+    ],
+    "recommendations": [
+      "Mark the role as an execution assumption, not a rule-derived fact",
+      "Note in the case that the exact scope of prohibited 'characters' under T89 is not defined in the source and the case verifies the letters/none interpretation at rule level",
+      "Add a positive observable outcome (e.g., transfer submission accepted) to the expected result"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-009",
+    "requirement_ids": [
+      "REQ-006"
+    ],
+    "requirement_match": "matched",
+    "total_score": 84.0,
+    "max_score": 100.0,
+    "percentage": 84.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 21.0,
+        "max_score": 25.0,
+        "reason": "Covers the positive side of REQ-006 (Description cannot be blank): a filled Description must not be rejected by T91. Correctly keeps unresolved items (field location, message wording) as 待业务确认 instead of converting them into rules."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "Steps are ordered and include an explicit observation step (step 5), but executability is partially blocked: the Description field's location is unconfirmed, so the tester cannot fully execute step 3 until business confirmation is obtained."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 15.0,
+        "max_score": 20.0,
+        "reason": "Rule-level expectation is clear and appropriately scoped ('仅核对规则级判定结果'), but still negative-form (absence of T91 rejection) with no positive observable outcome defined."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "Preconditions transparently flag the unconfirmed field location and page entry; data is concrete. The Manager role as 'Fund Transfer 适用角色' remains an unsupported contextual assumption."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Explicit trace to REQ-006 / 原编号 T91."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Exemplary handling of unresolved items: 待确认 items are clearly separated from the verified rule-level outcome, and the case does not invent prompt wording."
+      }
+    ],
+    "strengths": [
+      "Unresolved items (field location, prompt wording) are explicitly marked 待业务确认 rather than fabricated — matches the scoring scope rule",
+      "Includes an explicit observe-and-record step for the T91 judgment"
+    ],
+    "weaknesses": [
+      "Execution depends on business confirmation of the Description field location, so the case is not yet fully executable",
+      "Expected result lacks a positive observable outcome beyond non-rejection"
+    ],
+    "recommendations": [
+      "Once the business confirms the Description field location, update step 3 and preconditions with the concrete location to make the case fully executable",
+      "Add a positive observable outcome (e.g., submission proceeds without T91 rejection) to the expected result"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-010",
+    "requirement_ids": [
+      "REQ-006"
+    ],
+    "requirement_match": "matched",
+    "total_score": 87.0,
+    "max_score": 100.0,
+    "percentage": 87.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 22.0,
+        "max_score": 25.0,
+        "reason": "Directly tests REQ-006's core rule: blank Description must be judged invalid under T91. The blank interpretation chosen ('未输入任何内容') is executed as a working assumption while explicitly flagging the blank判定口径 as 待业务确认 — it is not silently converted into a definite rule."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "Steps are ordered, include observation (step 5) and a conditional prompt-wording check (step 6); full executability awaits confirmation of the Description field location."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "Clear rule-level expectation (blank Description judged invalid under T91) with prompt wording explicitly excluded from judgment pending business confirmation — a well-scoped, judgeable expectation, though no concrete observable rejection behavior (e.g., submission blocked) is stated."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "Preconditions carefully separate confirmed facts from 待确认 items (page entry, field location, blank definition); data is consistent. Manager role as applicable role remains an unsupported contextual assumption."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Explicit trace to REQ-006 / 原编号 T91."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Consistent and professionally written; the conditional handling of the prompt-wording check in step 6 is clearly tied to the business-confirmation dependency."
+      }
+    ],
+    "strengths": [
+      "Blank-definition scope (空值 vs 纯空格) is explicitly flagged as 待业务确认 with the chosen execution basis stated transparently",
+      "Step 6 correctly defers judgment on prompt wording until business confirmation rather than inventing expected text"
+    ],
+    "weaknesses": [
+      "Case cannot be fully executed until the Description field location is confirmed",
+      "Expected result omits any concrete observable rejection behavior at rule level (e.g., submission blocked / transfer not executed)"
+    ],
+    "recommendations": [
+      "Update the case with the confirmed Description field location and blank判定口径 once business confirmation is received",
+      "Add a rule-level observable outcome (e.g., the transfer is not submitted when Description is blank) to strengthen pass/fail objectivity"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-011",
+    "requirement_ids": [
+      "REQ-007"
+    ],
+    "requirement_match": "matched",
+    "total_score": 87.0,
+    "max_score": 100.0,
+    "percentage": 87.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 22.0,
+        "max_score": 25.0,
+        "reason": "Case correctly tests the complement scenario of REQ-007 (valid source and destination account numbers must not trigger the F5 invalid-account error). Scenario is case-level aligned with the requirement; sibling negative coverage by other cases is not penalized per scoring scope."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Steps are ordered, concrete and executable: enter Fund Transfer as Manager, fill both account fields, Submit, then observe error presence. Step 5 observation point matches the scenario claim."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 15.0,
+        "max_score": 20.0,
+        "reason": "Expected result is only the absence of the F5 error. Absence-of-error is observable but weak as a positive verification; it does not assert any positive outcome (e.g., transfer proceeds / no error at all) to confirm the valid-account path actually works, so a false pass is possible if the form fails for another unobserved reason."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "Role and function-entry preconditions are stated and both account numbers are given with validity annotations. However preconditions do not state that 100000000001/100000000002 must pre-exist as valid accounts in the system, which the scenario depends on."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Explicitly references REQ-007 and the F5 source numbering, giving clear trace to the source requirement."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Scenario, steps, data and expected result are mutually consistent and unambiguous; terminology (source/destination vs Payers/Payees) is mapped explicitly."
+      }
+    ],
+    "strengths": [
+      "Directly verifies that valid accounts do not trigger the F5 error, a legitimate positive counterpart to REQ-007",
+      "Clear field-to-role mapping (Payers = source, Payees = destination) removes ambiguity",
+      "Concrete executable steps with an explicit observation step"
+    ],
+    "weaknesses": [
+      "Expected result asserts only absence of the error, providing weak positive verification of the valid path",
+      "Preconditions omit the requirement that the two account numbers exist as valid accounts in the system"
+    ],
+    "recommendations": [
+      "Extend the expected result to also confirm the transfer is accepted / proceeds to the next step, so the positive path is positively verified",
+      "Add a precondition that accounts 100000000001 and 100000000002 are pre-registered valid accounts"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-012",
+    "requirement_ids": [
+      "REQ-007"
+    ],
+    "requirement_match": "matched",
+    "total_score": 93.0,
+    "max_score": 100.0,
+    "percentage": 93.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "Directly tests the core REQ-007 rule: an invalid (non-existent) source account number must produce an error. Scenario, data and expected result all match the requirement statement exactly."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Steps are clear, ordered and executable, ending with an explicit observation step for the error. No ambiguity in navigation or field entry."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Expected result (system displays error F5 indicating the account number is invalid) is consistent with the requirement and the steps. It does not state that the transfer must be rejected/no balance change occurs, which would strengthen verifiability but is not mandated by the requirement."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Preconditions cover role, function entry and the existence of a valid destination account; test data marks the source account as non-existent (900000000009) and destination as valid, fully supporting the scenario."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "References REQ-007 and original numbering F5, clearly traceable."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Internally consistent; the invalid vs valid annotations on the test data make the intent unambiguous."
+      }
+    ],
+    "strengths": [
+      "Direct negative test of the REQ-007 rule with a non-existent source account",
+      "Test data clearly annotates validity status of each account",
+      "Controls the destination account as valid so the error can be attributed to the source account"
+    ],
+    "weaknesses": [
+      "Only the source-invalid combination is tested within this case; expected result does not confirm the transfer is blocked (no debit/credit), limiting post-condition verification"
+    ],
+    "recommendations": [
+      "Add an expected post-condition that the transfer is not executed (e.g., balances unchanged) to strengthen the negative assertion"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-013",
+    "requirement_ids": [
+      "REQ-008"
+    ],
+    "requirement_match": "matched",
+    "total_score": 88.0,
+    "max_score": 100.0,
+    "percentage": 88.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 22.0,
+        "max_score": 25.0,
+        "reason": "Tests the complement of REQ-008: different source and destination account numbers must not raise the F10 same-account error. Aligned with the requirement at case level."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Ordered, concrete steps with an explicit observation step for the same-account error; executable as written."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 15.0,
+        "max_score": 20.0,
+        "reason": "Expected result is only the absence of the F10 error. As a positive case it gives weak verification — no positive outcome (transfer accepted) is asserted, so the case could pass even if the transaction fails silently for another reason."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Preconditions establish Customer role, ownership of 200000000001 and existence of a different destination account 200000000002; test data mirrors this with explicit annotations."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "References REQ-008 and original numbering F10, clearly traceable."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Consistent and unambiguous; the 'own account' and 'different account' annotations align scenario, data and expected result."
+      }
+    ],
+    "strengths": [
+      "Legitimate positive counterpart verifying different accounts do not trigger the F10 error",
+      "Test data annotations make the same/different distinction explicit",
+      "Clear role and account-ownership preconditions"
+    ],
+    "weaknesses": [
+      "Expected result verifies only absence of error, no positive confirmation that the transfer proceeds",
+      "Destination account 200000000002 validity is assumed via precondition but not restated in test data annotation beyond 'different'"
+    ],
+    "recommendations": [
+      "Add a positive expected outcome (e.g., transfer accepted / proceeds to confirmation) alongside the absence of the F10 error",
+      "Annotate the destination account in test data as a valid existing account, not merely 'different'"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-014",
+    "requirement_ids": [
+      "REQ-008"
+    ],
+    "requirement_match": "matched",
+    "total_score": 93.0,
+    "max_score": 100.0,
+    "percentage": 93.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "Directly tests REQ-008: identical source and destination account numbers must produce an error. Scenario, data and expected result match the requirement exactly."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Clear, ordered, executable steps with explicit observation of the error after Submit."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Expected result (F10 error indicating source and destination are the same) is measurable and consistent with steps and requirement. Does not assert the transfer is blocked, which would strengthen the negative check but is not required by the requirement text."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Preconditions (Customer role, function entry, ownership of 200000000001) and test data (same account in both fields, annotated) fully support the scenario."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "References REQ-008 and F10, clearly traceable."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Fully internally consistent; identical account values in both fields make the trigger condition unambiguous."
+      }
+    ],
+    "strengths": [
+      "Direct negative test of the REQ-008 same-account rule",
+      "Test data explicitly uses the identical account number in both fields with clear annotation",
+      "Simple, deterministic setup with minimal preconditions"
+    ],
+    "weaknesses": [
+      "Expected result does not confirm the transfer is not executed (no fund movement), limiting post-condition verification"
+    ],
+    "recommendations": [
+      "Add an expected post-condition that no transfer occurs / balances remain unchanged after the error"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-015",
+    "requirement_ids": [
+      "REQ-009"
+    ],
+    "requirement_match": "matched",
+    "total_score": 88.0,
+    "max_score": 100.0,
+    "percentage": 88.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 22.0,
+        "max_score": 25.0,
+        "reason": "Tests the complement of REQ-009: sufficient balance (10000 > amount 100) must not trigger the F11 insufficient-balance error. Case-level aligned with the requirement."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Ordered executable steps including Amount entry and explicit observation of the insufficient-balance error."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 15.0,
+        "max_score": 20.0,
+        "reason": "Only the absence of the F11 error is asserted. For a positive sufficient-balance scenario this is weak verification; no confirmation that the transfer succeeds or balances update correctly."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Preconditions specify role, function entry, source balance of 10000 and an existing destination account; test data includes both accounts and Amount 100, consistent and sufficient for the scenario."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "References REQ-009 and F11, clearly traceable."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Balance (10000) vs amount (100) relationship is explicit and consistent across preconditions, data and expected result."
+      }
+    ],
+    "strengths": [
+      "Valid positive counterpart verifying sufficient balance does not raise the F11 error",
+      "Explicit balance and amount figures make the sufficiency relationship verifiable",
+      "Complete data set including Amount field"
+    ],
+    "weaknesses": [
+      "Expected result asserts only absence of error; the positive outcome of the transfer itself is not verified",
+      "Does not state expected post-transfer balances, which would make the sufficient-funds path positively verifiable"
+    ],
+    "recommendations": [
+      "Extend expected result to confirm the transfer is executed (e.g., source balance reduced by 100) so the positive path is genuinely verified"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-016",
+    "requirement_ids": [
+      "REQ-009"
+    ],
+    "requirement_match": "matched",
+    "total_score": 93.0,
+    "max_score": 100.0,
+    "percentage": 93.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "Directly tests REQ-009: source balance (100) below transfer amount (500) must produce an insufficient-balance error. Exact match with the requirement."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Clear ordered steps including Amount entry and explicit error observation after Submit."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Expected result (F11 error indicating the source account lacks the necessary balance) is measurable and consistent with requirement and steps. Does not assert the transfer is blocked / balances unchanged, which would strengthen the check but is not mandated."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Preconditions fix the source balance at 100 and provide a valid destination; test data sets Amount 500 > 100, making the trigger condition explicit and reproducible."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "References REQ-009 and F11, clearly traceable."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Internally consistent; the balance-vs-amount inequality is stated in scenario, preconditions and data."
+      }
+    ],
+    "strengths": [
+      "Direct negative test of the REQ-009 insufficient-balance rule",
+      "Concrete balance (100) and amount (500) values make the trigger deterministic",
+      "Destination account controlled as valid so the error is attributable to insufficient balance"
+    ],
+    "weaknesses": [
+      "Expected result does not confirm that no funds are moved after the error, limiting post-condition verification"
+    ],
+    "recommendations": [
+      "Add an expected post-condition that the transfer is rejected and the source balance remains 100"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-017",
+    "requirement_ids": [
+      "REQ-010"
+    ],
+    "requirement_match": "matched",
+    "total_score": 88.0,
+    "max_score": 100.0,
+    "percentage": 88.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 22.0,
+        "max_score": 25.0,
+        "reason": "Tests the complement of REQ-010: initial deposit 1000 (> 500) must not trigger the F31 error. Aligned with the requirement at case level."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Clear ordered steps: enter New Account as Manager, input Customer Id, select Account Type, input Initial deposit, Submit, observe error."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 15.0,
+        "max_score": 20.0,
+        "reason": "Only absence of the F31 error is asserted. For a positive deposit-above-threshold scenario this is weak; no confirmation that the account is actually created, so a false pass is possible if creation fails for another reason."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Preconditions establish Manager role, New Account entry and existing customer C10001; test data provides Customer Id, Account Type and Initial deposit 1000. The 'Saving' account type is illustrative data not contradicted by the requirement."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "References REQ-010 and F31, clearly traceable."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Scenario ('大于 500'), data (1000) and expected result are mutually consistent and unambiguous."
+      }
+    ],
+    "strengths": [
+      "Legitimate positive counterpart verifying deposit above 500 does not raise the F31 error",
+      "Complete form data (Customer Id, Account Type, Initial deposit) supports executability",
+      "Existing-customer precondition matches the scenario context"
+    ],
+    "weaknesses": [
+      "Expected result asserts only absence of error; successful account creation is not verified",
+      "Account Type 'Saving' is introduced as illustrative data — acceptable, but not annotated as such"
+    ],
+    "recommendations": [
+      "Extend expected result to confirm the new account is created successfully (e.g., confirmation message / account appears) alongside absence of the F31 error"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-018",
+    "requirement_ids": [
+      "REQ-010"
+    ],
+    "requirement_match": "matched",
+    "total_score": 93.0,
+    "max_score": 100.0,
+    "percentage": 93.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "Directly tests REQ-010: initial deposit 499 (< 500) must produce an error. Exact match with the requirement, and 499 is the immediate sub-threshold value, giving strong coverage of the claimed scenario."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Clear, ordered, executable steps ending with explicit observation of the Initial deposit validation result."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Expected result (error per F31 indicating Initial deposit less than 500) is measurable and consistent with steps and requirement. Does not assert the account is not created, which would strengthen the negative check but is not required."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Preconditions (Manager role, New Account entry, existing customer C10001) and test data (deposit 499) fully support the scenario."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "References REQ-010 and F31, clearly traceable."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Internally consistent; the 499 < 500 relationship is explicit in scenario, data and expected result."
+      }
+    ],
+    "strengths": [
+      "Direct negative test of the REQ-010 rule using the immediate sub-threshold value 499",
+      "Deterministic trigger condition with complete form data",
+      "Explicit validation-observation step"
+    ],
+    "weaknesses": [
+      "Expected result does not confirm the account creation is rejected (no account created), limiting post-condition verification"
+    ],
+    "recommendations": [
+      "Add an expected post-condition that no new account is created for customer C10001 after the error"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-019",
+    "requirement_ids": [
+      "REQ-010"
+    ],
+    "requirement_match": "matched",
+    "total_score": 91.0,
+    "max_score": 100.0,
+    "percentage": 91.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "Boundary test at exactly 500. The requirement states error only when deposit is 'less than 500', so expecting no error at 500 is the correct reading of the rule; the case even documents this reasoning ('500 不小于 500'). Coverage of the claimed boundary scenario is appropriate."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Clear ordered steps mirroring the sibling cases, with explicit observation of the Initial deposit error after Submit."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "Expected result correctly states no F31 error at the threshold and explains why. However it asserts only absence of error; it does not confirm account creation succeeds at the boundary, which is the meaningful positive verification for this boundary value."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Preconditions and test data (Customer Id C10001, Account Type Saving, Initial deposit exactly 500) fully support the boundary scenario."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "References REQ-010 and F31, clearly traceable."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Test type 'Boundary' matches the scenario; the parenthetical justification of the threshold logic removes ambiguity."
+      }
+    ],
+    "strengths": [
+      "Correct boundary interpretation of 'less than 500' — 500 itself must not error",
+      "Explicitly documents the threshold reasoning in the expected result",
+      "Appropriately typed as a Boundary test with high priority"
+    ],
+    "weaknesses": [
+      "Expected result verifies only absence of error; successful account creation at the exact threshold is not asserted",
+      "The boundary conclusion rests on the literal 'less than' wording; no cross-check that the system treats 500 as acceptable beyond the error message"
+    ],
+    "recommendations": [
+      "Extend expected result to confirm the account is created successfully when Initial deposit equals 500, making the boundary outcome positively verifiable"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  }
+]

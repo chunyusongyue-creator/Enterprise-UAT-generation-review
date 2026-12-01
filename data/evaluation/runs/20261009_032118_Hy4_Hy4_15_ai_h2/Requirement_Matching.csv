@@ -1,0 +1,16 @@
+﻿No.,Case ID,Source Requirement ID,Requirement ID,Requirement Match,Gap Type,Scoring Eligibility,Scoreable Requirement ID,Full Gap Requirement ID,Missing Requirement ID,Title
+1,AI-TC-001,,REQ-001,Matched,VALID,Eligible,REQ-001,,,Manager 在 New Account 输入仅由数字组成、不含任何特殊字符的 Customer Id 并提交，验证该字段不因特殊字符规则被拒绝
+2,AI-TC-002,,REQ-001,Matched,VALID,Eligible,REQ-001,,,Manager 在 New Account 的 Customer Id 字段输入包含符号类特殊字符的客户编号 1001@# 并提交，验证系统按“不允许特殊字符”规则拒绝该输入
+3,AI-TC-003,,REQ-002,Matched,VALID,Eligible,REQ-002,,,Manager 在 New Account 的 Customer Id 字段输入包含字母字符的客户编号 A1001 并提交，验证系统按“Customer Id 不允许包含字符”规则拒绝该输入并提示错误（字母在“字母”与“非数字字符”两种可能解释下均属于被禁止字符）
+4,AI-TC-004,,REQ-003,Matched,VALID,Eligible,REQ-003,,,Customer 在 Fund Transfer 已填写 Payers account no 后提交，验证该字段不因“不能为空”规则被拒绝
+5,AI-TC-005,,REQ-003,Matched,VALID,Eligible,REQ-003,,,Manager 在 Fund Transfer 提交时不填写 Payers account no，验证系统按“不能为空”规则拒绝提交并提示
+6,AI-TC-006,,REQ-007,Matched,VALID,Eligible,REQ-007,,,Amount 已填写非空转账金额后提交，系统不因 Amount 为空规则拒绝该字段
+7,AI-TC-007,,REQ-007,Matched,VALID,Eligible,REQ-007,,,Fund Transfer 提交时 Amount 字段未输入任何内容，系统应拒绝提交并给出 Amount 不能为空的错误提示
+8,AI-TC-008,,REQ-009,Matched,VALID,Eligible,REQ-009,,,Manager 发起转账时源账号与目的账号为不同账号，系统不因本条规则显示错误
+9,AI-TC-009,,REQ-009,Matched,VALID,Eligible,REQ-009,,,Manager 发起转账时源账号与目的账号为同一账号，系统显示错误
+10,AI-TC-010,,REQ-010,Matched,VALID,Eligible,REQ-010,,,源账号余额满足业务确认后的 necessary balance 口径时（当前以源账号余额 5000、转账金额 100 作为占位示例）发起转账，系统不因本条余额规则显示错误
+11,AI-TC-011,,REQ-010,Matched,VALID,Eligible,REQ-010,,,源账号余额不满足业务确认后的 necessary balance 口径时发起转账，系统显示错误（当前以源账号余额 100、转账金额 500 构造不满足条件，具体数值待口径确认后方可固化）
+12,AI-TC-012,,REQ-013,Matched,VALID,Eligible,REQ-013,,,Customer 使用归属其本人的 own 账号作为源账号提交 Fund Transfer
+13,AI-TC-013,,REQ-013,Matched,VALID,Eligible,REQ-013,,,Customer 使用归属其他客户（非本人）的账号作为源账号提交 Fund Transfer
+14,AI-TC-014,,REQ-015,Matched,VALID,Eligible,REQ-015,,,Manager 在 New Account 中提交一个与本人存在关联关系的 Customer Id，系统不因本条规则显示错误
+15,AI-TC-015,,REQ-015,Matched,VALID,Eligible,REQ-015,,,Manager 在 New Account 中提交一个与本人不存在关联关系的 Customer Id，系统应显示错误

@@ -1,0 +1,7 @@
+{
+  "test_cases": [
+    {"test_case_id":"AI-TC-001", "requirement_id":"REQ-001", "risk_id":"TRANSFER_MIN", "scenario":"最低金额以下测试", "test_data":"转账金额: 49.99", "expected_result":"系统拒绝提交", "evidence_quote":"低于50元时系统必须拒绝提交"},
+    {"test_case_id":"AI-TC-002", "requirement_id":"REQ-001", "risk_id":"TRANSFER_MIN", "scenario":"最低金额边界测试", "test_data":"转账金额: 50", "expected_result":"不因低于最低转账金额而拒绝，仍须满足其他规则", "evidence_quote":"最低转账金额为人民币50元"},
+    {"test_case_id":"AI-TC-003", "requirement_id":"REQ-002", "risk_id":"TRANSFER_DUPLICATE", "scenario":"重复提交幂等测试", "test_data":"请求流水号: TX-001", "expected_result":"不得重复扣款", "evidence_quote":"不得重复扣款"}
+  ]
+}

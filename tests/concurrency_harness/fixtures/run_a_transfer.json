@@ -1,0 +1,14 @@
+{
+  "requirements": [
+    {
+      "requirement_id": "REQ-001",
+      "title": "RUN_A_TRANSFER external transfer",
+      "description": "RUN_A_TRANSFER: the customer submits an external transfer.",
+      "acceptance_criteria": [
+        "RUN_A_TRANSFER: Given valid transfer data, when submitted, then the transfer is accepted."
+      ],
+      "business_rules": [],
+      "source": "concurrency fixture A"
+    }
+  ]
+}

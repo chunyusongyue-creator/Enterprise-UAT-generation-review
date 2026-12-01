@@ -1,0 +1,194 @@
+[
+  {
+    "test_case_id": "NewAcc1-2",
+    "scenario": "Verify that system doesn't allow to create New Account if special characters are entered to Customer ID field",
+    "preconditions": "1. Open http://demo.guru99.com/V4/\n2. Login as a manager\n3. Navigate to \"New Account\" page",
+    "test_data": "Customer ID = \"1234$\"",
+    "test_steps": "1. Enter test data to Customer ID field\n2. Press Tab to move to the next field",
+    "expected_result": "System error: \"Special characters are not allowed\"",
+    "_evaluation_source_requirement_ids": [
+      "T2"
+    ],
+    "_evaluation_source_sheet": "Human_Ground_Truth"
+  },
+  {
+    "test_case_id": "NewAcc1-3",
+    "scenario": "Verify that system doesn't allow to create New Account if any characters are entered to Customer ID field",
+    "preconditions": "1. Open http://demo.guru99.com/V4/\n2. Login as a manager\n3. Navigate to \"New Account\" page",
+    "test_data": "Customer ID = \"1234S\"",
+    "test_steps": "1. Enter test data to Customer ID field\n2. Press Tab to move to the next field",
+    "expected_result": "System error: \"Characters are not allowed\"",
+    "_evaluation_source_requirement_ids": [
+      "T3"
+    ],
+    "_evaluation_source_sheet": "Human_Ground_Truth"
+  },
+  {
+    "test_case_id": "FunTra-11-82",
+    "scenario": "Verify that system doesn't allow to make Fund Transfer when Payers Account No field is left blank",
+    "preconditions": "1. Open http://demo.guru99.com/V4/\n2. Login as a manager/customer\n3. Navigate to \"Fund Transfer\" page",
+    "test_data": "Payers Account No = \"\"",
+    "test_steps": "1. Leave Payers Account No field empty \n2. Press Tab to move to the next field",
+    "expected_result": "System error: \"Payers Account Number must not be blank\"",
+    "_evaluation_source_requirement_ids": [
+      "T82"
+    ],
+    "_evaluation_source_sheet": "Human_Ground_Truth"
+  },
+  {
+    "test_case_id": "FunTra-11-84",
+    "scenario": "Verify that system doesn't allow tomake Fund Transfer when characters are entered to Payers Account No field",
+    "preconditions": "1. Open http://demo.guru99.com/V4/\n2. Login as a manager/customer\n3. Navigate to \"Fund Transfer\" page",
+    "test_data": "Payers Account No = \"I2345\"",
+    "test_steps": "1. Enter test data to Payers Account No field\n2. Press Tab to move to the next field",
+    "expected_result": "System error: \"Characters are not allowed\"",
+    "_evaluation_source_requirement_ids": [
+      "T84"
+    ],
+    "_evaluation_source_sheet": "Human_Ground_Truth"
+  },
+  {
+    "test_case_id": "FunTra-11-86",
+    "scenario": "Verify that system doesn't allow to make Fund Transfer when special characters are entered to Payees Account No field",
+    "preconditions": "1. Open http://demo.guru99.com/V4/\n2. Login as a manager/customer\n3. Navigate to \"Fund Transfer\" page",
+    "test_data": "Payees Account No = \"!2345\"",
+    "test_steps": "1. Enter test data to Payees Account No field\n2. Press Tab to move to the next field",
+    "expected_result": "System error: \"Special characters are not allowed\"",
+    "_evaluation_source_requirement_ids": [
+      "T86"
+    ],
+    "_evaluation_source_sheet": "Human_Ground_Truth"
+  },
+  {
+    "test_case_id": "FunTra-11-87",
+    "scenario": "Verify that system doesn't allow to make Fund Transfer when characters are entered to Payees Account No field",
+    "preconditions": "1. Open http://demo.guru99.com/V4/\n2. Login as a manager/customer\n3. Navigate to \"Fund Transfer\" page",
+    "test_data": "Payees Account No = \"I2345\"",
+    "test_steps": "1. Enter test data to Payees  Account No field\n2. Press Tab to move to the next field",
+    "expected_result": "System error: \"Characters are not allowed\"",
+    "_evaluation_source_requirement_ids": [
+      "T87"
+    ],
+    "_evaluation_source_sheet": "Human_Ground_Truth"
+  },
+  {
+    "test_case_id": "FunTra-11-88",
+    "scenario": "Verify that system doesn't allow to make  Fund Transfer when Amount field is left blank",
+    "preconditions": "1. Open http://demo.guru99.com/V4/\n2. Login as a manager/customer\n3. Navigate to \"Fund Transfer\" page",
+    "test_data": "Amount  = \"\"",
+    "test_steps": "1. Leave Amount field empty \n2. Press Tab to move to the next field",
+    "expected_result": "System error: \"Amount field must not be blank\"",
+    "_evaluation_source_requirement_ids": [
+      "T88"
+    ],
+    "_evaluation_source_sheet": "Human_Ground_Truth"
+  },
+  {
+    "test_case_id": "FunTra-11-90",
+    "scenario": "Verify that system doesn't allow to make Fund Transfer when special characters are entered to Amount field",
+    "preconditions": "1. Open http://demo.guru99.com/V4/\n2. Login as a manager/customer\n3. Navigate to \"Fund Transfer\" page",
+    "test_data": "Amount  = \"!2345\"",
+    "test_steps": "1. Enter test data to Amount field\n2. Press Tab to move to the next field",
+    "expected_result": "System error: \"Special characters are not allowed\"",
+    "_evaluation_source_requirement_ids": [
+      "T90"
+    ],
+    "_evaluation_source_sheet": "Human_Ground_Truth"
+  },
+  {
+    "test_case_id": "FunTra-17-6",
+    "scenario": "Verify that system doesn't allow manager to make Fund Transfer when Source Account number matches Destination Account number",
+    "preconditions": "1. Open http://demo.guru99.com/V4/\n2. Login as a manager\n3. Navigate to \"Fund Transfer\" page",
+    "test_data": "Source Account No = \"95418\"\nDestination Account No = \"95418\"",
+    "test_steps": "1. Enter test data to Source Account No field\n2. Enter test data to Destination Account No field\n3. Press Tab to move to the next field",
+    "expected_result": "System error: \"Source Account number should not match Destination Account number\"",
+    "_evaluation_source_requirement_ids": [
+      "F6"
+    ],
+    "_evaluation_source_sheet": "Human_Ground_Truth"
+  },
+  {
+    "test_case_id": "FunTra-17-7",
+    "scenario": "Verify that system doesn't allow manager to make Fund Transfer when Source Account does not have necessary balance",
+    "preconditions": "1. Open http://demo.guru99.com/V4/\n2. Login as a manager\n3. Navigate to \"Fund Transfer\" page",
+    "test_data": "Source Account No = \"95419\"\nAmount = \"1000\"",
+    "test_steps": "1. Enter test data to Source Account No field\n2. Press Tab to move to the next field",
+    "expected_result": "System error: \"Source Account does not have necessary balance\"",
+    "_evaluation_source_requirement_ids": [
+      "F7"
+    ],
+    "_evaluation_source_sheet": "Human_Ground_Truth"
+  },
+  {
+    "test_case_id": "FunTra-17-8",
+    "scenario": "Verify that system doesn't allow manager to make Fund Transfer when Source Account is not associated with manager",
+    "preconditions": "1. Open http://demo.guru99.com/V4/\n2. Login as a manager\n3. Navigate to \"Fund Transfer\" page",
+    "test_data": "Source Account No = \"95422\"",
+    "test_steps": "1. Enter test data to Source Account No field\n2. Press Tab to move to the next field",
+    "expected_result": "System error: \"You are not authorized to do this\"",
+    "_evaluation_source_requirement_ids": [
+      "F8"
+    ],
+    "_evaluation_source_sheet": "Human_Ground_Truth"
+  },
+  {
+    "test_case_id": "FunTra-17-9",
+    "scenario": "Verify that system doesn't allow customer to make Fund Transfer when Destination Account number doesn't exist in database",
+    "preconditions": "1. Open http://demo.guru99.com/V4/\n2. Login as a customer\n3. Navigate to \"Fund Transfer\" page",
+    "test_data": "Destination Account No = \"0000000000\"",
+    "test_steps": "1. Enter test data to Destination Account No field\n2. Press Tab to move to the next field",
+    "expected_result": "System error: “Account  ### does not exist!!!”",
+    "_evaluation_source_requirement_ids": [
+      "F9"
+    ],
+    "_evaluation_source_sheet": "Human_Ground_Truth"
+  },
+  {
+    "test_case_id": "FunTra-17-12",
+    "scenario": "Verify that system doesn't allow customer to make Fund Transfer when Source Account is not associated with customer",
+    "preconditions": "1. Open http://demo.guru99.com/V4/\n2. Login as a customer\n3. Navigate to \"Fund Transfer\" page",
+    "test_data": "Source Account No = \"95418\"\nDestination Account No = \"95471\"",
+    "test_steps": "1. Enter test data to Source Account No field\n2. Press Tab to move to the next field",
+    "expected_result": "System error: \"You are not authorized to do this\"",
+    "_evaluation_source_requirement_ids": [
+      "F12"
+    ],
+    "_evaluation_source_sheet": "Human_Ground_Truth"
+  },
+  {
+    "test_case_id": "NewAcc-23-30",
+    "scenario": "Verify that system doesn't allow manager to add New Account when  Customer ID doesn't exist in database",
+    "preconditions": "1. Open http://demo.guru99.com/V4/\n2. Login as a manager\n3. Navigate to \"New Account\" page",
+    "test_data": "Customer ID = \"000000000\"",
+    "test_steps": "1. Enter test data to Customer ID field\n2. Press Tab to move to the next field",
+    "expected_result": "System error: \"customer of this id does not exist so account can not be generated\"",
+    "_evaluation_source_requirement_ids": [
+      "F30"
+    ],
+    "_evaluation_source_sheet": "Human_Ground_Truth"
+  },
+  {
+    "test_case_id": "NewAcc-23-32-A",
+    "scenario": "Verify that system allows manager to  add New Account when Customer ID associates with manager",
+    "preconditions": "1. Open http://demo.guru99.com/V4/\n2. Login as a manager\n3. Navigate to \"New Account\" page",
+    "test_data": "Customer ID = \"17283\"",
+    "test_steps": "1. Enter test data to Customer ID field\n2. Press Tab to move to the next field",
+    "expected_result": "Account details are shown",
+    "_evaluation_source_requirement_ids": [
+      "F32"
+    ],
+    "_evaluation_source_sheet": "Human_Ground_Truth"
+  },
+  {
+    "test_case_id": "NewAcc-23-32-B",
+    "scenario": "Verify that system doesn't allow manager to  add New Account when Customer ID does not associate with manager",
+    "preconditions": "1. Open http://demo.guru99.com/V4/\n2. Login as a manager\n3. Navigate to \"New Account\" page",
+    "test_data": "Customer ID = \"1234\"",
+    "test_steps": "1. Enter test data to Customer ID field\n2. Press Tab to move to the next field",
+    "expected_result": "System error: \"You are not authorize to Add Account for this Customer\"",
+    "_evaluation_source_requirement_ids": [
+      "F32"
+    ],
+    "_evaluation_source_sheet": "Human_Ground_Truth"
+  }
+]

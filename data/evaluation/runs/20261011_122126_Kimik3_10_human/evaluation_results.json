@@ -1,0 +1,903 @@
+[
+  {
+    "case_id": "NewAcc1-1",
+    "requirement_ids": [
+      "REQ-001"
+    ],
+    "requirement_match": "matched",
+    "total_score": 95.0,
+    "max_score": 100.0,
+    "percentage": 95.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "The case directly verifies the stated requirement 'Customer ID is required' via a blank Customer ID on New Account; the claimed scenario is fully exercised."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Steps are ordered and executable (leave field empty, Tab out), but minimal; they do not explicitly state observing/verifying the error message after tabbing."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 20.0,
+        "max_score": 20.0,
+        "reason": "Expected error text 'Customer ID is required' exactly matches the requirement wording and is clear and measurable."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Login role, page navigation, and blank test data are clearly specified; minor: URL/environment is illustrative but sufficient for execution."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Case is explicitly traced to REQ-001 and mirrors its scenario."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Logically consistent and unambiguous; only minor formatting looseness in wording."
+      }
+    ],
+    "strengths": [
+      "Scenario, test data and expected result align one-to-one with the requirement",
+      "Error message asserted matches the requirement text verbatim"
+    ],
+    "weaknesses": [
+      "Steps omit an explicit verification step for the error display"
+    ],
+    "recommendations": [
+      "Add a step such as 'Verify the error message is displayed next to the Customer ID field'"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "NewAcc1-3_1",
+    "requirement_ids": [
+      "REQ-002"
+    ],
+    "requirement_match": "matched",
+    "total_score": 95.0,
+    "max_score": 100.0,
+    "percentage": 95.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "Case tests exactly the stated rule 'First character cannot have space' using a leading-space Customer ID; claimed scenario fully covered."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Steps are clear and executable but minimal; no explicit verification step for the error message."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 20.0,
+        "max_score": 20.0,
+        "reason": "Expected message 'First character can not have space' matches the requirement wording and is observable."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Role, page and concrete leading-space test data (' 12345') are clearly given."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Explicitly traced to REQ-002 with matching scenario."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Consistent and unambiguous; minor double-space typo in scenario text."
+      }
+    ],
+    "strengths": [
+      "Test data ' 12345' precisely exercises the first-character-space rule",
+      "Expected message mirrors requirement wording"
+    ],
+    "weaknesses": [
+      "No explicit step to verify the error appears after Tab"
+    ],
+    "recommendations": [
+      "Add an explicit verification step for the displayed error message",
+      "Fix minor spacing typo in the scenario text"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "FunTra-11-83",
+    "requirement_ids": [
+      "REQ-003"
+    ],
+    "requirement_match": "matched",
+    "total_score": 92.0,
+    "max_score": 100.0,
+    "percentage": 92.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 22.0,
+        "max_score": 25.0,
+        "reason": "Requirement 'Special characters are not allowed' does not name the field; the case assumes it applies to Payers Account No, an unsupported narrowing, though consistent with a Fund Transfer context."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Ordered and executable steps; lacks an explicit verification step for the error."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "Expected message 'Special characters are not allowed' matches requirement wording; minor deduction as it presumes the message appears on field tab-out rather than on submit, which is unstated."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Preconditions clear; concrete special-character data '!2345' is appropriate and does not contradict the requirement."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Traced to REQ-003; scenario reflects the requirement rule."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Clear and consistent; 'manager/customer' role is slightly loose but does not block execution."
+      }
+    ],
+    "strengths": [
+      "Concrete special-character input directly exercises the rule",
+      "Clear navigation and login preconditions"
+    ],
+    "weaknesses": [
+      "Field applicability (Payers Account No) is assumed, not stated in the requirement",
+      "No explicit error-verification step"
+    ],
+    "recommendations": [
+      "Flag field applicability for business confirmation or cite the requirement section that binds the rule to Payers Account No",
+      "Add an explicit verification step for the error message"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "FunTra-11-85",
+    "requirement_ids": [
+      "REQ-004"
+    ],
+    "requirement_match": "matched",
+    "total_score": 95.0,
+    "max_score": 100.0,
+    "percentage": 95.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "Blank Payees Account No scenario directly and fully covers the requirement 'Payees Account Number must not be blank'."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Clear, ordered, executable steps; lacks explicit verification step for the error."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 20.0,
+        "max_score": 20.0,
+        "reason": "Expected message 'Payees Account Number must not be blank' exactly matches the requirement wording and is measurable."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Role, page and blank test data clearly specified."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Direct trace to REQ-004 with matching scenario."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Consistent and unambiguous throughout."
+      }
+    ],
+    "strengths": [
+      "One-to-one alignment between scenario, data, expected result and the requirement",
+      "Error message asserted verbatim from requirement"
+    ],
+    "weaknesses": [
+      "Missing explicit verification step after tabbing out"
+    ],
+    "recommendations": [
+      "Add a step to verify the error message is displayed for the Payees Account No field"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "FunTra-11-89",
+    "requirement_ids": [
+      "REQ-005"
+    ],
+    "requirement_match": "matched",
+    "total_score": 92.0,
+    "max_score": 100.0,
+    "percentage": 92.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 22.0,
+        "max_score": 25.0,
+        "reason": "Requirement 'Characters are not allowed' does not identify the target field; the case assumes the Amount field, an unsupported narrowing though plausible within Fund Transfer."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Executable, ordered steps; no explicit error-verification step."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "Expected message 'Characters are not allowed' matches requirement wording; tab-out trigger for validation is assumed."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Clear preconditions; test data 'I2345' (letter I) concretely exercises character input without contradicting the requirement."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Explicitly traced to REQ-005 with matching rule."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Clear; minor double-space typo in scenario text."
+      }
+    ],
+    "strengths": [
+      "Test data unambiguously contains an alphabetic character",
+      "Expected message mirrors requirement wording"
+    ],
+    "weaknesses": [
+      "Amount-field applicability is assumed rather than evidenced in the requirement",
+      "No explicit error-verification step"
+    ],
+    "recommendations": [
+      "Confirm with the business which field(s) REQ-005 governs, or annotate the assumption",
+      "Add explicit verification of the error display"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "FunTra-11-91",
+    "requirement_ids": [
+      "REQ-006"
+    ],
+    "requirement_match": "matched",
+    "total_score": 95.0,
+    "max_score": 100.0,
+    "percentage": 95.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "Blank Description scenario directly and fully covers the requirement 'Description cannot be blank'."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Clear and executable steps; lacks explicit error-verification step."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 20.0,
+        "max_score": 20.0,
+        "reason": "Expected message 'Description can not be blank' matches the requirement wording (spacing variant) and is observable."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Role, page, and blank test data clearly specified."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Direct trace to REQ-006 with matching scenario."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Consistent; minor double-space typo in scenario text."
+      }
+    ],
+    "strengths": [
+      "Perfect scenario-to-requirement correspondence",
+      "Expected message taken verbatim from requirement"
+    ],
+    "weaknesses": [
+      "Missing explicit verification step for the error"
+    ],
+    "recommendations": [
+      "Add a step verifying the error message appears for the Description field"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "FunTra-17-5-A",
+    "requirement_ids": [
+      "REQ-007"
+    ],
+    "requirement_match": "matched",
+    "total_score": 85.0,
+    "max_score": 100.0,
+    "percentage": 85.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 22.0,
+        "max_score": 25.0,
+        "reason": "Requirement says invalid source/destination account numbers produce an error; the case reasonably interprets 'invalid' as 'non-existent account' for the source, but this interpretation and the single-field trigger are not explicitly evidenced."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "Steps are executable, but verifying a database-existence error on Tab-out of one field, without entering a destination account or submitting, leaves the trigger ambiguous."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 15.0,
+        "max_score": 20.0,
+        "reason": "Expected message 'Account ### does not exist!!!' invents exact wording (with unresolved '###' placeholder) not present in the requirement, which only requires that an error be displayed."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "Preconditions clear; test data '00000000' assumes the account does not exist in the test database without stating that setup condition."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Explicitly traced to REQ-007; scenario falls within the requirement's invalid-account rule."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 8.0,
+        "max_score": 10.0,
+        "reason": "The '###' placeholder in the expected result is unresolved and reduces precision of the assertion."
+      }
+    ],
+    "strengths": [
+      "Covers a legitimate negative scenario under the invalid-account requirement",
+      "Clear role and navigation preconditions"
+    ],
+    "weaknesses": [
+      "Invented exact error wording not evidenced in the requirement",
+      "Assumes '00000000' is non-existent without an environmental precondition",
+      "Ambiguous whether validation triggers on Tab or on submit"
+    ],
+    "recommendations": [
+      "Replace the placeholder '###' with the actual expected account number or generalize to 'an error message indicating the account does not exist'",
+      "Add a precondition/test-data note that account 00000000 does not exist in the test database",
+      "Clarify the validation trigger (field tab-out vs. form submit)"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "FunTra-17-5-B",
+    "requirement_ids": [
+      "REQ-007"
+    ],
+    "requirement_match": "matched",
+    "total_score": 85.0,
+    "max_score": 100.0,
+    "percentage": 85.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 22.0,
+        "max_score": 25.0,
+        "reason": "Interprets 'invalid' destination account as non-existent, a reasonable but unevidenced narrowing of REQ-007; scenario otherwise matches the requirement."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "Executable steps, but validation trigger on Tab without entering other mandatory fields is ambiguous."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 15.0,
+        "max_score": 20.0,
+        "reason": "Expected message 'Account ### does not exist!!!' asserts exact wording with an unresolved '###' placeholder not supported by the requirement."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "Preconditions clear; non-existence of '000000000' in the database is assumed, not established as a precondition."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Explicitly traced to REQ-007 within the invalid-account scope."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 8.0,
+        "max_score": 10.0,
+        "reason": "Unresolved placeholder weakens the precision of the expected result."
+      }
+    ],
+    "strengths": [
+      "Valid negative scenario within the requirement scope",
+      "Clear role and page preconditions"
+    ],
+    "weaknesses": [
+      "Exact error wording invented",
+      "Non-existence of test account not established",
+      "Validation trigger unclear"
+    ],
+    "recommendations": [
+      "Resolve the '###' placeholder or relax the expected result to a generic existence-error assertion",
+      "Document test-data precondition that the destination account does not exist",
+      "Specify when the error is expected to appear"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "FunTra-17-5-C",
+    "requirement_ids": [
+      "REQ-007"
+    ],
+    "requirement_match": "matched",
+    "total_score": 83.0,
+    "max_score": 100.0,
+    "percentage": 83.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 21.0,
+        "max_score": 25.0,
+        "reason": "Both-accounts-invalid scenario falls under REQ-007, but the case asserts a single combined error message for both fields, a stronger claim than the requirement's generic 'system displays an error'."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "Steps enter both fields and Tab out; however a single Tab after the destination field may not trigger validation of both fields, leaving the mechanism ambiguous."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 14.0,
+        "max_score": 20.0,
+        "reason": "Expected combined message 'These Source and Destination Account numbers don't exist' invents exact wording not evidenced in the requirement; the requirement only mandates that an error be displayed."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "Both test accounts are assumed non-existent without a stated data-setup precondition; lengths differ between the two values without rationale."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Explicitly traced to REQ-007 and matches its both-accounts-invalid condition."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 8.0,
+        "max_score": 10.0,
+        "reason": "Double-space typo in expected message and inconsistent account-number lengths slightly reduce professionalism."
+      }
+    ],
+    "strengths": [
+      "Covers the joint invalid-account condition explicitly named in the requirement",
+      "Steps address both fields"
+    ],
+    "weaknesses": [
+      "Combined error message wording is invented",
+      "Single Tab-out may not trigger both validations",
+      "Non-existence of both accounts not established as precondition"
+    ],
+    "recommendations": [
+      "Generalize the expected result to 'an error indicating the accounts do not exist' unless exact wording is confirmed",
+      "Include a submit action or state the validation trigger for both fields",
+      "Add test-data precondition that neither account exists in the database"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "FunTra-17-10",
+    "requirement_ids": [
+      "REQ-008"
+    ],
+    "requirement_match": "matched",
+    "total_score": 90.0,
+    "max_score": 100.0,
+    "percentage": 90.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "Same source/destination account scenario directly matches REQ-008 for the customer role; slight deduction as it presumes the validation triggers on field entry rather than on submit, which the requirement does not state."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Ordered and executable steps entering both fields; lacks explicit error-verification step and validation trigger is assumed to be Tab-out."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "Expected message 'Source Account number should not match Destination Account number' asserts exact wording not present in the requirement, which only requires that an error be displayed."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Customer login and page clearly specified; identical account number '95471' appropriately exercises the scenario without contradicting the requirement."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Explicitly traced to REQ-008 with matching scenario and role."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Logically consistent, unambiguous, and professionally written."
+      }
+    ],
+    "strengths": [
+      "Scenario, role (customer), and identical test data map directly onto REQ-008",
+      "Clear and consistent writing"
+    ],
+    "weaknesses": [
+      "Exact error message wording is invented beyond the requirement's 'system displays an error'",
+      "No explicit verification step for the error display"
+    ],
+    "recommendations": [
+      "Relax the expected result to 'an error message indicating source and destination accounts must differ' unless the exact wording is confirmed",
+      "Add an explicit verification step after entering the destination account"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "FunTra-17-11",
+    "requirement_ids": [
+      "REQ-009"
+    ],
+    "requirement_match": "matched",
+    "total_score": 64.0,
+    "max_score": 100.0,
+    "percentage": 64.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 18.0,
+        "max_score": 25.0,
+        "reason": "The scenario (reject Fund Transfer when source account lacks necessary balance) directly matches REQ-009. However, the case never establishes that account 95471 actually has a balance below 1000, so the claimed scenario cannot be reliably triggered; and the steps never enter the Amount or initiate the transfer, so the transfer-with-insufficient-balance condition is not actually exercised."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 10.0,
+        "max_score": 20.0,
+        "reason": "Steps only enter the Source Account No and press Tab. The test data includes Amount = 1000 but no step enters it, and no step completes or submits the Fund Transfer. The steps as written cannot execute the stated scenario."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 13.0,
+        "max_score": 20.0,
+        "reason": "The expected result (system error for insufficient balance) is consistent with REQ-009's direction, but the case asserts an exact error message string ('Source Account does not have necessary balance') that REQ-009 does not specify; the requirement only states an error is displayed."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 8.0,
+        "max_score": 15.0,
+        "reason": "Login and navigation preconditions are clear, but the critical precondition — the source account's balance being insufficient for the 1000 transfer — is neither set up nor verified. Test data includes an Amount that is never used in the steps."
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "requirement_ids correctly reference REQ-009 and the scenario goal maps cleanly to it."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 6.0,
+        "max_score": 10.0,
+        "reason": "Internal inconsistency: test data (Amount = 1000) is not reflected in the steps, and the steps do not lead to a point where the expected error would be observable for the stated scenario."
+      }
+    ],
+    "strengths": [
+      "Scenario objective is correctly scoped to REQ-009's insufficient-balance error rule",
+      "Clear role (customer) and navigation preconditions",
+      "Correct traceability to REQ-009"
+    ],
+    "weaknesses": [
+      "Account balance state for account 95471 is never established, so the insufficient-balance condition is an unverified assumption",
+      "Test steps omit entering the Amount and any action to trigger/attempt the transfer, contradicting the supplied test data",
+      "Expected result hard-codes an exact error message not specified in REQ-009"
+    ],
+    "recommendations": [
+      "Add a precondition or setup step ensuring the source account balance is below 1000 (e.g., verified balance or known test account state)",
+      "Extend the steps to enter the transfer Amount and perform the action that triggers the balance validation",
+      "Relax the expected result to 'system displays an error indicating insufficient balance' unless the exact wording is confirmed by the business"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "NewAcc-23-31-A",
+    "requirement_ids": [
+      "REQ-010"
+    ],
+    "requirement_match": "matched",
+    "total_score": 82.0,
+    "max_score": 100.0,
+    "percentage": 82.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 21.0,
+        "max_score": 25.0,
+        "reason": "The case tests the complement of REQ-010's explicit rule (deposit > 500 should not trigger the <500 error). This is a reasonable equivalence-class derivation from the explicit 500 threshold, not an invented business rule. The scenario stays within the scope of the deposit-validation rule."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "Steps are minimal but ordered, executable, and consistent with the scenario: enter Initial Deposit and Tab out to trigger field validation. Nothing superfluous or missing for this validation scenario."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 14.0,
+        "max_score": 20.0,
+        "reason": "'No system error' is observable and consistent with the steps, but it is weakly specified: it does not state what positive confirmation should be observed (e.g., field accepted, able to proceed), making pass/fail judgment dependent on absence-of-error only."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "Manager login, page navigation, and a concrete deposit value (501) just above the 500 threshold are clearly specified and consistent with REQ-010."
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "requirement_ids correctly reference REQ-010 and the scenario is derived from its 500 threshold."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 8.0,
+        "max_score": 10.0,
+        "reason": "Logically consistent and unambiguous; minor weakness is that the scenario says 'allows manager to add New Account' while the steps/expected result only verify field-level validation, not account creation."
+      }
+    ],
+    "strengths": [
+      "Test value 501 is a sound just-above-threshold choice tied to REQ-010's explicit 500 limit",
+      "Steps are consistent with test data and expected result",
+      "No invented business rules or unsupported assertions about the <500 error text"
+    ],
+    "weaknesses": [
+      "Expected result 'No system error' is an absence-based criterion with no positive observable confirmation",
+      "Scenario wording ('allows to add New Account') slightly overstates what is actually verified (only field validation is exercised)"
+    ],
+    "recommendations": [
+      "Strengthen the expected result with an observable positive outcome (e.g., 'Initial Deposit value accepted, no error shown, user can proceed'), within what the business confirms",
+      "Align scenario wording with what is verified, or extend steps to actually submit the account creation if that confirmation is desired"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "NewAcc-23-31-B",
+    "requirement_ids": [
+      "REQ-010"
+    ],
+    "requirement_match": "matched",
+    "total_score": 83.0,
+    "max_score": 100.0,
+    "percentage": 83.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 22.0,
+        "max_score": 25.0,
+        "reason": "Tests the exact threshold value (500) of REQ-010's explicit boundary ('less than 500' → error). The =500 case is a well-chosen boundary test and a direct derivation of the stated rule; it does not invent new rules."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "Steps are clear, ordered, executable, and consistent with the scenario: enter the boundary value and Tab out to trigger validation."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 14.0,
+        "max_score": 20.0,
+        "reason": "'No system error' at the boundary value is consistent with REQ-010 (only <500 is stated to error), but like its sibling case it is an absence-based criterion with no explicit positive confirmation."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "Manager login, page navigation, and the exact boundary value 500 are clearly and correctly specified."
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "requirement_ids correctly reference REQ-010; the boundary scenario maps directly to its threshold."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 8.0,
+        "max_score": 10.0,
+        "reason": "Internally consistent and unambiguous; scenario says 'allows to add New Account' while only field-level validation is actually exercised."
+      }
+    ],
+    "strengths": [
+      "Tests the exact boundary value (500) implied by REQ-010's 'less than 500' rule — the most decision-relevant value",
+      "Data, steps, and expected result are mutually consistent",
+      "Faithful to the requirement with no hallucinated rules or message text"
+    ],
+    "weaknesses": [
+      "Expected result is absence-based ('No system error') with no positive observable confirmation",
+      "Scenario wording slightly overstates scope (account creation) relative to what the steps verify (field validation)"
+    ],
+    "recommendations": [
+      "Add an observable positive confirmation to the expected result as confirmed by the business (e.g., value accepted, able to proceed)",
+      "Optionally note the boundary rationale (=500 is the first non-error value per the <500 rule) in the case to aid review"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "NewAcc-23-31-C",
+    "requirement_ids": [
+      "REQ-010"
+    ],
+    "requirement_match": "matched",
+    "total_score": 82.0,
+    "max_score": 100.0,
+    "percentage": 82.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 22.0,
+        "max_score": 25.0,
+        "reason": "Directly tests REQ-010's explicit rule: Initial Deposit 499 < 500 must produce an error. The value 499 is the correct just-below-threshold negative case, fully within the requirement's stated scope."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "Steps are clear, ordered, executable, and consistent with the scenario: enter the below-threshold value and Tab out to trigger validation."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 13.0,
+        "max_score": 20.0,
+        "reason": "The error expectation matches REQ-010's direction, but the case hard-codes an exact message ('Intial deposite must be Rs. 500 or more') that REQ-010 does not specify — the requirement only states an error is displayed. The quoted text also contains typos, making it brittle as a pass/fail criterion."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "Manager login, page navigation, and the below-threshold value 499 are clearly and correctly specified for this scenario."
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "requirement_ids correctly reference REQ-010 and the negative scenario maps directly onto its stated rule."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 8.0,
+        "max_score": 10.0,
+        "reason": "Logically consistent overall; the unconfirmed, typo-containing message string slightly undermines professional quality and determinism of the expected result."
+      }
+    ],
+    "strengths": [
+      "Directly exercises REQ-010's only explicitly stated rule with the correct just-below-threshold value (499)",
+      "Steps, data, and expected error direction are mutually consistent",
+      "Clear traceability to REQ-010"
+    ],
+    "weaknesses": [
+      "Asserts an exact error message string that REQ-010 does not provide — an unsupported assumption about message wording",
+      "The quoted message contains spelling errors ('Intial deposite'), making exact-match verification unreliable"
+    ],
+    "recommendations": [
+      "Relax the expected result to 'system displays an error indicating the initial deposit must be at least 500' unless exact wording is confirmed by the business",
+      "If exact wording is confirmed, correct the typos in the expected message string"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  }
+]

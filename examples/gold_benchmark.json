@@ -1,0 +1,10 @@
+{
+  "requirements": [
+    {"requirement_id":"REQ-001", "description":"客户通过手机银行提交人民币转账。最低转账金额为人民币50元。低于50元时系统必须拒绝提交。若提交金额不少于50元，仍须符合账户状态及其他有效的业务校验规则。"},
+    {"requirement_id":"REQ-002", "description":"同一客户在网络超时后重复提交相同交易请求时，系统必须根据请求流水号进行幂等处理，不得重复扣款。"}
+  ],
+  "gold_scenarios": [
+    {"requirement_id":"REQ-001", "risk_id":"TRANSFER_MIN", "critical":true, "scenario":"最低金额校验（模拟专家参考）"},
+    {"requirement_id":"REQ-002", "risk_id":"TRANSFER_DUPLICATE", "critical":true, "scenario":"幂等与重复扣款（模拟专家参考）"}
+  ]
+}

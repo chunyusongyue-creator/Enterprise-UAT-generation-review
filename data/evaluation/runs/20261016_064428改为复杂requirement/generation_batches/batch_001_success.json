@@ -1,0 +1,216 @@
+{
+  "batch_id": "batch_001",
+  "parent_batch_id": "",
+  "depth": 0,
+  "status": "SUCCESS",
+  "requirement_ids": [
+    "REQ-001",
+    "REQ-002",
+    "REQ-003",
+    "REQ-004",
+    "REQ-005",
+    "REQ-006"
+  ],
+  "requirement_count": 6,
+  "complexity_units": 27,
+  "target_complexity_units": 24,
+  "document_complexity_units": 41,
+  "context_overhead_units": 3,
+  "complexity_level": "HIGH",
+  "timeout_seconds": 1200,
+  "timeout_retry_count": 0,
+  "prompt_workload": {
+    "requirement_count": 6,
+    "target_payload_chars": 6014,
+    "document_support_chars": 5500,
+    "prompt_chars": 20575,
+    "estimated_output_chars": 37200,
+    "estimated_total_chars": 57775,
+    "over_target": false,
+    "over_hard_prompt": false
+  },
+  "test_case_count": 6,
+  "gap_count": 3,
+  "requirement_digest": "8137b18f2fd637720fb88da72e1268e0632b1a0326574e839c97b6d01a9b7bef",
+  "test_cases": [
+    {
+      "requirement_id": "REQ-001",
+      "test_type": "Positive",
+      "scenario": "Manager 在 New Account 页面填写 Customer Id 后提交，验证 Customer Id 必填规则（T1）被满足",
+      "preconditions": [
+        "已以 Manager 角色登录系统并进入 New Account 页面（2.2 / 3.1）",
+        "测试环境已存在一名客户，且已取得其 Customer Id 用于开户（2.2：为已存在客户开立账户）",
+        "已准备一个不小于 500 的 Initial deposit 取值，避免与 Initial deposit 小于 500 的错误规则混淆",
+        "浏览器为 Chrome 27 及以上版本（1 Scope and Roles）"
+      ],
+      "test_data": {
+        "Customer Id": "C1001",
+        "Account Type": "Saving",
+        "Initial deposit": "1000"
+      },
+      "test_steps": [
+        "以 Manager 角色进入 New Account 页面",
+        "在 Customer Id 字段输入 C1001",
+        "选择 Account Type 为 Saving",
+        "在 Initial deposit 字段输入 1000",
+        "点击 Submit",
+        "观察并记录系统对 Customer Id 的校验响应"
+      ],
+      "expected_result": "Customer Id 必填规则（T1）被满足：提交后系统未出现因 Customer Id 未填写而产生的必填校验不通过结果（提交后的具体业务结果文档未明确，仅记录实际响应）",
+      "priority": "Medium"
+    },
+    {
+      "requirement_id": "REQ-001",
+      "test_type": "Negative",
+      "scenario": "Manager 在 New Account 页面未填写 Customer Id 即提交，验证 Customer Id 必填规则（T1）不被满足",
+      "preconditions": [
+        "已以 Manager 角色登录系统并进入 New Account 页面（2.2 / 3.1）",
+        "已准备一个不小于 500 的 Initial deposit 取值，避免与 Initial deposit 小于 500 的错误规则混淆",
+        "浏览器为 Chrome 27 及以上版本（1 Scope and Roles）"
+      ],
+      "test_data": {
+        "Customer Id": "（留空，不输入任何字符）",
+        "Account Type": "Saving",
+        "Initial deposit": "1000"
+      },
+      "test_steps": [
+        "以 Manager 角色进入 New Account 页面",
+        "保持 Customer Id 字段为空，不输入任何字符",
+        "选择 Account Type 为 Saving",
+        "在 Initial deposit 字段输入 1000",
+        "点击 Submit",
+        "观察并记录系统对 Customer Id 的校验响应"
+      ],
+      "expected_result": "Customer Id 必填规则（T1）不被满足：提交后系统给出与 Customer Id 未填写相关的校验不通过结果（记录实际提示内容与展示方式；文档未规定具体文案）",
+      "priority": "High"
+    },
+    {
+      "requirement_id": "REQ-002",
+      "test_type": "Positive",
+      "scenario": "Customer Id 第一个字符为非空格字符时提交，验证首字符空格规则（T3.1）被满足",
+      "preconditions": [
+        "已以 Manager 角色登录系统并进入 New Account 页面（2.2 / 3.1）",
+        "浏览器为 Chrome 27 及以上版本（1 Scope and Roles）"
+      ],
+      "test_data": {
+        "Customer Id": "C1001",
+        "Account Type": "Saving",
+        "Initial deposit": "1000"
+      },
+      "test_steps": [
+        "以 Manager 角色进入 New Account 页面",
+        "在 Customer Id 字段输入 C1001（首字符为字母 C，非空格）",
+        "选择 Account Type 为 Saving",
+        "在 Initial deposit 字段输入 1000",
+        "点击 Submit",
+        "观察并记录系统对 Customer Id 首字符的校验响应"
+      ],
+      "expected_result": "Customer Id 首字符规则（T3.1）被满足：提交后系统未出现因 Customer Id 第一个字符为空格而产生的校验不通过结果（提交后的具体业务结果文档未明确，仅记录实际响应）",
+      "priority": "Medium"
+    },
+    {
+      "requirement_id": "REQ-002",
+      "test_type": "Negative",
+      "scenario": "Customer Id 第一个字符为半角空格时提交，验证首字符空格规则（T3.1）不被满足",
+      "preconditions": [
+        "已以 Manager 角色登录系统并进入 New Account 页面（2.2 / 3.1）",
+        "浏览器为 Chrome 27 及以上版本（1 Scope and Roles）"
+      ],
+      "test_data": {
+        "Customer Id": " C1001（第一个字符为半角空格）",
+        "Account Type": "Saving",
+        "Initial deposit": "1000"
+      },
+      "test_steps": [
+        "以 Manager 角色进入 New Account 页面",
+        "在 Customer Id 字段先输入一个半角空格，再输入 C1001，使首字符为空格",
+        "选择 Account Type 为 Saving",
+        "在 Initial deposit 字段输入 1000",
+        "点击 Submit",
+        "观察并记录系统对 Customer Id 首字符的校验响应"
+      ],
+      "expected_result": "Customer Id 首字符规则（T3.1）不被满足：提交后系统给出与 Customer Id 第一个字符为空格相关的校验不通过结果（记录实际提示内容与展示方式；文档未规定具体文案）",
+      "priority": "High"
+    },
+    {
+      "requirement_id": "REQ-004",
+      "test_type": "Positive",
+      "scenario": "Fund Transfer 页面已填写 Payees account no 后提交，验证 Payees Account Number 非空规则（T85）被满足",
+      "preconditions": [
+        "已以 Manager 角色登录系统并进入 Fund Transfer 页面（2.1 / 3.1）",
+        "测试环境已存在两个有效账户，其账号可分别作为付款账户与收款账户，以避免触发无效账号相关错误",
+        "浏览器为 Chrome 27 及以上版本（1 Scope and Roles）"
+      ],
+      "test_data": {
+        "Payers account no": "ACC1001",
+        "Payees account no": "ACC2002",
+        "Amount": "100"
+      },
+      "test_steps": [
+        "以 Manager 角色进入 Fund Transfer 页面",
+        "在 Payers account no 字段输入 ACC1001",
+        "在 Payees account no 字段输入 ACC2002",
+        "在 Amount 字段输入 100",
+        "点击 Submit",
+        "观察并记录系统对 Payees account no 的校验响应"
+      ],
+      "expected_result": "Payees Account Number 非空规则（T85）被满足：提交后系统未出现因 Payees account no 为空而产生的校验不通过结果（转账最终处理结果文档未明确，仅记录实际响应）",
+      "priority": "Medium"
+    },
+    {
+      "requirement_id": "REQ-004",
+      "test_type": "Negative",
+      "scenario": "Fund Transfer 页面 Payees account no 留空后提交，验证 Payees Account Number 非空规则（T85）不被满足",
+      "preconditions": [
+        "已以 Manager 角色登录系统并进入 Fund Transfer 页面（2.1 / 3.1）",
+        "测试环境已存在一个有效账户，可作为付款账户（Payers account no）",
+        "浏览器为 Chrome 27 及以上版本（1 Scope and Roles）"
+      ],
+      "test_data": {
+        "Payers account no": "ACC1001",
+        "Payees account no": "（留空，不输入任何字符）",
+        "Amount": "100"
+      },
+      "test_steps": [
+        "以 Manager 角色进入 Fund Transfer 页面",
+        "在 Payers account no 字段输入 ACC1001",
+        "保持 Payees account no 字段为空，不输入任何字符",
+        "在 Amount 字段输入 100",
+        "点击 Submit",
+        "观察并记录系统对 Payees account no 的校验响应"
+      ],
+      "expected_result": "Payees Account Number 非空规则（T85）不被满足：提交后系统给出与 Payees account no 为空相关的校验不通过结果（记录实际提示内容与展示方式；文档未规定具体文案）",
+      "priority": "High"
+    }
+  ],
+  "requirement_gaps": [
+    {
+      "requirement_id": "REQ-003",
+      "gap_scope": "Full",
+      "reason": "T83 仅规定不允许输入特殊字符，但“特殊字符”的具体字符范围与规则适用的具体字段（Payers account no / Payees account no / Amount）在文档中均未明确，且验收标准明确要求待业务确认、不得由测试侧自行定义；经全量需求文档核查，无其他条款对同一 Fund Transfer 输入场景明确界定特殊字符范围或 T83 适用字段，因此含特殊字符与不含特殊字符两种情形均无法形成客观 PASS/FAIL 判定",
+      "missing_information": [
+        "“特殊字符”的具体定义与字符清单（哪些字符属于被禁止的特殊字符）",
+        "T83 规则适用的具体字段（Payers account no、Payees account no、Amount 中哪些字段受该规则约束）"
+      ]
+    },
+    {
+      "requirement_id": "REQ-005",
+      "gap_scope": "Full",
+      "reason": "T89 仅规定不允许输入字符（Characters are not allowed），但被禁止字符的具体范围、规则适用的具体字段，以及 T89 与 T83 的边界与优先级在文档中均未明确，且验收标准明确要求经业务确认后方可判定；经全量需求文档核查，无其他条款明确界定该禁止字符范围或适用字段，因此满足与不满足 T89 两种情形均无法形成客观 PASS/FAIL 判定",
+      "missing_information": [
+        "T89 所禁止的“Characters”具体指代哪些字符（如字母、非数字字符等）",
+        "T89 规则适用的具体字段（Payers account no、Payees account no、Amount 中哪些字段受该规则约束）",
+        "T89 与 T83（特殊字符）的边界关系，以及同一输入同时触发多条校验规则时的处理顺序或优先级"
+      ]
+    },
+    {
+      "requirement_id": "REQ-006",
+      "gap_scope": "Full",
+      "reason": "T91 规定 Description 不得为空，但 3.1 Fund Transfer 字段清单未列出 Description 字段，需求本身将字段归属与来源标注为待业务确认；在字段所在页面与输入位置未确认前，无法执行填写或留空的操作并观察系统响应，已填写与为空两种情形均无法形成客观 PASS/FAIL 判定；经全量需求文档核查，无其他条款明确说明 Fund Transfer 页面存在 Description 字段及其归属",
+      "missing_information": [
+        "Description 字段是否存在于 Fund Transfer 页面及其归属与来源（3.1 字段清单未列出）",
+        "“空”的判定口径（是否 trim、纯空格是否等同空值）"
+      ]
+    }
+  ]
+}

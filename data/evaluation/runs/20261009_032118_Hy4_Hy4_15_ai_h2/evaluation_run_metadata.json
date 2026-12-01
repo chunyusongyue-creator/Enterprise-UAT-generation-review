@@ -1,0 +1,18 @@
+{
+  "saved_at": "2026-10-09T03:38:48+08:00",
+  "status": "COMPLETED",
+  "folder_name": "20261009_032118_CodeBuddy生成_CodeBuddy评分",
+  "timeout_seconds": 480,
+  "initial_batch_size": 10,
+  "max_single_retries": 2,
+  "setting_sources": "user",
+  "model": "CodeBuddy default",
+  "total_cases": 15,
+  "matched_cases": 15,
+  "successfully_scored": 15,
+  "failed_or_not_scored": 0,
+  "eligible_for_scoring": 15,
+  "full_gap_na": 0,
+  "latest_result_path": "data\\evaluation\\evaluation_results.json",
+  "error": ""
+}

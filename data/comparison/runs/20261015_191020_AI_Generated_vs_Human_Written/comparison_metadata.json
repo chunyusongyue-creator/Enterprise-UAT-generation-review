@@ -1,0 +1,39 @@
+{
+  "archived_at": "2026-10-15T19:10:20",
+  "fingerprint": "bd3f82553a1629342215b8d7ffc0e5f531638a54bd99d813102990d93d709912",
+  "left_label": "AI Generated",
+  "right_label": "Human Written",
+  "input_files": {
+    "left_evaluation": {
+      "name": "evaluation_results.json",
+      "sha256": "d4497004dd4dc9d76d8f25c24e6aec87ef9e86a03c470bce529c21c4f0264520"
+    },
+    "right_evaluation": {
+      "name": "evaluation_results.json",
+      "sha256": "b7b13de529d7bf35dd1a85d6b5cfa88f713a4aadfa24a895bb7475c9e2cf4f5b"
+    },
+    "enhanced_requirements": null,
+    "base_requirements": null,
+    "left_raw_uat": null,
+    "right_raw_uat": null,
+    "ai_initial_evaluation": null,
+    "manual_matched_pairs": null
+  },
+  "enhanced_metadata": {},
+  "comparison": {
+    "left_total_cases": 13,
+    "right_total_cases": 14,
+    "left_overall_average": 91.76923076923077,
+    "right_overall_average": 84.92857142857143,
+    "left_requirement_coverage_rate": 0.7,
+    "right_requirement_coverage_rate": 1.0,
+    "shared_requirement_count": 7,
+    "left_shared_requirement_macro_average": 90.57142857142857,
+    "right_shared_requirement_macro_average": 84.66666666666666,
+    "matched_scenario_pair_count": 0,
+    "scenario_similarity_threshold": 0.3,
+    "matched_pair_method": "None",
+    "benchmark_rubric_compatible": true,
+    "pipeline_ablation_available": false
+  }
+}

@@ -1,0 +1,44 @@
+﻿No.,Case ID,Source Requirement ID,Requirement ID,Requirement Match,Gap Type,Scoring Eligibility,Scoreable Requirement ID,Full Gap Requirement ID,Missing Requirement ID,Title
+1,AI-TC-001,,REQ-001,Matched,VALID,Eligible,REQ-001,,,New Customer 中 Customer Name 填写不含数字的客户姓名，校验结果符合『Numbers are not allowed』规则
+2,AI-TC-002,,REQ-001,Matched,VALID,Eligible,REQ-001,,,New Customer 中 Customer Name 填写包含数字的内容，校验结果不符合『Numbers are not allowed』规则
+3,AI-TC-003,,REQ-002,Matched,VALID,Eligible,REQ-002,,,New Customer 中 Customer Name 填写了内容，校验结果符合『Customer name must not be blank』规则
+4,AI-TC-004,,REQ-002,Matched,VALID,Eligible,REQ-002,,,New Customer 中 Customer Name 未填写（字段为空），校验结果不符合『Customer name must not be blank』规则
+5,AI-TC-005,,REQ-003,Matched,VALID,Eligible,REQ-003,,,New Customer 中 Address 填写了内容，校验结果符合『Address Field must not be blank』规则
+6,AI-TC-006,,REQ-003,Matched,VALID,Eligible,REQ-003,,,New Customer 中 Address 未填写（字段为空），校验结果不符合『Address Field must not be blank』规则
+7,AI-TC-007,,REQ-004,Matched,VALID,Eligible,REQ-004,,,New Customer 中 City 填写了内容，校验结果符合『City Field must not be blank』规则
+8,AI-TC-008,,REQ-004,Matched,VALID,Eligible,REQ-004,,,New Customer 中 City 未填写（字段为空），校验结果不符合『City Field must not be blank』规则
+9,AI-TC-009,,REQ-005,Matched,VALID,Eligible,REQ-005,,,Manager 在 New Customer 的 State 字段填写内容，提交后该字段满足 T16『State must not be blank』非空规则
+10,AI-TC-010,,REQ-005,Matched,VALID,Eligible,REQ-005,,,Manager 未填写 New Customer 的 State 字段即提交，该字段不满足 T16『State must not be blank』非空规则
+11,AI-TC-011,,REQ-006,Matched,VALID,Eligible,REQ-006,,,Manager 在 New Customer 的 PIN 字段填写内容，提交后该字段满足 T19『PIN Code must not be blank』非空规则
+12,AI-TC-012,,REQ-006,Matched,VALID,Eligible,REQ-006,,,Manager 未填写 New Customer 的 PIN 字段即提交，该字段不满足 T19『PIN Code must not be blank』非空规则
+13,AI-TC-013,,REQ-007,Matched,VALID,Eligible,REQ-007,,,Manager 在 New Customer 的 PIN 字段填写 6 位 PIN Code，提交后该字段满足 T21『PIN Code must have 6 Digits』位数规则
+14,AI-TC-014,,REQ-007,Matched,VALID,Eligible,REQ-007,,,Manager 在 PIN 字段填写少于 6 位的 PIN Code（5 位），位数不等于 6，不满足 T21『PIN Code must have 6 Digits』规则
+15,AI-TC-015,,REQ-007,Matched,VALID,Eligible,REQ-007,,,Manager 在 PIN 字段填写多于 6 位的 PIN Code（7 位），位数不等于 6，不满足 T21『PIN Code must have 6 Digits』规则
+16,AI-TC-016,,REQ-008,Matched,VALID,Eligible,REQ-008,,,Manager 在 New Customer 的 Telephone Number 字段填写手机号码，提交后该字段满足 T23『Mobile no must not be blank』非空规则
+17,AI-TC-017,,REQ-008,Matched,VALID,Eligible,REQ-008,,,Manager 未填写 New Customer 的 Telephone Number 字段即提交，该字段不满足 T23『Mobile no must not be blank』非空规则
+18,AI-TC-018,,REQ-009,Matched,VALID,Eligible,REQ-009,,,Manager 在 New Customer 表单中填写了 Email Id 后 Submit，验证该字段取值符合 T27 非空规则
+19,AI-TC-019,,REQ-009,Matched,VALID,Eligible,REQ-009,,,Manager 在 New Customer 表单中保持 Email Id 为空并 Submit，验证该字段被判定为 blank 而不符合 T27 非空规则
+20,AI-TC-020,,REQ-010,Matched,VALID,Eligible,REQ-010,,,Manager 在 New Customer 的 Email Id 中填写明显不符合 Email 结构的取值（缺少 @ 及域名分隔）并 Submit，验证系统按 T28 判定该 Email ID 无效
+21,AI-TC-021,,REQ-011,Matched,VALID,Eligible,REQ-011,,,Customer 在 Balance enquiry 中输入本人账户的非空 Account No 并 Submit，验证满足 T30 且可查看本人账户余额
+22,AI-TC-022,,REQ-011,Matched,VALID,Eligible,REQ-011,,,Manager 在 Balance enquiry 中输入其监管下客户账户的非空 Account No 并 Submit，验证满足 T30 且可查看该客户账户余额
+23,AI-TC-023,,REQ-011,Matched,VALID,Eligible,REQ-011,,,Manager 在 Balance enquiry 中 Account No 留空并 Submit，验证该输入不满足 T30『Account No must not be blank』
+24,AI-TC-024,,REQ-012,Matched,VALID,Eligible,REQ-012,,,Manager 在 Customized Statement 中填写 Amount Lower Limit 后 Submit，验证满足 T37 并按日期与金额条件展示交易记录
+25,AI-TC-025,,REQ-012,Matched,VALID,Eligible,REQ-012,,,Customer 在 Customized Statement 中为自己账户填写 Amount Lower Limit 后 Submit，验证满足 T37 且仅展示本人账户交易记录
+26,AI-TC-026,,REQ-012,Matched,VALID,Eligible,REQ-012,,,在 Customized Statement 中填写其余筛选条件但 Amount Lower Limit 留空并 Submit，验证该输入不满足 T37『Amount Lower Limit is required』
+27,AI-TC-027,,REQ-013,Matched,VALID,Eligible,REQ-013,,,Manager 在 Deposit 中填写非空 Account Number 后提交存款，验证该字段满足『Account No must not be blank』
+28,AI-TC-028,,REQ-013,Matched,VALID,Eligible,REQ-013,,,Manager 在 Deposit 中 Account Number 留空后提交存款，验证该字段不满足『Account No must not be blank』
+29,AI-TC-029,,REQ-014,Matched,VALID,Eligible,REQ-014,,,Manager 在 Deposit 中填写非空 Amount Deposit 后提交存款，验证该字段满足『Amount field must not be blank』
+30,AI-TC-030,,REQ-014,Matched,VALID,Eligible,REQ-014,,,Manager 在 Deposit 中 Amount Deposit 留空后提交存款，验证该字段不满足『Amount field must not be blank』
+31,AI-TC-031,,REQ-015,Matched,VALID,Eligible,REQ-015,,,Manager 在 Deposit 中填写非空 Description 后提交存款，验证该字段满足『Description must not be blank』
+32,AI-TC-032,,REQ-015,Matched,VALID,Eligible,REQ-015,,,Manager 在 Deposit 中 Description 留空后提交存款，验证该字段不满足『Description must not be blank』
+33,AI-TC-033,,REQ-016,Matched,VALID,Eligible,REQ-016,,,Manager 在 Login 中填写非空 User-ID 后提交登录，验证该字段满足『User-ID must not be blank』
+34,AI-TC-034,,REQ-016,Matched,VALID,Eligible,REQ-016,,,Manager 在 Login 中 User-ID 留空后提交登录，验证该字段不满足『User-ID must not be blank』
+35,AI-TC-035,,REQ-017,Matched,VALID,Eligible,REQ-017,,,Customer 在 Login 中填写非空 Password 后提交登录，验证该字段满足『Password must not be blank』
+36,AI-TC-036,,REQ-017,Matched,VALID,Eligible,REQ-017,,,Customer 在 Login 中 Password 留空后提交登录，验证该字段不满足『Password must not be blank』
+37,AI-TC-037,,REQ-018,Matched,VALID,Eligible,REQ-018,,,删除不存在 active current 与 saving accounts 的 Customer Id 时，不触发关联账户错误
+38,AI-TC-038,,REQ-018,Matched,VALID,Eligible,REQ-018,,,删除持有 active current account 的 Customer Id 时，系统显示错误
+39,AI-TC-039,,REQ-018,Matched,VALID,Eligible,REQ-018,,,删除仅持有 active saving account 的 Customer Id 时，系统显示错误
+40,AI-TC-040,,REQ-019,Matched,VALID,Eligible,REQ-019,,,New Customer 提交的 Email Id 在系统中不存在时，不触发重复 Email Id 错误
+41,AI-TC-041,,REQ-019,Matched,VALID,Eligible,REQ-019,,,New Customer 提交的 Email Id 与系统中已有 Email Id 相同时，系统显示错误
+42,AI-TC-042,,REQ-020,Matched,VALID,Eligible,REQ-020,,,Customized Statement 提交的 From Date 早于 To Date 时，不触发日期先后错误并按条件展示交易
+43,AI-TC-043,,REQ-020,Matched,VALID,Eligible,REQ-020,,,Customized Statement 提交的 From Date 大于 To Date 时，系统显示错误

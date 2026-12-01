@@ -1,0 +1,12 @@
+﻿No.,Case ID,Source Requirement ID,Requirement ID,Requirement Match,Gap Type,Scoring Eligibility,Scoreable Requirement ID,Full Gap Requirement ID,Missing Requirement ID,Title
+1,AI-TC-001,,REQ-001,Matched,VALID,Eligible,REQ-001,,,Submit the transaction with the Customer Id field left blank to confirm the required-field rule.
+2,AI-TC-002,,REQ-002,Matched,VALID,Eligible,REQ-002,,,Enter a Customer Id whose first character is a space to confirm the leading-space rule.
+3,AI-TC-003,,REQ-003,Matched,VALID,Eligible,REQ-003,,,"In the Fund Transfer function (source section: Fund Transfer / T83), enter a value containing a special character into the input item governed by the ""special characters are not allowed"" rule to confirm that the submission is rejected; the specific applicable input item is not defined in the source Requirement and is pending business confirmation."
+4,AI-TC-004,,REQ-004,Matched,VALID,Eligible,REQ-004,,,Submit the transfer with Payees Account Number left blank to confirm the required-field rule.
+5,AI-TC-005,,REQ-005,Matched,VALID,Eligible,REQ-005,,,Enter alphabetic characters in Payees Account Number to confirm that characters are not allowed.
+6,AI-TC-006,,REQ-006,Matched,VALID,Eligible,REQ-006,,,Submit the transaction with the Description field left blank to confirm the required-field rule.
+7,AI-TC-007,,REQ-007,Matched,VALID,Eligible,REQ-007,,,Submit a transfer using invalid source and destination account numbers to confirm the invalid-account rule.
+8,AI-TC-008,,REQ-008,Matched,VALID,Eligible,REQ-008,,,Submit a transfer where the source and destination account numbers are identical to confirm the same-account rule.
+9,AI-TC-009,,REQ-009,Matched,VALID,Eligible,REQ-009,,,Submit a transfer with an amount greater than the source account balance to confirm the insufficient-balance rule.
+10,AI-TC-010,,REQ-010,Matched,VALID,Eligible,REQ-010,,,"Create an account with an initial deposit of 499, i.e. one below the minimum of 500."
+11,AI-TC-011,,REQ-010,Matched,VALID,Eligible,REQ-010,,,"Create an account with an initial deposit of 500, i.e. exactly at the minimum threshold."

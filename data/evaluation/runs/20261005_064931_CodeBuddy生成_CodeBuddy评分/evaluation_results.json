@@ -1,0 +1,2541 @@
+[
+  {
+    "case_id": "AI-TC-001",
+    "requirement_ids": [
+      "REQ-001"
+    ],
+    "requirement_match": "matched",
+    "total_score": 85.0,
+    "max_score": 100.0,
+    "percentage": 85.0,
+    "dimensions": [
+      {
+        "name": "Requirement Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "场景与 REQ-001 normal_scenarios『Manager 填写了 Customer Id 后提交，字段非空』及 acceptance_criteria『提交时 Customer Id 字段有值，满足必填规则』逐条对应，测试数据给出具体值 1001，正向覆盖到位；空值异常场景由兄弟用例承担，按评分规则不扣分。扣分项：预期结果仅以『不出现因 Customer Id 为空导致的校验不通过』作反向断言，未确认提交后被系统接受的可观测结果。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "4 步顺序清晰（进入功能→输入 1001→填写其余字段→Submit），与 REQ-001 business_process 的字段与提交路径一致，可执行。扣分项：步骤 3 内嵌大段『Initial deposit 取值范围待业务确认』说明，属元信息而非操作动作，削弱步骤的纯执行性。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "预期结果复述『提交时 Customer Id 字段有值』并直接对应『Customer ID is required』规则，与步骤输入一致。扣分项：缺少可观测判定点（未说明以何种页面表现认定必填校验通过），且以否定式表述为主，判定口径偏软。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 12.0,
+        "max_score": 15.0,
+        "reason": "前置条件覆盖 Manager 角色、Chrome 27 及以上、既有客户，Test Data 为结构化字段值，完整度高。扣分项：将 REQ-001『Manager 可为既有客户新增账户』改写为『New Account 仅可为既有客户新增账户』，把许可性表述绝对化为排他限制；Account Type/Initial deposit 取值在需求中未定义。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Requirement ID 明确标注 REQ-001，场景与预期结果均引用需求原文规则『Customer ID is required』，可清晰回溯至 New Account / 原编号 T1。缺 source_section 级引用，故不给满分。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 8.0,
+        "max_score": 10.0,
+        "reason": "角色、功能、字段、Test Type（Positive）、Priority 彼此一致，表述专业。扣分项：步骤 3 的括号说明使步骤文本冗长；前置条件中『仅可为既有客户』与需求措辞不一致，存在轻微口径差异。"
+      }
+    ],
+    "strengths": [
+      "正向场景与 REQ-001 normal_scenarios 精确对应，测试数据给出具体 Customer Id=1001",
+      "步骤 3 主动标注 Initial deposit 取值范围未定义、仅作填表项，未把待确认内容写成确定业务规则",
+      "前置条件覆盖 Manager 角色、既有客户、Chrome 27 及以上，与 REQ-001 前置条件一致"
+    ],
+    "weaknesses": [
+      "前置条件把『Manager 可为既有客户新增账户』改写为『仅可为既有客户新增账户』，将许可性表述绝对化",
+      "预期结果缺少可观测判定点，仅以否定式表述『不出现因 Customer Id 为空导致的校验不通过』",
+      "步骤 3 内嵌大段需求缺口说明，削弱步骤的可执行性"
+    ],
+    "recommendations": [
+      "将前置条件改回『Manager 可为既有客户新增账户』，如需排他性限制请业务确认后再写入",
+      "预期结果补充可观测判定说明，例如『以提交未被 Customer Id 必填校验阻断为准』，并将开户成功后的页面表现列为待业务确认",
+      "把 Initial deposit / Account Type 的说明移至备注或前置条件，步骤 3 仅保留『填写 Account Type 与 Initial deposit』"
+    ],
+    "gap_type": "PARTIAL",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-002",
+    "requirement_ids": [
+      "REQ-001"
+    ],
+    "requirement_match": "matched",
+    "total_score": 87.0,
+    "max_score": 100.0,
+    "percentage": 87.0,
+    "dimensions": [
+      {
+        "name": "Requirement Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "场景与 REQ-001 exception_scenarios『未填写 Customer Id 即提交，字段为空』及 acceptance_criteria『提交时字段为空，不满足必填规则』完全对应，Negative 类型正确。扣分项：仅断言『校验不通过』这一规则结果，未说明该异常场景在页面上的可观测最终状态。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "步骤明确『保持 Customer Id 字段为空（不输入任何内容）→填写其余字段→Submit』，与 REQ-001 business_process 的 Submit 提交路径一致，顺序清晰可执行。扣分项：未说明页面是否存在默认值需先清空；步骤 3 未标注 Account Type/Initial deposit 为需求未定义的填充项。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "预期结果明确『Customer Id 必填校验不通过』，并显式声明提示形式与文案源需求未定义、不作 UI 断言，未编造未定义事实，处理得当。扣分项：未给出如何观测『校验不通过』的可观测信号，判定标准仍偏抽象。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "Test Data 以显式空字符串表达空值，Account Type=Savings、Initial deposit=1000 为需求载明的页面字段，前置条件含角色与浏览器版本，整体清晰。扣分项：未说明其余字段取值来源，也未声明字段初始状态（是否本来为空）。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Requirement ID 标注 REQ-001，场景与预期结果均回指『Customer ID is required』规则的违反情形，可清晰追溯。缺 source_section（原编号 T1）级引用，不给满分。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "场景、步骤、测试数据（空值）与 Negative 类型完全一致，无自相矛盾；预期结果对需求未定义项的处理表述严谨。仅『填写 Account Type 与 Initial deposit』与预期结果的隔离关系未明写，存在轻微理解成本。"
+      }
+    ],
+    "strengths": [
+      "Test Data 以显式空字符串表达空值，异常场景输入无歧义",
+      "步骤 2 明确『不输入任何内容』，避免与输入空格混淆",
+      "预期结果显式声明提示形式与文案源需求未定义，不以编造的 UI 文案作断言"
+    ],
+    "weaknesses": [
+      "未提供观测『校验不通过』的可执行判定点",
+      "步骤 3 填写 Account Type 与 Initial deposit 未标注其为需求未定义的填充项",
+      "未说明 Customer Id 字段初始状态及是否存在默认值需清空"
+    ],
+    "recommendations": [
+      "在预期结果中补充可观测判定，例如『提交被阻断、未进入开户结果，判定以 Customer Id 必填校验不通过为准』",
+      "步骤 3 增加『Account Type、Initial deposit 需求未定义取值范围，仅作完成提交用』的说明",
+      "前置条件补充『New Account 表单各字段初始为空』，避免默认值干扰空值场景"
+    ],
+    "gap_type": "PARTIAL",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-003",
+    "requirement_ids": [
+      "REQ-002"
+    ],
+    "requirement_match": "matched",
+    "total_score": 85.0,
+    "max_score": 100.0,
+    "percentage": 85.0,
+    "dimensions": [
+      {
+        "name": "Requirement Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "场景对应 REQ-002 normal_scenarios『输入的 Customer Id 不含特殊字符』与 acceptance_criteria 第一点，输入 1001 为纯数字，正面覆盖准确。扣分项：预期结果只断言『特殊字符校验通过』，未说明提交后是否还会触发需求未涵盖的其他阻断。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "步骤顺序清晰（进入功能→输入仅含数字的 1001→填写其余字段→Submit），步骤中说明『不含任何特殊字符』，输入意图明确。扣分项：步骤 3 的 Account Type/Initial deposit 填写动作未在 REQ-002 business_process 中出现，且未标注为填充项。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "预期结果直接引用 REQ-002 规则『Special character are not allowed』并给出『校验通过』结论，与步骤输入一致。扣分项：无可观测判定点，未说明以何种页面表现认定特殊字符校验通过。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 12.0,
+        "max_score": 15.0,
+        "reason": "Test Data 结构化、取值具体（1001 / Savings / 1000），前置条件含 Manager 角色与 Chrome 27 及以上。扣分项：REQ-002 未定义 Account Type、Initial deposit 字段，其取值无需求来源且未标注为填充项；『测试所用 Customer Id 对应系统中既有客户』为 REQ-002 前置条件之外的用例自补前提。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Requirement ID 明确为 REQ-002，场景与预期结果均回指『Special character are not allowed』规则，可追溯至 New Account / 原编号 T2。缺 source_section 级引用，不给满分。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 8.0,
+        "max_score": 10.0,
+        "reason": "角色、功能、字段、Test Type（Positive）一致，表述清晰。扣分项：补充的『既有客户』前提与 REQ-002 前置条件不一致且未标注来源；Account Type/Initial deposit 与本用例断言的隔离关系未说明。"
+      }
+    ],
+    "strengths": [
+      "输入值 1001 为纯数字，明确命中『不含特殊字符』的正向场景",
+      "步骤 2 显式说明『不含任何特殊字符』，输入意图与规则边界清晰",
+      "预期结果直接引用 REQ-002 原始规则文案，规则归属明确"
+    ],
+    "weaknesses": [
+      "Account Type=Savings、Initial deposit=1000 在 REQ-002 中未定义且未标注为填充项",
+      "『测试所用 Customer Id 对应系统中既有客户』系用例自补前提，REQ-002 前置条件未载明",
+      "预期结果缺少可观测判定点"
+    ],
+    "recommendations": [
+      "将 Account Type、Initial deposit 标注为『需求未定义，仅用于完成表单提交，不作为本用例预期结果』",
+      "既有客户前提请业务确认后写入前置条件，或删除以避免引入需求外假设",
+      "预期结果补充判定口径，例如『提交未被特殊字符校验阻断即为通过』"
+    ],
+    "gap_type": "PARTIAL",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-004",
+    "requirement_ids": [
+      "REQ-002"
+    ],
+    "requirement_match": "matched",
+    "total_score": 85.0,
+    "max_score": 100.0,
+    "percentage": 85.0,
+    "dimensions": [
+      {
+        "name": "Requirement Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "场景对应 REQ-002 exception_scenarios『输入的 Customer Id 含有特殊字符』与 acceptance_criteria 第二点，测试数据 10@1 明确包含非字母数字字符 @，异常覆盖准确。扣分项：未说明 @ 的选取依据，特殊字符类别覆盖单一（按评分规则不强制覆盖兄弟场景，故仅轻微扣分）。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "步骤清晰可执行（输入 10@1→填写其余字段→Submit），与 REQ-002『输入包含特殊字符的值→提交后执行校验』流程一致。扣分项：步骤 3 的 Account Type/Initial deposit 未标注为填充项；未说明是否需确保 @ 未被前端过滤或自动纠正。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "预期结果明确『含特殊字符 @，不满足规则，特殊字符校验不通过』，并声明具体提示形式与文案文档未定义、以校验不通过为准，未编造文案。扣分项：无可观测判定点来确认校验不通过确实发生。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 12.0,
+        "max_score": 15.0,
+        "reason": "Test Data 明确给出含 @ 的输入值，异常数据表达清晰；前置条件含角色与浏览器版本。扣分项：Account Type/Initial deposit 未在 REQ-002 中定义且未标注来源；未说明 10@1 是否会被系统自动裁剪或转换。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Requirement ID 为 REQ-002，场景与预期结果均回指『Special character are not allowed』规则的违反情形，可追溯至 New Account / 原编号 T2。缺 source_section 级引用，不给满分。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 8.0,
+        "max_score": 10.0,
+        "reason": "场景、数据（10@1）、Test Type（Negative）与预期结果逻辑一致，表述专业。扣分项：未说明 10@1 中数字部分的作用（是否与 1001 形成变量隔离），也未声明其余字段与本断言无关。"
+      }
+    ],
+    "strengths": [
+      "测试数据 10@1 明确包含非字母数字特殊字符 @，直接命中异常场景",
+      "Test Type 为 Negative，与『不满足不允许特殊字符规则』一致",
+      "预期结果声明提示形式与文案文档未定义，仅以校验不通过为准，未编造 UI 文案"
+    ],
+    "weaknesses": [
+      "未说明 @ 的取值依据与代表性，特殊字符类别覆盖单一",
+      "Account Type/Initial deposit 在 REQ-002 中未定义且未标注为填充项",
+      "预期结果缺少可观测判定点"
+    ],
+    "recommendations": [
+      "补充特殊字符取值依据（如『@ 为典型非字母数字字符』），或说明后续可扩展字符类别",
+      "将 Account Type、Initial deposit 标注为仅为完成提交的填充项",
+      "增加可观测判定说明，如『提交被阻断或未进入开户成功状态即为校验不通过』"
+    ],
+    "gap_type": "PARTIAL",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-005",
+    "requirement_ids": [
+      "REQ-003"
+    ],
+    "requirement_match": "matched",
+    "total_score": 85.0,
+    "max_score": 100.0,
+    "percentage": 85.0,
+    "dimensions": [
+      {
+        "name": "Requirement Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "场景对应 REQ-003 normal_scenarios『输入的 Customer Id 不含字母字符』与 acceptance_criteria 第一点，输入 2002 为纯数字，正面覆盖准确。扣分项：预期结果仅断言『字符校验通过』，未说明与需求未涵盖的其余字段校验的关系。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "步骤顺序清晰，步骤 2 明确『仅含数字的 2002（不含任何字母字符）』，与 REQ-003 的字符校验对象对应。扣分项：步骤 3 的 Account Type/Initial deposit 未在 REQ-003 business_process 中出现且未标注为填充项。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "预期结果引用 REQ-003 规则『Characters are not allowed』并给出『字符校验通过』，与输入一致。扣分项：无可观测判定点；未说明正向通过是否以『未出现字符校验不通过』为准。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 12.0,
+        "max_score": 15.0,
+        "reason": "Test Data 具体（2002 / Current / 1000），前置条件含 Manager 角色与 Chrome 27 及以上。扣分项：REQ-003 未定义 Account Type=Current、Initial deposit=1000 的取值来源且未标注；『既有客户』为 REQ-003 前置条件之外的自补前提。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Requirement ID 明确为 REQ-003，预期结果回指『Characters are not allowed』规则，可追溯至 New Account / 原编号 T3。缺 source_section 级引用，不给满分。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 8.0,
+        "max_score": 10.0,
+        "reason": "角色、功能、Test Type（Positive）与预期结果一致。扣分项：本用例与特殊字符正向用例在结构与断言上高度相似，未说明本条针对『字母字符』而非『特殊字符』，存在与相邻规则混淆的理解风险。"
+      }
+    ],
+    "strengths": [
+      "输入 2002 为纯数字，准确命中『不含字母字符』的正向场景",
+      "步骤 2 明确标注『不含任何字母字符』，输入与规则边界对应清晰",
+      "预期结果直接引用 REQ-003 规则原文，规则归属明确"
+    ],
+    "weaknesses": [
+      "Account Type=Current、Initial deposit=1000 在 REQ-003 中未定义且未标注为填充项",
+      "『既有客户』前提系用例自补，REQ-003 前置条件未载明",
+      "预期结果缺少可观测判定点，且与相邻正向用例的断言区分度不足"
+    ],
+    "recommendations": [
+      "将 Account Type、Initial deposit 标注为『需求未定义，仅作填表项，不作为预期结果』",
+      "在场景或备注中强调『本条验证字母字符（Characters），与特殊字符（Special characters）规则相互独立』",
+      "预期结果补充判定口径，如『提交未被字符校验阻断即为通过』"
+    ],
+    "gap_type": "PARTIAL",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-006",
+    "requirement_ids": [
+      "REQ-003"
+    ],
+    "requirement_match": "matched",
+    "total_score": 85.0,
+    "max_score": 100.0,
+    "percentage": 85.0,
+    "dimensions": [
+      {
+        "name": "Requirement Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "场景对应 REQ-003 exception_scenarios『输入的 Customer Id 含有字母字符』与 acceptance_criteria 第二点，输入 2002abc 含英文字母，异常覆盖准确。扣分项：未说明字母部分与其他校验规则的隔离关系。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "步骤清晰可执行（输入 2002abc→填写其余字段→Submit），与 REQ-003 的提交校验流程一致。扣分项：步骤 3 的 Account Type/Initial deposit 未标注为填充项；未说明提交前字段内容确为 2002abc（未被自动转换）。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "预期结果明确『含字母字符 abc，不满足规则，字符校验不通过』，并声明提示形式与文案未定义、以校验不通过为准，未编造文案。扣分项：无可观测判定点确认校验确实未通过。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 12.0,
+        "max_score": 15.0,
+        "reason": "Test Data 明确给出含字母的输入值 2002abc；前置条件含角色与浏览器版本。扣分项：Account Type/Initial deposit 未在 REQ-003 中定义且未标注来源；未说明 2002abc 与既有客户编号体系的关系。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Requirement ID 为 REQ-003，场景与预期结果均回指『Characters are not allowed』规则的违反情形，可追溯至 New Account / 原编号 T3。缺 source_section 级引用，不给满分。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 8.0,
+        "max_score": 10.0,
+        "reason": "场景、数据、Test Type（Negative）与预期结果一致。扣分项：输入值为数字+字母混合，未说明字母是唯一变量（与 2002 形成对照），也未声明其余填写字段与断言无关，隔离关系表达不足。"
+      }
+    ],
+    "strengths": [
+      "测试数据 2002abc 明确包含英文字母，直接命中『含字母字符』异常场景",
+      "Test Type 为 Negative，与『不满足不允许字符规则』一致",
+      "预期结果声明提示形式与文案未定义，仅以字符校验不通过为准"
+    ],
+    "weaknesses": [
+      "数字+字母混合输入未说明字母为唯一触发变量，变量隔离关系未表达",
+      "Account Type/Initial deposit 在 REQ-003 中未定义且未标注为填充项",
+      "预期结果缺少可观测判定点"
+    ],
+    "recommendations": [
+      "说明 2002abc 中仅字母部分为触发点，数字部分与正向用例保持一致以隔离变量",
+      "将 Account Type、Initial deposit 标注为仅为完成提交的填充项",
+      "增加可观测判定说明，如『提交被阻断或未进入开户成功状态即为校验不通过』"
+    ],
+    "gap_type": "PARTIAL",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-007",
+    "requirement_ids": [
+      "REQ-004"
+    ],
+    "requirement_match": "matched",
+    "total_score": 85.0,
+    "max_score": 100.0,
+    "percentage": 85.0,
+    "dimensions": [
+      {
+        "name": "Requirement Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "场景对应 REQ-004 normal_scenarios『首字符不是空格』与 acceptance_criteria 第一点，输入 3003 首字符为数字，正面覆盖准确。扣分项：预期结果仅断言首字符空格校验通过，未说明与本用例场景的边界（按评分规则，中间/末尾空格的待确认项不作为强制断言，故仅轻微扣分）。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "步骤清晰，步骤 2 明确『输入 3003，首字符为数字 3 而非空格』，与 REQ-004 首字符校验对象对应。扣分项：步骤 3 的 Account Type/Initial deposit 未在 REQ-004 business_process 中出现且未标注为填充项。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "预期结果引用 REQ-004 规则『First character cannot have space』并给出『首字符空格校验通过』，与步骤输入一致。扣分项：无可观测判定点；未说明正向通过的具体判定依据。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 12.0,
+        "max_score": 15.0,
+        "reason": "Test Data 明确（3003 / Savings / 1000），前置条件含 Manager 角色与 Chrome 27 及以上。扣分项：Account Type、Initial deposit 未在 REQ-004 中定义且未标注来源；『既有客户』为 REQ-004 前置条件之外的自补前提。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Requirement ID 明确为 REQ-004，预期结果回指『First character cannot have space』规则，可追溯至 New Account / 原编号 T3.1。缺 source_section 级引用，不给满分。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 8.0,
+        "max_score": 10.0,
+        "reason": "角色、功能、Test Type（Positive）、数据与预期结果一致，表述清晰。扣分项：未说明本用例不覆盖中间/末尾空格场景，也未标注其余字段与断言无关，边界范围略显含糊。"
+      }
+    ],
+    "strengths": [
+      "输入 3003 首字符为数字，准确命中『首字符不是空格』的正向场景",
+      "步骤 2 明确点出『首字符为数字 3 而非空格』，校验对象清晰",
+      "预期结果直接引用 REQ-004 规则原文"
+    ],
+    "weaknesses": [
+      "Account Type/Initial deposit 在 REQ-004 中未定义且未标注为填充项",
+      "『既有客户』前提系用例自补，REQ-004 前置条件未载明",
+      "预期结果缺少可观测判定点，且未声明本用例不涉及中间/末尾空格"
+    ],
+    "recommendations": [
+      "将 Account Type、Initial deposit 标注为『需求未定义，仅作填表项』",
+      "在备注中声明『中间或末尾空格是否允许为待业务确认项，不在本用例断言范围』",
+      "预期结果补充判定口径，如『提交未被首字符空格校验阻断即为通过』"
+    ],
+    "gap_type": "PARTIAL",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-008",
+    "requirement_ids": [
+      "REQ-004"
+    ],
+    "requirement_match": "matched",
+    "total_score": 84.0,
+    "max_score": 100.0,
+    "percentage": 84.0,
+    "dimensions": [
+      {
+        "name": "Requirement Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "场景对应 REQ-004 exception_scenarios『首字符为空格』与 acceptance_criteria 第二点，测试数据『 3003』首字符为空格，异常覆盖准确。扣分项：未确认空格在提交前被实际保留，若被自动裁剪则该场景实际未被执行（属用例自身可执行性缺口，非需求缺口）。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "步骤 2 明确『第一个字符位置输入一个空格，其后输入 3003』，与 REQ-004 business_process 一致，顺序清晰。扣分项较多：缺少提交前确认空格仍存在的验证动作；步骤 3 的 Account Type/Initial deposit 未标注为填充项；未说明输入方式以避免空格被自动去除。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "预期结果明确『首字符为空格，不满足规则，首字符空格校验不通过』，并声明提示形式与文案文档未定义、以校验不通过为准，未编造文案。扣分项：无可观测判定点；若空格被裁剪则预期结果将与实际输入不一致。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 12.0,
+        "max_score": 15.0,
+        "reason": "Test Data 以『 3003』显式表达前导空格，异常数据表达清晰；前置条件含角色与浏览器版本。扣分项：Account Type/Initial deposit 未在 REQ-004 中定义且未标注来源；未说明字段是否会保留前导空格。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Requirement ID 为 REQ-004，场景与预期结果均回指『First character cannot have space』规则的违反情形，可追溯至 New Account / 原编号 T3.1。缺 source_section 级引用，不给满分。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 8.0,
+        "max_score": 10.0,
+        "reason": "场景、数据、Test Type（Negative）与预期结果逻辑一致。扣分项：JSON 数据中『 3003』的前导空格在人工阅读与复制时易被忽略，用例未显式提示（如『首字符为半角空格』），存在歧义风险。"
+      }
+    ],
+    "strengths": [
+      "测试数据首字符为空格，直接命中『首字符不能为空格』异常场景",
+      "步骤 2 明确描述『第一个字符位置输入一个空格，其后输入 3003』，操作路径清晰",
+      "预期结果声明提示形式与文案文档未定义，仅以校验不通过为准"
+    ],
+    "weaknesses": [
+      "未说明/验证提交前前导空格是否仍被字段保留，存在用例实际偏离场景的风险",
+      "Account Type/Initial deposit 在 REQ-004 中未定义且未标注为填充项",
+      "测试数据中的前导空格未作显式标注（如半角空格说明），易在复制时丢失"
+    ],
+    "recommendations": [
+      "在步骤中增加『提交前确认 Customer Id 字段首字符仍为空格（建议以粘贴方式输入）』的校验动作",
+      "Test Data 中显式注明『首字符为一个半角空格』，避免数据被误读",
+      "将 Account Type、Initial deposit 标注为仅为完成提交的填充项"
+    ],
+    "gap_type": "PARTIAL",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-009",
+    "requirement_ids": [
+      "REQ-005"
+    ],
+    "requirement_match": "matched",
+    "total_score": 87.0,
+    "max_score": 100.0,
+    "percentage": 87.0,
+    "dimensions": [
+      {
+        "name": "Requirement Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "场景对应 REQ-005 normal_scenarios『填写了 Payers account no 后提交，该字段非空』与 acceptance_criteria 第一点，Payers account no=100001 非空，Manager 角色属 REQ-005 user_roles，正向覆盖准确；Customer 角色由兄弟用例覆盖，按评分规则不扣分。扣分项：预期结果只断言非空校验通过，未确认提交后的后续状态。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "步骤顺序清晰（进入 Fund Transfer→输入 100001→填写 Payees/Amount→Submit），字段均取自 REQ-005 business_process 载明的页面字段（Payers account no、Payees account no、Amount、Submit），可执行。扣分项：未说明 Payees account no 与 Amount 的取值依据，也未标注其为完成提交所需的填充项。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "预期结果明确『提交时 Payers account no 字段有值，满足非空规则，非空校验通过』，与步骤输入一致，并直接引用需求规则文案。扣分项：无可观测判定点；未说明非空校验通过后转账是否被受理（需求未定义，但用例亦未标注为待确认）。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "前置条件完整覆盖 Manager 角色、发起转账权限（Manager 可从任意源账户转出）、Chrome 27 及以上，与 REQ-005 preconditions 一致；Test Data 三个字段取值明确。扣分项：100001/100002/100 的账号有效性与金额规则未在 REQ-005 中定义，未标注为填充项。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Requirement ID 明确为 REQ-005，场景与预期结果回指『Payers Account Number must not be blank』规则，可追溯至 Fund Transfer / 原编号 T82。缺 source_section 级引用，不给满分。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "角色、功能、字段、Test Type（Positive）、Priority 与预期结果一致，表述专业。扣分项：未在用例内注明本条仅覆盖 Manager 角色，读者可能误认为规则仅适用于 Manager。"
+      }
+    ],
+    "strengths": [
+      "前置条件完整覆盖 REQ-005 的 Manager 角色、转账权限与浏览器版本要求",
+      "Payers account no=100001 明确非空，Payees/Amount 均取自需求载明的页面字段",
+      "预期结果直接引用『Payers Account Number must not be blank』规则，追溯性清晰"
+    ],
+    "weaknesses": [
+      "Payees account no=100002、Amount=100 的取值依据未在需求中定义且未标注为填充项",
+      "预期结果缺少可观测判定点，未说明提交后是否进入转账结果",
+      "未注明本条仅覆盖 Manager 角色，角色覆盖边界未在用例内声明"
+    ],
+    "recommendations": [
+      "将 Payees account no、Amount 标注为『需求未定义取值范围/有效性规则，仅用于完成提交，不作为本用例断言』",
+      "预期结果补充判定口径，如『提交未被 Payers account no 为空的校验阻断即为通过』，并将转账受理结果列为待业务确认",
+      "在场景或备注中注明『本条覆盖 Manager 角色；Customer 角色见其他用例』"
+    ],
+    "gap_type": "PARTIAL",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-010",
+    "requirement_ids": [
+      "REQ-005"
+    ],
+    "requirement_match": "matched",
+    "total_score": 84.0,
+    "max_score": 100.0,
+    "percentage": 84.0,
+    "dimensions": [
+      {
+        "name": "Requirement Coverage",
+        "score": 22.0,
+        "max_score": 25.0,
+        "reason": "场景对应 REQ-005 exception_scenarios『未填写 Payers account no 即提交，该字段为空』与 acceptance_criteria 第二点，Customer 角色属 REQ-005 user_roles 载明角色，异常覆盖到位。扣分项：预期结果引用需求中关于『账号无效时系统显示错误』的表述支撑空值场景的系统反馈，将针对无效账号的说明延伸到『为空』情形，属把未明确事项作确定化引用。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "步骤清晰可执行（进入 Fund Transfer→保持 Payers account no 为空→填写 Payees/Amount→Submit），字段均取自 REQ-005 载明的页面字段，步骤 2『不输入任何内容』表达明确。扣分项：未说明字段初始状态是否为空；未标注 Payees/Amount 为填充项。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 15.0,
+        "max_score": 20.0,
+        "reason": "预期结果前半段『字段为空，不满足非空规则，非空校验不通过』与 REQ-005 一致；后半段引用『文档载明账号无效时系统显示错误』作为空值反馈依据，混用了『账号无效』与『账号为空』两种不同情形（需求中该表述仅针对无效账号），存在确定化风险，且仍无可观测判定点。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "Test Data 以显式空字符串表达空值，前置条件覆盖 Customer 角色、转账权限（Customer 仅可从本人账户转出）、浏览器版本，与 REQ-005 一致。扣分项：Payees account no=100002、Amount=100 取值未在需求中定义且未标注来源。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Requirement ID 明确为 REQ-005，场景回指『Payers Account Number must not be blank』的违反情形，可追溯至 Fund Transfer / 原编号 T82。缺 source_section 级引用，且引用了需求中非本场景的规则说明，不给满分。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 8.0,
+        "max_score": 10.0,
+        "reason": "角色（Customer）、数据（空值）、Test Type（Negative）与场景一致。扣分项：『账号无效时系统显示错误』与『字段为空』的混用造成规则归属不清；未注明本条覆盖 Customer 角色，读者难以判断角色覆盖边界。"
+      }
+    ],
+    "strengths": [
+      "Payers account no 以显式空字符串表达空值，异常输入无歧义",
+      "步骤 2 明确『不输入任何内容』，与输入空格或非法值区隔",
+      "Customer 角色属 REQ-005 载明适用角色，前置条件中的『仅可从本人账户转出』与需求一致"
+    ],
+    "weaknesses": [
+      "预期结果引用『账号无效时系统显示错误』支撑空值场景，混用『无效账号』与『空账号』两种情形",
+      "Payees account no、Amount 取值未在需求中定义且未标注为填充项",
+      "未说明字段初始状态，且用例未注明本条仅覆盖 Customer 角色"
+    ],
+    "recommendations": [
+      "将预期结果中的『文档载明账号无效时系统显示错误』删除或改为『空值提示形式与文案需求未定义，判定以 Payers account no 非空校验不通过为准』",
+      "将 Payees account no、Amount 标注为仅用于完成提交的填充项，取值规则待业务确认",
+      "在场景或备注中注明『本条覆盖 Customer 角色；Manager 角色见其他用例』，并补充字段初始为空的前置说明"
+    ],
+    "gap_type": "PARTIAL",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-011",
+    "requirement_ids": [
+      "REQ-006"
+    ],
+    "requirement_match": "matched",
+    "total_score": 81.0,
+    "max_score": 100.0,
+    "percentage": 81.0,
+    "dimensions": [
+      {
+        "name": "Requirement Coverage",
+        "score": 21.0,
+        "max_score": 25.0,
+        "reason": "对应该 REQ-006 的 normal scenario（账号字段值不含特殊字符，满足 Special characters are not allowed）与第一条 acceptance criterion；需求未标明确切字段，选取 Payers account no 属合理。扣分：仅验证 Payers 一个字段，且断言停留在规则层面，未给出可观察的通过判据。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 15.0,
+        "max_score": 20.0,
+        "reason": "步骤顺序正确并与 REQ-006 business_process（进入 Fund Transfer、输入账号、Submit）一致；但第 3 步仅写“填写 Payees account no 与 Amount”而未给出具体数值，且缺少提交后的检查/观察步骤。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 15.0,
+        "max_score": 20.0,
+        "reason": "与步骤及 acceptance criterion 语义一致，未把文档未定义的提示文案写死，符合缺口处理要求；但“特殊字符校验通过”只是规则的复述，缺少可观测的通过证据，可判定性偏弱。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 12.0,
+        "max_score": 15.0,
+        "reason": "已写明角色范围、Chrome 27 及以上、账号字段可输入，Test Data 给出 Payers=100001、Payees=100002、Amount=100；不足是未在测试数据或步骤中选定本次实际使用的角色。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Requirement ID=REQ-006 明确标注，Scenario 直接引用“不允许特殊字符”规则，可清晰回溯到需求條目。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "字段命名与需求 business_process 一致，Test Type=Positive 与所选正常场景一致，全文无自相矛盾；仅期望表述略抽象。"
+      }
+    ],
+    "strengths": [
+      "场景精确对应 REQ-006 的 normal scenario 与第一项 acceptance criterion",
+      "未臆造提示形式与文案，尊重需求中“提示形式与文案文档未明确”的缺口",
+      "测试数据 100001 为纯数字，干净隔离了“不含特殊字符”这一变量"
+    ],
+    "weaknesses": [
+      "步骤 3 未给出 Payees account no 与 Amount 的具体输入值，执行时需回查 Test Data",
+      "缺少提交后的检查/观察步骤",
+      "Expected Result 仅为规则复述（“校验通过”），缺少可观测的通过证据",
+      "测试数据未指定本次执行所用角色"
+    ],
+    "recommendations": [
+      "将第 3 步改写为“在 Payees account no 输入 100002，在 Amount 输入 100”",
+      "增加第 5 步“点击 Submit 后，检查 Payers account no 字段的特殊字符校验结果与页面反馈”",
+      "在 Expected Result 中补充不依赖具体文案的观测点，例如“该字段未出现特殊字符校验失败反馈”",
+      "在 Test Data 中固定本次角色，便于执行留痕"
+    ],
+    "gap_type": "PARTIAL",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-012",
+    "requirement_ids": [
+      "REQ-006"
+    ],
+    "requirement_match": "matched",
+    "total_score": 84.0,
+    "max_score": 100.0,
+    "percentage": 84.0,
+    "dimensions": [
+      {
+        "name": "Requirement Coverage",
+        "score": 22.0,
+        "max_score": 25.0,
+        "reason": "覆盖 REQ-006 的 exception scenario（账号字段值含特殊字符，不满足规则）与第二条 acceptance criterion；测试数据 100@01 中的 @ 为非字母数字字符，是对该规则的有效反向触发。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 15.0,
+        "max_score": 20.0,
+        "reason": "步骤顺序清晰、触发条件明确（Payers 输入 100@01 后 Submit）；扣分点：第 3 步未给出 Payees account no 与 Amount 的具体数值，且缺少提交后的“检查校验结果”步骤。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "给出“校验不通过”的判定，并显式注明“具体提示形式与文案文档未定义，判定以校验不通过为准”，既处理了需求未决项又定义了判定口径，可判定性优于本批其余用例。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 12.0,
+        "max_score": 15.0,
+        "reason": "前置条件含角色范围、Chrome 27 及以上、字段可输入；Test Data 给出含 @ 的 Payers=100@01 及 Payees=100002、Amount=100；不足是未选定本次实际使用的角色。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Requirement ID=REQ-006 明确，Scenario 引用“不允许特殊字符规则被违反”，与需求 Rule 表述一致，追溯路径完整。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Test Type=Negative 与所选异常场景一致，期望中的缺口说明与需求“提示形式与文案未明确”不冲突，整体无内部矛盾。"
+      }
+    ],
+    "strengths": [
+      "异常数据与触发路径清晰（Payers=100@01 含 @）",
+      "期望结果显式说明“具体提示形式与文案文档未定义”，未把未决项写成确定规则",
+      "负面断言与 REQ-006 第二条 acceptance criterion 直接吻合"
+    ],
+    "weaknesses": [
+      "步骤 3 缺少 Payees account no 与 Amount 的具体输入值",
+      "缺少提交后的检查/观察步骤",
+      "测试数据未指定本次执行角色"
+    ],
+    "recommendations": [
+      "将第 3 步补充具体值（Payees=100002、Amount=100）",
+      "增加第 5 步“点击 Submit 后，检查 Payers account no 字段的特殊字符校验结果与页面反馈”",
+      "保留现有缺口说明，并补充不绑定文案的观测点，例如“该字段被标记为校验失败”（若业务可确认此表现）",
+      "在 Test Data 中写明本次角色"
+    ],
+    "gap_type": "PARTIAL",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-013",
+    "requirement_ids": [
+      "REQ-007"
+    ],
+    "requirement_match": "matched",
+    "total_score": 86.0,
+    "max_score": 100.0,
+    "percentage": 86.0,
+    "dimensions": [
+      {
+        "name": "Requirement Coverage",
+        "score": 21.0,
+        "max_score": 25.0,
+        "reason": "对应 REQ-007 的 normal scenario（账号字段值不含字母字符，满足 Characters are not allowed）与第一项 acceptance criterion，Payers=100234、Payees=100567 均为纯数字；扣分：同时对两个账号字段断言该规则，而需求未标明确切适用字段，属轻度假设。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "6 步脚本顺序清晰、每步给出具体输入值，含显式第 6 步“检查 Fund Transfer 账号字段的字符校验结果”，可执行性较好；扣分因第 6 步的检查对象写为“账号字段”，未指名具体字段。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "断言对象与步骤输入的两个纯数字值对应，“字符校验通过”符合 acceptance criterion 且未虚构提示文案；但“系统不因该规则拒绝此输入”超出需求 outputs（仅“校验通过或不通过的结果”）的既定表述，属自行推断。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "前置条件列出角色范围、Chrome 27 及以上、三个字段与 Submit/Reset 可用；Test Data 明确角色=Customer 并给出 Payers=100234、Payees=100567、Amount=500，完整性较好。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Requirement ID=REQ-007 明确，Scenario 直接引用「Characters are not allowed」规则原文，与需求 Rule 逐字对应，可清晰追溯。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Test Type=Positive 与正常场景一致，角色、字段名、金额在 Preconditions、Test Data、Steps 之间保持一致；仅期望中含一条未被证据支持的推断句。"
+      }
+    ],
+    "strengths": [
+      "包含显式的校验结果检查步骤",
+      "各步骤均给出具体输入值，执行时无需回查",
+      "Test Data 明确指定角色=Customer 并给出三个字段的具体值",
+      "期望断言未引入任何未定义的错误提示文案"
+    ],
+    "weaknesses": [
+      "Expected Result 中“系统不因该规则拒绝此输入”超出需求 outputs 的既定表述范围",
+      "同时对 Payers 与 Payees 断言字符规则，而需求未标明确切适用字段",
+      "检查步骤与期望中的“账号字段”指称较泛，判定位置不明确"
+    ],
+    "recommendations": [
+      "将“系统不因该规则拒绝此输入”替换为可直接观测的表述，例如“两个账号字段均未出现字符校验失败反馈”",
+      "将检查步骤与期望中的“账号字段”替换为具体字段名（Payers account no 与 Payees account no）",
+      "向业务确认本条字符规则是否同时适用于两个账号字段，确认结论回填到用例备注"
+    ],
+    "gap_type": "PARTIAL",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-014",
+    "requirement_ids": [
+      "REQ-007"
+    ],
+    "requirement_match": "matched",
+    "total_score": 88.0,
+    "max_score": 100.0,
+    "percentage": 88.0,
+    "dimensions": [
+      {
+        "name": "Requirement Coverage",
+        "score": 22.0,
+        "max_score": 25.0,
+        "reason": "覆盖 REQ-007 的 exception scenario 与第二项 acceptance criterion；Payers=ABC12345 明确含字母字符，是对 Characters are not allowed 的有效反向触发。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "6 步有序且每步给出具体值，含第 6 步“检查 Payers account no 字段的字符校验结果”，检查对象收敛到实际触发的字段，指向明确、可执行。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "断言与第 2 步的 ABC12345 严格对应，“该字段的字符校验不通过”符合 acceptance criterion，且未虚构文档未定义的提示文案；扣分在于缺少可观测的失败表现描述。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "前置条件含角色范围、浏览器版本、字段与按钮可用性；Test Data 指定角色=Customer，Payers=ABC12345 为唯一异常变量，其余字段取值齐全，变量隔离清晰。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Requirement ID=REQ-007 明确，Scenario 引用「Characters are not allowed」原文，可映射到需求的 Rule 与第二项 acceptance criterion。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Test Type=Negative 与异常场景一致，角色、字段命名、金额在全文一致，无内部矛盾。"
+      }
+    ],
+    "strengths": [
+      "异常数据单一变量清晰（仅 Payers 含字母）",
+      "检查步骤收敛到实际触发字段 Payers account no",
+      "Test Data 指定角色，期望结果避免虚构提示文案"
+    ],
+    "weaknesses": [
+      "期望结果只有规则级结论，未给出可观测的不通过信号",
+      "未记录“本规则适用字段文档未明确”这一待确认状态"
+    ],
+    "recommendations": [
+      "在 Expected Result 中补充不依赖文案的观测点，例如“Payers account no 字段被标记为字符校验失败”（该表现需业务确认后方可固化）",
+      "在用例备注中记录本规则适用字段尚待业务确认的事实，避免执行时口径不一",
+      "如需提高覆盖，可另立纯字母取值的等价异常用例"
+    ],
+    "gap_type": "PARTIAL",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-015",
+    "requirement_ids": [
+      "REQ-008"
+    ],
+    "requirement_match": "matched",
+    "total_score": 87.0,
+    "max_score": 100.0,
+    "percentage": 87.0,
+    "dimensions": [
+      {
+        "name": "Requirement Coverage",
+        "score": 22.0,
+        "max_score": 25.0,
+        "reason": "覆盖 REQ-008 的 normal scenario（填写 Payees account no 后提交，字段非空）与第一项 acceptance criterion，并精确对准该需求唯一已确认的输入/输出项 Payees account no。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "6 步有序可执行，每步给出具体值，含第 5 步 Submit 与第 6 步“检查 Payees account no 字段的非空校验结果”，与需求 business_process 的提交路径一致。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "断言与第 3 步输入值 200678 对应，“字段有值 → 满足 must not be blank → 非空校验通过”符合 acceptance criterion；但仅有规则级结论，缺少可观测的通过信号。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "前置条件完整（角色范围、Chrome 27 及以上、三字段与 Submit/Reset 可用）；Test Data 指定角色=Manager，Payees=200678 为有值，Payers=200345、Amount=100 齐全。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Requirement ID=REQ-008 明确，Scenario 与 Expected Result 均引用「Payees Account Number must not be blank」原文，追溯路径清晰。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Test Type=Positive 与正常场景一致，角色=Manager、字段名、金额在全文一致，无矛盾表述。"
+      }
+    ],
+    "strengths": [
+      "脚本 6 步且每步含具体值，含显式检查步骤",
+      "Test Data 明确指定角色=Manager",
+      "测试路径严格围绕需求唯一已确认的输入项 Payees account no"
+    ],
+    "weaknesses": [
+      "期望结果仅重复规则结论，缺少可观测的通过信号",
+      "未说明“空”的边界形态（如仅输入空格），该点在需求中亦未明确，用例也未作为待确认项记录"
+    ],
+    "recommendations": [
+      "补充可观测的通过判据，例如“提交后 Payees account no 未出现非空校验失败反馈”（不绑定具体文案）",
+      "将“仅空格是否视为 blank”登记为待业务确认项，确认后另立边界用例，不要在本用例中断言",
+      "若需覆盖 Reset 路径，应单独立用例，不与提交路径混写"
+    ],
+    "gap_type": "PARTIAL",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-016",
+    "requirement_ids": [
+      "REQ-008"
+    ],
+    "requirement_match": "matched",
+    "total_score": 88.0,
+    "max_score": 100.0,
+    "percentage": 88.0,
+    "dimensions": [
+      {
+        "name": "Requirement Coverage",
+        "score": 22.0,
+        "max_score": 25.0,
+        "reason": "覆盖 REQ-008 的 exception scenario（未填写 Payees account no 即提交）与第二项 acceptance criterion，直接针对该需求唯一的已确认业务规则。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "6 步有序，第 3 步“Payees account no 字段保持未填写（空值）”明确构造了负向条件，第 5 步 Submit、第 6 步检查该字段非空校验结果，触发与检查指向一致。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "“提交时字段为空 → 不满足 must not be blank → 非空校验不通过”与步骤及 acceptance criterion 一致；未编造 F5/F9 未定义的错误文案，缺口处理得当；扣分因未给出失败的可观测表现。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "前置条件完整；Test Data 中 Payees account no 显式为空字符串，与步骤 3 的“保持未填写”语义对应，角色=Manager 明确，其余字段值齐全。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Requirement ID=REQ-008 明确，Scenario 与 Expected Result 均引用 must not be blank 规则原文，可清晰映射需求 Rule。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Test Type=Negative 与异常场景一致；测试数据的空字符串表述与步骤中的“保持未填写”一致，全文无冲突。"
+      }
+    ],
+    "strengths": [
+      "负向条件构造清晰（明确 Payees 留空，并在数据中标为空字符串）",
+      "期望结果未把未定义的错误提示文案写成确定内容",
+      "包含显式的提交后检查步骤，检查字段与触发字段一致"
+    ],
+    "weaknesses": [
+      "期望结果未说明失败的可观测表现",
+      "未区分“未输入”与“仅输入空格”两种空值形态（需求亦未明确）"
+    ],
+    "recommendations": [
+      "补充不依赖文案的可观测判据，例如“提交后 Payees account no 字段被标记为非空校验失败”（表现需业务确认）",
+      "将“仅空格是否视为 blank”登记为待业务确认项，确认后另立边界用例",
+      "在执行结果记录中要求附页面留痕，便于未定义文案场景下的判定复核"
+    ],
+    "gap_type": "PARTIAL",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-017",
+    "requirement_ids": [
+      "REQ-009"
+    ],
+    "requirement_match": "matched",
+    "total_score": 85.0,
+    "max_score": 100.0,
+    "percentage": 85.0,
+    "dimensions": [
+      {
+        "name": "Requirement Coverage",
+        "score": 21.0,
+        "max_score": 25.0,
+        "reason": "对应 REQ-009 的 normal scenario（账号字段值不含特殊字符，满足规则）与第一项 acceptance criterion，纯数字 300456/300789 构造正确；扣分因同时对两个账号字段断言该规则，而需求未标明确切适用字段。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "6 步有序、每步含具体值，含第 6 步检查步骤；但检查对象写为“账号字段”而非具体字段，执行时的检查位置含糊。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "断言范围与步骤输入的两个纯数字值一致，结论符合 acceptance criterion 且未虚构提示文案；但“系统不因该规则拒绝此输入”超出需求 outputs（仅“特殊字符校验通过或不通过的结果”）的既定表述。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "前置条件含角色范围、浏览器版本、字段与 Submit/Reset；Test Data 指定角色=Customer 并给出 Payers=300456、Payees=300789、Amount=200，完整性较好。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Requirement ID=REQ-009 明确，Scenario 引用「Special characters are not allowed」原文，可映射到需求的 Rule 与第一项 acceptance criterion。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "角色、字段名、金额在全文一致，Test Type=Positive 与正常场景一致；不足是“账号字段”在检查步骤与期望结果中未指名。"
+      }
+    ],
+    "strengths": [
+      "正常场景为纯数字输入，变量隔离干净",
+      "6 步脚本每步含具体值，并有显式检查步骤",
+      "Test Data 指定角色=Customer，未引入未定义的 UI 文案"
+    ],
+    "weaknesses": [
+      "Expected Result 中“系统不因该规则拒绝此输入”为超出需求 outputs 的推断",
+      "同时对 Payers 与 Payees 断言特殊字符规则，而需求未标明确切适用字段",
+      "检查对象写为“账号字段”而非具体字段，判定位置不明确"
+    ],
+    "recommendations": [
+      "将检查步骤与期望结果中的“账号字段”替换为具体字段名组合",
+      "把“系统不因该规则拒绝此输入”改为可观测表述，例如“两账号字段未出现特殊字符校验失败反馈”",
+      "待业务确认本规则适用字段后，在用例备注中回填确认结论"
+    ],
+    "gap_type": "PARTIAL",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-018",
+    "requirement_ids": [
+      "REQ-009"
+    ],
+    "requirement_match": "matched",
+    "total_score": 84.0,
+    "max_score": 100.0,
+    "percentage": 84.0,
+    "dimensions": [
+      {
+        "name": "Requirement Coverage",
+        "score": 20.0,
+        "max_score": 25.0,
+        "reason": "覆盖 REQ-009 的 exception scenario 与第二项 acceptance criterion，Payees=3007#89 含 # 字符；但 Test Data 备注声明“被禁止的特殊字符集合待业务确认”，期望却以确定语气断言该输入必然校验不通过，把未决项部分转化成了确定结论。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "6 步有序、每步含具体值，第 3 步明确在 Payees account no 输入 3007#89，第 6 步检查该字段校验结果，触发字段与检查字段一致，可执行性好。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "断言对象与触发字段一致，“含特殊字符 → 不满足规则 → 校验不通过”符合 acceptance criterion，且未编造提示文案；扣分因缺乏可观测失败信号，且备注承认字符集待确认却仍断定 # 必为被禁字符。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "前置条件完整，角色=Customer 明确，三字段值齐全，并用备注标记“被禁止的特殊字符集合待业务确认”，缺口处理方式透明。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Requirement ID=REQ-009 明确，Scenario 与 Expected Result 均引用「Special characters are not allowed」原文，可清晰追溯。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 8.0,
+        "max_score": 10.0,
+        "reason": "Test Type=Negative 与异常场景一致；但 Test Data 备注的“字符集待确认”与 Expected Result 的“必然不通过”之间存在语气不一致，可能使不同执行者给出不同判定。"
+      }
+    ],
+    "strengths": [
+      "异常场景定位到明确的 Payees account no 字段",
+      "在 Test Data 备注中显式标记“被禁止的特殊字符集合待业务确认”，缺口透明",
+      "期望结果未使用任何文档未定义的错误提示文案"
+    ],
+    "weaknesses": [
+      "备注承认字符集待确认，却在 Expected Result 中断言必然不通过，语气与缺口状态不一致",
+      "未给出不通过的可观测表现",
+      "未说明特殊字符位于账号串中部是否影响判定（需求未定义）"
+    ],
+    "recommendations": [
+      "统一语气：将 Expected 改为“若 # 属于被禁用字符集，则校验不通过（字符集待业务确认）”，或待业务确认字符集后再固化为确定断言",
+      "补充不依赖文案的可观测判据，例如“该字段被标记为特殊字符校验失败”",
+      "在 Review Status 之前记录字符集确认结果，避免多人执行时判定口径不一致"
+    ],
+    "gap_type": "PARTIAL",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-019",
+    "requirement_ids": [
+      "REQ-010"
+    ],
+    "requirement_match": "matched",
+    "total_score": 85.0,
+    "max_score": 100.0,
+    "percentage": 85.0,
+    "dimensions": [
+      {
+        "name": "Requirement Coverage",
+        "score": 21.0,
+        "max_score": 25.0,
+        "reason": "对应 REQ-010 的 normal scenario（账号字段值不含字母字符，满足 Characters are not allowed）与第一项 acceptance criterion，400567/400890 为纯数字；扣分因同时对两个账号字段断言该规则，而需求注明具体字段未明确。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "6 步有序、每步含具体值，含第 6 步检查步骤；但检查对象仅写为“账号字段”，未指名 Payers/Payees，执行时检查位置含糊。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "断言范围与步骤输入一致，结论符合 acceptance criterion 且未虚构提示文案；但“系统不因该规则拒绝此输入”超出需求 outputs 的既定表述范围。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "前置条件覆盖角色范围、Chrome 27 及以上、三字段与 Submit/Reset；Test Data 指定角色=Manager 并给出全部字段值，完整性较好。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Requirement ID=REQ-010 明确，Scenario 与 Expected Result 引用「Characters are not allowed」原文，可清晰映射需求 Rule。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "角色、字段命名、金额在全文一致，Test Type=Positive 与正常场景一致；唯一含糊点是“账号字段”未指名。"
+      }
+    ],
+    "strengths": [
+      "纯数字输入使“不含字母字符”这一变量被干净隔离",
+      "步骤含具体值与显式检查步骤，Test Data 明确角色=Manager",
+      "期望结果未引入任何未定义的 UI 文案"
+    ],
+    "weaknesses": [
+      "期望中“系统不因该规则拒绝此输入”超出需求 outputs 的既定表述",
+      "检查步骤与期望结果均只说“账号字段”，未指名具体字段",
+      "对两个字段同时断言字符规则，而需求未标明确切适用字段"
+    ],
+    "recommendations": [
+      "将“账号字段”替换为具体字段名组合，明确检查位置",
+      "把“系统不因该规则拒绝此输入”改为可观测表述，例如“两账号字段未出现字符校验失败反馈”",
+      "待业务确认本规则适用字段后，在用例备注中回填确认结论"
+    ],
+    "gap_type": "PARTIAL",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-020",
+    "requirement_ids": [
+      "REQ-010"
+    ],
+    "requirement_match": "matched",
+    "total_score": 88.0,
+    "max_score": 100.0,
+    "percentage": 88.0,
+    "dimensions": [
+      {
+        "name": "Requirement Coverage",
+        "score": 22.0,
+        "max_score": 25.0,
+        "reason": "覆盖 REQ-010 的 exception scenario 与第二项 acceptance criterion，Payees=XYZ98765 明确含字母字符，负向触发充分。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "6 步有序、每步含具体值，第 3 步在 Payees account no 输入 XYZ98765，第 6 步检查该字段字符校验结果，触发字段与检查字段一致，可执行性好。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "断言与步骤输入严格对应，“含字母 → 不满足规则 → 校验不通过”符合 acceptance criterion，未使用任何文档未定义的提示文案；扣分仅因缺少可观测的失败表现描述。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "前置条件完整（角色范围、浏览器、字段与按钮）；Test Data 指定角色=Manager，Payers=400567、Payees=XYZ98765、Amount=300，字母仅出现在被验证字段，变量隔离良好。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Requirement ID=REQ-010 明确，Scenario 与 Expected Result 引用「Characters are not allowed」原文，追溯清晰。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Test Type=Negative 与异常场景一致，角色、字段名、金额在 Preconditions、Test Data、Steps 之间保持一致，无内部矛盾。"
+      }
+    ],
+    "strengths": [
+      "负向变量仅落在 Payees account no，隔离清晰",
+      "步骤中的检查对象与期望中的断言对象统一到同一字段",
+      "Test Data 指定角色=Manager，且未虚构任何未定义的错误提示文案"
+    ],
+    "weaknesses": [
+      "期望结果未给出不通过的可观测表现",
+      "本例为字母与数字混合值，未覆盖纯字母取值形态",
+      "未记录“本规则适用字段文档未明确”这一缺口状态"
+    ],
+    "recommendations": [
+      "补充不依赖文案的可观测判据，例如“Payees account no 字段被标记为字符校验失败”（表现需业务确认）",
+      "如需提高覆盖，可补充纯字母账号值的等价异常用例，并先确认两者应产生一致结果",
+      "在用例备注中记录“本规则适用字段文档未明确”的待确认状态，待业务确认后回填"
+    ],
+    "gap_type": "PARTIAL",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-021",
+    "requirement_ids": [
+      "REQ-011"
+    ],
+    "requirement_match": "matched",
+    "total_score": 89.0,
+    "max_score": 100.0,
+    "percentage": 89.0,
+    "dimensions": [
+      {
+        "name": "Requirement Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "与 REQ-011 正常场景及验收标准第 1 条（Amount 有填写内容 → 满足 T88）完全对应，用例以 Amount='500' 直接验证非空规则。扣 2 分：覆盖停留在规则复述层面，未把「满足规则」落到任何可观察的系统表现上。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "6 个步骤顺序清晰、可执行（进入模块→填写三字段→Submit→检查）。扣 2 分：第 6 步「检查 Amount 字段的非空校验结果」未指明检查位置与观察对象（页面提示区/字段状态/提交结果）。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "预期基本是规则原文的复述（「满足 T88」「非空校验通过」），未给出可判定的观察依据；需求未定义通过时的系统反馈，但用例也未自行定义判定点，导致 Positive 用例难以判 Pass。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "角色（Manager 或 Customer）、已进入 Fund Transfer、Chrome 27+ 三项需求前置齐备，Amount='500' 具体明确。扣 2 分：Payers 500678 / Payees 500901 为凭空设定，未说明其在系统中存在或可用。"
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Requirement ID 明确标注 REQ-011，正文引用 T88 与「Amount Field must not be blank」，Case ID 与 Requirement ID 一致，可双向追溯。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Positive 类型与正常场景一致，Scenario/Steps/Expected 表述一致、无自相矛盾。扣 1 分：「非空校验通过」措辞抽象。"
+      }
+    ],
+    "strengths": [
+      "Scenario 与 REQ-011 正常场景、验收标准第 1 条一一对应",
+      "前置条件完整覆盖需求列出的角色、模块可输入、Chrome 27+ 三项",
+      "Amount 测试数据具体（500），为非空判定提供明确输入"
+    ],
+    "weaknesses": [
+      "预期结果仅复述规则，未给出可观察的通过判定依据",
+      "Payers/Payees 账号为凭空数值，未说明其在系统中存在或为业务方提供",
+      "第 6 步未指定错误/提示的观察位置"
+    ],
+    "recommendations": [
+      "将预期结果改写为可观察表述，如「提交后系统不显示与 Amount 为空相关的校验不通过反馈（文案待业务确认）」",
+      "账号数据标注为「业务方提供的有效账号取值」，或给出明确示例账号",
+      "在第 6 步中明确检查对象（页面提示区、字段校验状态或提交结果页）"
+    ],
+    "gap_type": "PARTIAL",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-022",
+    "requirement_ids": [
+      "REQ-011"
+    ],
+    "requirement_match": "matched",
+    "total_score": 89.0,
+    "max_score": 100.0,
+    "percentage": 89.0,
+    "dimensions": [
+      {
+        "name": "Requirement Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "准确覆盖 REQ-011 异常场景与验收标准第 2 条（Amount 为空 → 不满足 T88），测试数据 Amount=\"\" 与场景一致。扣 2 分：用例仅覆盖「未填写」一种空值形态，且判定同样停留在规则层面（空格场景属兄弟场景，不因此扣分）。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "步骤可执行、顺序合理，第 4 步明确「Amount 保持未填写（空值）」便于复现。扣 2 分：第 6 步未指明观察位置/对象。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "「不满足 T88，非空校验不通过」为规则复述，缺少可观察的不通过判据；需求未定义报错文案与形式，用例不作文案断言是对的，但完全未给出判定点，无法据此判 Pass/Fail。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "三项需求前置齐备，Amount 空值明确表达。扣 2 分：账号 500678/500901 仍为凭空取值，未标注来源或有效性。"
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "明确标注 REQ-011 并引用 T88 原文，Case ID 与 Requirement ID 一致，追溯清晰。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Negative 类型与异常场景一致，Scenario、Steps、Expected 三者一致。扣 1 分：「校验不通过」未说明系统侧表现。"
+      }
+    ],
+    "strengths": [
+      "Negative 类型与 REQ-011 异常场景、验收标准第 2 条对应准确",
+      "测试数据明确给出 Amount 空值（\"\"），场景可复现",
+      "未对文档未明确的错误文案/形式作断言，符合需求证据范围"
+    ],
+    "weaknesses": [
+      "预期结果复述规则，缺少可观察的不通过判定依据",
+      "账号测试数据凭空设定，未标注存在性或业务方来源",
+      "未指明提交后错误/提示的观察位置"
+    ],
+    "recommendations": [
+      "补充最低可观察断言：提交后系统给出 Amount 非空校验不通过的反馈（提示形式与文案待业务确认）",
+      "账号取值标注为业务方提供的有效账号",
+      "明确观察点（页面提示区或字段校验状态）"
+    ],
+    "gap_type": "PARTIAL",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-023",
+    "requirement_ids": [
+      "REQ-014"
+    ],
+    "requirement_match": "matched",
+    "total_score": 89.0,
+    "max_score": 100.0,
+    "percentage": 89.0,
+    "dimensions": [
+      {
+        "name": "Requirement Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "覆盖 REQ-014 正常场景与验收标准第 1 条，角色选用需求列出的 Manager。扣 2 分：需求业务过程已说明 3.1 字段列表未列出 Description，用例直接假定该字段在 Fund Transfer 界面存在并可被 Submit 触发校验，未标注该前提需业务确认。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "步骤逻辑清晰、顺序正确（进入模块→填其他字段→填 Description→Submit→查看）。扣 3 分：第 2 步依赖「业务方确认的取值」占位，执行前无法直接操作，可执行性受限。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "明确声明不对未明确的提示形式与文案作预期，仅断言 Description 非空规则通过，边界把握良好。扣 2 分：「校验通过」仍缺可观察判据（如不出现 Description 为空的反馈）。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 12.0,
+        "max_score": 15.0,
+        "reason": "Chrome 27+、Manager 角色、已进入模块齐备，Description 取值具体（Transfer for invoice 2026-001）。扣 3 分：Payers/Payees/Amount 三项均为「按业务方确认的取值填写」占位，且未确认 Description 字段存在。"
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "标注 REQ-014，Scenario 与 Expected 均引用 T91「Description 不得为空」，Case ID 与 Requirement ID 一致。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Positive 类型与正常场景一致，表述专业、无矛盾。扣 1 分：多处占位描述使阅读时需自行补全。"
+      }
+    ],
+    "strengths": [
+      "仅对 T91 非空规则作断言，主动排除文档未明确的提示形式与文案",
+      "选用需求允许的 Manager 角色，Description 测试数据具体",
+      "前置条件明确说明其他字段取值目的为隔离 Description 规则"
+    ],
+    "weaknesses": [
+      "未说明 Description 字段在 Fund Transfer 界面存在这一前提需业务确认（3.1 字段列表未列出该字段）",
+      "Payers/Payees/Amount 全为占位值，可执行性下降",
+      "「校验通过」缺少可观察判定依据"
+    ],
+    "recommendations": [
+      "在前置条件中补充「Description 字段在界面的存在/可输入性需业务确认」，或将其列为待确认项",
+      "执行前由业务方给出 Payers/Payees/Amount 的具体取值并回填测试数据",
+      "将预期补充为「提交后不出现针对 Description 为空的校验不通过反馈」"
+    ],
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-024",
+    "requirement_ids": [
+      "REQ-014"
+    ],
+    "requirement_match": "matched",
+    "total_score": 81.0,
+    "max_score": 100.0,
+    "percentage": 81.0,
+    "dimensions": [
+      {
+        "name": "Requirement Coverage",
+        "score": 21.0,
+        "max_score": 25.0,
+        "reason": "场景选择正确（Description 为空，对应 REQ-014 异常场景）。扣 4 分：需求验收标准已明确「Description 为空时不满足 T91」，用例却将整条用例的 Pass/Fail 判定全部推迟为业务确认、直至转为 manual_review，实际未形成对该验收点的可执行覆盖。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "步骤顺序正确、描述清楚（不输入 Description→Submit→查看）。扣 3 分：第 2 步依赖占位取值，且第 5 步「查看校验结果」无观察位置。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 13.0,
+        "max_score": 20.0,
+        "reason": "预期结果未给出任何可观察期望，反而声明需业务确认后才能判定、否则暂缓执行，使该 Negative 用例在当前状态下不可判定；需求未定义反馈文案并不妨碍对「不满足非空规则 / 校验不通过」这一规则级结果作断言。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 12.0,
+        "max_score": 15.0,
+        "reason": "Customer 角色、Chrome 27+、已进入模块齐备，Description 空值描述明确。扣 3 分：其余字段均为占位值，Description 字段存在性未确认。"
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Requirement ID 明确为 REQ-014，Scenario/Expected 均引用 T91 与「Description 不得为空」。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 8.0,
+        "max_score": 10.0,
+        "reason": "预期结果篇幅冗长、含多重条件假设（业务确认/暂缓执行/manual_review），Pass 判据模糊，影响用例的可读性与可执行性。"
+      }
+    ],
+    "strengths": [
+      "Negative 类型与 REQ-014 异常场景对应",
+      "Description 为空的操作方式表述明确（不做任何输入，保持为空）",
+      "明确不臆造文档未定义的提示文案与形式"
+    ],
+    "weaknesses": [
+      "将需求已明确的「为空 → 不满足 T91」判定整体推迟为待业务确认，用例失去可执行判定",
+      "预期结果未给出任何可观察断言",
+      "其他字段取值与 Description 字段存在性均为未定项",
+      "预期结果表述冗长，Pass/Fail 条件不清"
+    ],
+    "recommendations": [
+      "保留最低规则级断言：「Description 为空时系统判定不满足 T91 非空规则（校验不通过）」，仅把提示文案/形式留待业务确认",
+      "删除或精简 manual_review 分支描述，改在备注中注明「文案待确认」",
+      "回填 Payers/Payees/Amount 的具体取值，并确认 Description 字段在界面存在"
+    ],
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-025",
+    "requirement_ids": [
+      "REQ-016"
+    ],
+    "requirement_match": "matched",
+    "total_score": 91.0,
+    "max_score": 100.0,
+    "percentage": 91.0,
+    "dimensions": [
+      {
+        "name": "Requirement Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "覆盖 REQ-016 正常场景与验收标准第 1 条（source 与 destination 不同 → 不触发 F6 错误），Manager 角色与需求一致。扣 2 分：预期仅复述「不因账号相同而显示错误」，未给出可观察的正向判定点。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "5 步顺序正确、操作明确（填 X→填不同的 Y→填 Amount→Submit→查看反馈）。扣 2 分：第 5 步未指明查看位置。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "正确地将断言限定在 F6 范围内，并声明其他校验规则的报错由对应规则另行判定，避免了越界断言。扣 2 分：未说明「不显示错误」的观察位置与判定时点。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "Manager 角色、Chrome 27+、已进入模块齐备，并说明两账号需有效且互不相同。扣 2 分：X/Y 及 Amount 全为「业务方提供/确认」的占位值，无示例取值，执行前无法直接操作。"
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "明确标注 REQ-016，Scenario 与 Expected 均引用 F6 及 source/destination account number 表述。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Positive 类型与正常场景一致，表述严谨、无矛盾。扣 1 分：占位取值使可读性略降。"
+      }
+    ],
+    "strengths": [
+      "预期断言严格限定在 F6 范围内，不越界断言其他规则结果",
+      "前置条件明确要求两账号有效且互不相同，隔离了干扰因素",
+      "角色选择（Manager）与 REQ-016 的 user_roles 一致"
+    ],
+    "weaknesses": [
+      "X/Y/Amount 全部为占位值，缺少示例取值，可执行性受限",
+      "「不显示错误」未指明观察位置与判定时点",
+      "未说明两个账号在系统内可正常用于转账的其他前提"
+    ],
+    "recommendations": [
+      "回填具体的账号示例值（如 100001 / 100002）并标注需业务方确认",
+      "在第 5 步明确观察位置（提交后的页面提示区）",
+      "将预期补充为「提交后不出现提示 source 与 destination 账号相同的错误」"
+    ],
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-026",
+    "requirement_ids": [
+      "REQ-016"
+    ],
+    "requirement_match": "matched",
+    "total_score": 92.0,
+    "max_score": 100.0,
+    "percentage": 92.0,
+    "dimensions": [
+      {
+        "name": "Requirement Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "完整覆盖 REQ-016 异常场景、业务规则与验收标准第 2 条：两字段输入完全相同账号，预期系统显示错误，与需求 output「system displays an error」一致。扣 1 分：未说明错误出现后的判定时点/位置。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "步骤清晰、可复现（两次输入同一账号 X→填 Amount→Submit→查看反馈）。扣 2 分：第 5 步未指明查看位置。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "以「系统显示错误」作为判定基准并明确不对未定义的文案与展现形式作断言，与需求证据范围吻合。扣 2 分：未指明错误提示的观察位置。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "Manager 角色、Chrome 27+、已进入模块齐备，并说明同一账号需在系统内有效。扣 2 分：账号 X 与 Amount 均为占位值，无示例。"
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "标注 REQ-016，Scenario 与 Expected 均引用 F6 与「账号相同 → 系统显示错误」。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Negative 类型与异常场景一致，文字严谨。扣 1 分：占位取值略影响可读性。"
+      }
+    ],
+    "strengths": [
+      "同账号场景构造明确（source 与 destination 输入完全相同的 X）",
+      "预期以需求 output「系统显示错误」为判定基准，未臆造文案",
+      "前置说明该账号需为系统内有效账号，避免与其他校验结果混淆"
+    ],
+    "weaknesses": [
+      "账号与 Amount 均为占位值，无示例数据",
+      "错误提示的观察位置未指定",
+      "未说明除显示错误外系统行为的判定边界（需求亦未定义）"
+    ],
+    "recommendations": [
+      "回填具体账号示例值并标注业务方确认来源",
+      "明确错误提示的观察位置（页面提示区）",
+      "可在备注中记录「是否阻止转账文档未说明」，保持当前不作断言的写法"
+    ],
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-027",
+    "requirement_ids": [
+      "REQ-019"
+    ],
+    "requirement_match": "matched",
+    "total_score": 86.0,
+    "max_score": 100.0,
+    "percentage": 86.0,
+    "dimensions": [
+      {
+        "name": "Requirement Coverage",
+        "score": 21.0,
+        "max_score": 25.0,
+        "reason": "覆盖 REQ-019 正常场景与验收标准第 1 条（destination 有效 → 不触发错误），Customer 角色正确。扣 4 分：需求只规定 destination 必须 valid 而未定义 valid 口径，用例将「银行系统中已存在」直接等同于有效，把未明确项固化为确定判定口径；同时在前置与预期中引用了本需求之外的其他校验规则作为排除条件。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "6 步顺序清晰、可操作，并给出可用余额 1000.00 / Amount 100.00 的具体示例。扣 2 分：第 6 步未指明错误提示的观察位置。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "明确只对 F9 相关错误作断言，且不对未定义的错误文案与形式作断言，范围控制得当。扣 3 分：「有效性校验通过」缺少可观察判据，且「已存在即有效」的口径未标注为待确认。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 12.0,
+        "max_score": 15.0,
+        "reason": "Customer 角色、own account、Chrome 27+ 齐备，Amount 示例具体。扣 3 分：destination 有效性的判定口径未定义为「系统中已存在」却直接采用；前置还引入了本需求未要求的余额/账号不相同等排除性条件。"
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "标注 REQ-019，Scenario/Expected 均引用 F9 与「destination account number 无效」。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 8.0,
+        "max_score": 10.0,
+        "reason": "整体表述清晰，但前置条件引入多条本需求之外的规则排除条件，且「已存在=有效」的口径与需求未定义状态并存，逻辑一致性略受影响。"
+      }
+    ],
+    "strengths": [
+      "Customer 角色与 source 使用 own account，符合需求 2.1 描述",
+      "仅对 F9 相关错误作断言，主动排除对其他规则提示的断言",
+      "给出可用余额与 Amount 的具体示例，便于设计数据"
+    ],
+    "weaknesses": [
+      "将「系统中已存在」等同于 destination 有效，需求未定义该口径",
+      "前置与预期引用了本需求之外的其他校验规则（余额、同账号）",
+      "「有效性校验通过」无可观察判定依据",
+      "未指明错误提示的观察位置"
+    ],
+    "recommendations": [
+      "将「有效」的判定口径标注为待业务确认，或仅表述为「业务方确认的有效 destination 账号」",
+      "移除非本需求范围内的排除性前置，或改在备注中说明用途",
+      "将预期补充为「提交后不出现 destination account number 无效相关的错误提示」并指明观察位置"
+    ],
+    "gap_type": "PARTIAL",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-028",
+    "requirement_ids": [
+      "REQ-020"
+    ],
+    "requirement_match": "matched",
+    "total_score": 88.0,
+    "max_score": 100.0,
+    "percentage": 88.0,
+    "dimensions": [
+      {
+        "name": "Requirement Coverage",
+        "score": 22.0,
+        "max_score": 25.0,
+        "reason": "覆盖 REQ-020 正常场景与验收标准第 1 条（source 与 destination 不同 → 不触发 F10），角色与 own account 前置符合需求。扣 3 分：预期仅复述不出现同账号错误、无可观察判定点，且前置引入了本需求未要求的余额相关排除条件。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "6 步顺序清晰、可操作。扣 2 分：第 6 步未指明错误提示的观察位置。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "仅对 F10 相关错误作断言，明确排除其他规则提示的断言，范围控制良好。扣 3 分：「不显示 F10 错误」未给出观察位置与可判定的系统表现。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "Customer 角色、own account、Chrome 27+ 齐备，账号 100001/100002 与 Amount 100.00 给出了示例值。扣 2 分：示例值未标注需业务方确认，且「Amount 小于余额」的前置不在本需求证据范围内。"
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "标注 REQ-020，Scenario/Expected 均引用 F10 与「source 与 destination 相同」。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 8.0,
+        "max_score": 10.0,
+        "reason": "Positive 类型与正常场景一致；但前置条件掺杂了本需求之外的排除性条件，且示例账号未标明为待确认取值，一致性略降。"
+      }
+    ],
+    "strengths": [
+      "不同账号场景构造清晰，source 使用 Customer own account 符合需求",
+      "预期严格限定在 F10 范围内，未越界断言其他规则",
+      "提供了具体示例账号与金额"
+    ],
+    "weaknesses": [
+      "前置引入本需求未要求的「Amount 小于可用余额」排除条件",
+      "「不显示 F10 错误」缺少观察位置与可观察判据",
+      "示例账号/金额未标注需业务方确认有效性"
+    ],
+    "recommendations": [
+      "将非本需求的排除性前置改为备注说明，避免混入需求前置",
+      "将预期补充为「提交后不出现提示 source 与 destination 账号相同的错误」并指明提示区",
+      "为示例账号标注「业务方确认的有效账号」"
+    ],
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-029",
+    "requirement_ids": [
+      "REQ-020"
+    ],
+    "requirement_match": "matched",
+    "total_score": 93.0,
+    "max_score": 100.0,
+    "percentage": 93.0,
+    "dimensions": [
+      {
+        "name": "Requirement Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "完整覆盖 REQ-020 异常场景、业务规则与验收标准第 2 条：两字段输入 100001 完全相同，预期系统显示错误，与需求 output 一致。扣 1 分：错误判定的观察位置未说明。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "6 步顺序清晰、可复现，输入值与预期对应明确。扣 1 分：第 6 步「检查系统的响应」表述略宽泛，未指明提示区。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "以「系统显示错误」为判定基准，明确不断言未定义的文案与形式，并声明「是否阻止转账文档未说明、不作断言」，处理得当。扣 2 分：未指明错误提示的观察位置。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "Customer 角色、own account、Chrome 27+ 齐备，账号 100001 与 Amount 100.00 明确。扣 2 分：示例值未标注业务方确认来源，且含本需求范围外的余额排除条件。"
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "标注 REQ-020，Expected 明确引用 F10 与 source/destination 账号相同的情形。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Negative 类型与异常场景一致，逻辑自洽、表述专业。扣 1 分：前置中仍含本需求之外的余额条件。"
+      }
+    ],
+    "strengths": [
+      "同账号场景构造明确（两字段均为 100001）",
+      "预期以「系统显示错误」为判定基准，未臆造错误文案，并主动声明不断言转账是否被阻止",
+      "需求前置（Customer、own account、Chrome 27+）齐备"
+    ],
+    "weaknesses": [
+      "前置包含本需求未要求的「Amount 小于可用余额」排除条件",
+      "未指明错误提示的观察位置",
+      "示例账号/金额未标注业务方确认来源"
+    ],
+    "recommendations": [
+      "将余额相关排除条件移入备注",
+      "在第 6 步明确错误提示的观察位置（提交后页面提示区）",
+      "为 100001/100.00 标注「业务方确认的有效取值」"
+    ],
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-030",
+    "requirement_ids": [
+      "REQ-021"
+    ],
+    "requirement_match": "matched",
+    "total_score": 94.0,
+    "max_score": 100.0,
+    "percentage": 94.0,
+    "dimensions": [
+      {
+        "name": "Requirement Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "覆盖 REQ-021 异常场景（Amount 大于可用余额）与验收标准第 1 条，Customer 角色、own account 前置齐备；并以前置隔离 destination 有效性与账号相同因素，未断言多条校验规则的执行顺序，符合需求「不得假定执行顺序」的说明。扣 1 分：未说明若系统先返回其他校验错误时本用例的判定方式。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "6 步顺序清晰、数据可执行（余额 100.00 的自有账户 → 有效且不同的 destination → Amount 500.00 → 提交 → 检查）。扣 1 分：第 6 步未指明错误提示的观察位置。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "合理处理了「necessary balance」未定义的情形：以 Amount 大于可用余额论证无论是否含手续费/最低余额要求均不满足，同时不作错误文案与「是否阻止转账」的断言，与需求证据范围一致。扣 2 分：未指明错误的观察位置，且「source account 不具备必要余额」的判定点仍偏抽象。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "角色、own account、余额已知且小于 Amount、destination 有效且不同、Chrome 27+ 均已说明，余额 100.00 与 Amount 500.00 具体可操作。扣 1 分：账号本身仍为占位描述（未给出具体账号值）。"
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "标注 REQ-021，Scenario/Expected 均引用 F11 与「source account 不具备必要余额 → 系统显示错误」。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Negative 类型与异常场景一致，对未明确项的边界处理表述清楚、无自相矛盾。扣 1 分：预期结果篇幅较长，判定要点需略加提炼。"
+      }
+    ],
+    "strengths": [
+      "对「necessary balance」未定义项的推理恰当（Amount 大于可用余额，无论是否含其他要求均不满足）",
+      "测试数据具体（可用余额 100.00、Amount 500.00），场景可复现",
+      "不作错误文案与是否阻止转账的断言，未假定多条校验规则的执行顺序",
+      "前置完整覆盖 Customer、own account、Chrome 27+ 等需求条件"
+    ],
+    "weaknesses": [
+      "未指明余额不足错误的观察位置",
+      "未说明系统若先返回其他校验错误时本用例如何判定",
+      "账号取值为占位描述，未给出具体账号"
+    ],
+    "recommendations": [
+      "在第 6 步明确错误提示的观察位置（提交后页面提示区）",
+      "补充备注：若提交后出现非余额类错误，应先排除干扰数据后重跑，不做 F11 判定",
+      "回填具体的 source/destination 账号取值并标注为业务方确认的有效账号"
+    ],
+    "gap_type": "PARTIAL",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-031",
+    "requirement_ids": [
+      "REQ-022"
+    ],
+    "requirement_match": "matched",
+    "total_score": 87.0,
+    "max_score": 100.0,
+    "percentage": 87.0,
+    "dimensions": [
+      {
+        "name": "Requirement Coverage",
+        "score": 22.0,
+        "max_score": 25.0,
+        "reason": "Matches REQ-022 normal_scenarios (source account is the Customer's own account) and acceptance criterion #2 ('When the specified source account is associated with the Customer himself, this requirement does not mandate an error'). Customer role, Fund Transfer function and the Payers/Payees/Amount input set are all present. Deduction: the case only verifies the negative half of the requirement (absence of the ownership error) and anchors to no other observable behaviour, so within its own stated scenario the coverage is correct but thin."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "Six steps in a correct, executable order: login as Customer → open Fund Transfer → enter Payers account → enter Payees account and Amount → Submit → check for the ownership error. Deductions: no concrete account numbers or amount value are given in the steps, and step 6 does not state where (which screen/field/area) the absence of the error is observed."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "States clearly that no source-account-not-associated error is displayed and correctly justifies not asserting the transfer outcome, since REQ-022 outputs describe only the error condition. Deduction: pass/fail depends solely on the absence of an error message with no defined observation point or duration, which makes the assertion weakly measurable."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 12.0,
+        "max_score": 15.0,
+        "reason": "Preconditions correctly state the logged-in Customer role, function availability, that the Payers account is associated with the logged-in Customer, and that the destination is a different account. Deduction: test data is entirely descriptive placeholders ('Account number of an account associated with (owned by) the logged-in Customer himself') and the amount is undefined ('A transfer amount entry provided'), so the case is not directly repeatable."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Requirement ID REQ-022 is stated explicitly, the Scenario mirrors the requirement's normal_scenarios wording, and the expected result quotes the requirement's own non-mandate of an error. Traceability is unambiguous."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Internally consistent (positive case with a non-error expected result, no sibling validations asserted) and professionally written. Minor deduction for vague wording around the amount entry and for the slightly redundant disclaimer sentences."
+      }
+    ],
+    "strengths": [
+      "Correctly targets REQ-022's normal scenario with the Customer role and the full Payers/Payees/Amount input set.",
+      "Preserves the requirement gap: does not invent an error message text and does not assert success of the transfer, which the source document does not describe.",
+      "Explicitly excludes sibling Fund Transfer validations from scope, keeping the assertion focused."
+    ],
+    "weaknesses": [
+      "Test data contains only descriptive placeholders; no concrete source/destination account numbers and no amount value.",
+      "Expected result is a pure negative assertion (absence of an error) with no stated observation location or window.",
+      "The case cannot be executed as written without the business first supplying concrete account data."
+    ],
+    "recommendations": [
+      "Obtain concrete account numbers for the Customer's own source account and a different destination account from the business and record them in Test Data.",
+      "Specify the amount, and state that the business has confirmed it will not trigger the other Fund Transfer validations.",
+      "Name the exact screen area/field observed for the absence of the ownership error so the pass/fail judgement is repeatable."
+    ],
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-032",
+    "requirement_ids": [
+      "REQ-022"
+    ],
+    "requirement_match": "matched",
+    "total_score": 91.0,
+    "max_score": 100.0,
+    "percentage": 91.0,
+    "dimensions": [
+      {
+        "name": "Requirement Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "Directly covers REQ-022 exception scenario 1 (source account belongs to another customer and is not associated with the logged-in Customer) and acceptance criterion #1. Correct Customer role and correct trigger (Submit). Deduction: the case verifies only that an error appears and does not anchor the assertion to the Payers account field, so the causal link to the ownership check is asserted rather than observed."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Ordered and executable: login → open Fund Transfer → enter the other customer's account as Payers account → enter Payees and Amount → Submit → observe response. Deductions: concrete account/amount values are missing and step 6 does not state where the error indication is observed."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "States the system displays an error because the source account is not associated with the Customer, and correctly limits verification to the presence of an error indication, preserving the requirement's unstated message text and the absence of any stated further consequence. Deduction: no observation location or error form is given, and 'error indication' is not further defined."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "Preconditions correctly establish the Customer role, function availability and business-supplied non-associated source account, and state that Payees/Amount are provided so ownership is the only asserted exception. Deduction: the source account value and the payee/amount are placeholders, and the claim that no sibling validation will fire is asserted without evidence from the business."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "REQ-022 is stated explicitly and the Scenario paraphrases the requirement's own exception scenario wording ('belongs to another customer and is not associated with himself'); expected result maps to acceptance criterion #1."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Negative test type with an error-expected result is consistent, and the scope-limiting notes are coherent. Minor deduction for repeated 'supplied/confirmed by the business' phrasing and for the unverified claim that other validations will not fire."
+      }
+    ],
+    "strengths": [
+      "Matches the REQ-022 exception scenario precisely and uses the correct Customer role and Submit trigger.",
+      "Correctly limits verification to the presence of an error, preserving both unresolved items (message text and any consequence beyond the error).",
+      "Declares the source account value as business-supplied rather than inventing a non-existent account number."
+    ],
+    "weaknesses": [
+      "No concrete source account number, payee account number or amount in Test Data.",
+      "Precondition claims Payees/Amount will not trigger sibling validations, but no business confirmation of that is recorded.",
+      "Expected result does not state where the error is displayed or in what form."
+    ],
+    "recommendations": [
+      "Record the concrete other-customer account number, destination account and amount once the business supplies them.",
+      "Capture business confirmation that the chosen payee and amount will not trigger the other Fund Transfer validations, so the ownership error is the only observable one.",
+      "Add the observation point (e.g. error shown on the Fund Transfer page / against the Payers account no field) to step 6 and the expected result."
+    ],
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-033",
+    "requirement_ids": [
+      "REQ-023"
+    ],
+    "requirement_match": "matched",
+    "total_score": 87.0,
+    "max_score": 100.0,
+    "percentage": 87.0,
+    "dimensions": [
+      {
+        "name": "Requirement Coverage",
+        "score": 22.0,
+        "max_score": 25.0,
+        "reason": "Covers REQ-023 normal_scenarios (Manager provides a valid Customer ID) and acceptance criterion #2, with the correct Manager role, New Account function and the full input set (Customer Id, Account Type, Initial deposit). Deduction: the precondition 'satisfies the acting Manager's eligibility conditions' introduces a manager-association notion that is not part of REQ-023 and is not needed for this scenario."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "Six ordered steps: login as Manager → open New Account → enter Customer Id → select Saving and enter 500 → Submit → check for invalid-Customer-ID error. Deductions: no concrete Customer Id value, and step 6 does not state where the absence of the error is checked."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "States no invalid-Customer-ID error is displayed because the ID is valid, and correctly refrains from asserting any success output, which REQ-023 outputs say is not described. Deduction: negative-only assertion with no observation point, and it does not restate the requirement's wording that the requirement 'does not mandate' an error rather than the system showing none."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 12.0,
+        "max_score": 15.0,
+        "reason": "Preconditions cover role, function availability, account type selection, existing-customer ID, and initial deposit at 500 so the minimum rule is not triggered. Deductions: Customer Id is a placeholder ('Customer Id of an existing customer record in the system'), and the 'eligibility conditions' precondition adds an unverified condition outside REQ-023."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "REQ-023 is explicitly stated; the scenario mirrors the requirement's normal_scenarios and the expected result mirrors acceptance criterion #2, so the case is unambiguously traceable."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Positive type with a no-error expected result is consistent and professionally written. Minor deduction for the ambiguous 'eligibility conditions' wording, which reads as a second business rule."
+      }
+    ],
+    "strengths": [
+      "Correct Manager role, correct New Account function and complete input set (Customer Id, Account Type Saving, Initial deposit).",
+      "Correctly avoids asserting any account-creation success output, which the requirement states is not described in the source document.",
+      "Sets the initial deposit to 500 so the sibling minimum-deposit validation is not triggered, keeping the assertion isolated."
+    ],
+    "weaknesses": [
+      "The precondition 'satisfies the acting Manager's eligibility conditions' introduces an association condition that belongs to a different requirement and is unnecessary for this scenario.",
+      "No concrete Customer Id value in Test Data; the case is not directly executable.",
+      "Expected result is a negative assertion with no defined place or moment at which the absence of the error is checked."
+    ],
+    "recommendations": [
+      "Replace 'satisfies the acting Manager's eligibility conditions' with a short isolation note, or drop it, since REQ-023 only concerns Customer ID validity.",
+      "Insert a concrete Customer Id of a confirmed existing customer record in Test Data.",
+      "State where the absence of the invalid-Customer-ID error is observed, and keep the wording 'this requirement mandates no error' rather than asserting system behaviour beyond the requirement."
+    ],
+    "gap_type": "PARTIAL",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-034",
+    "requirement_ids": [
+      "REQ-023"
+    ],
+    "requirement_match": "matched",
+    "total_score": 91.0,
+    "max_score": 100.0,
+    "percentage": 91.0,
+    "dimensions": [
+      {
+        "name": "Requirement Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "Covers REQ-023 exception scenario (Customer ID that does not identify an existing customer) and acceptance criterion #1, with the correct Manager role and New Account input set; it also cites the Section 2.2 rule that a new account can be added only for an existing customer. Deduction: REQ-023 notes it is not explicitly stated whether the 'invalid' condition is defined exclusively by T1/T2/T3/T3.1, while the case treats non-existence as the invalid condition without flagging that mapping as business-confirmed at the point of assertion."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Ordered and executable: login → open New Account → enter non-existent Customer Id → select Saving, enter 500 → Submit → observe Customer ID validation result. Deductions: no concrete Customer Id value and no stated observation location."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "States an error is displayed because the Customer ID does not identify an existing customer, and correctly limits verification to the presence of an error indication since the message text and display form are not specified. Deduction: no error location/form stated, and the expected result does not note that the business confirmed non-existence as the F30 'invalid' condition."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "Preconditions state role, function, account type, business confirmation that the value corresponds to no existing customer, and initial deposit 500 so the minimum rule is not triggered. Deduction: the Customer Id is still a placeholder description rather than a concrete value that the tester can key in."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "REQ-023 stated explicitly; scenario reproduces the requirement's exception scenario wording and the expected result maps to acceptance criterion #1."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Negative type with an error-expected result is consistent and the reasoning is explained. Minor deduction: the parenthetical '(it does not identify an existing customer, which New Account requires per Section 2.2)' mixes justification into the expected result in a slightly convoluted way."
+      }
+    ],
+    "strengths": [
+      "Matches the REQ-023 exception scenario and supports it with the Section 2.2 rule that only existing customers can receive a new account.",
+      "Correctly limits verification to the presence of an error, preserving the unstated message text and the absence of any stated consequence.",
+      "Sets the initial deposit to 500 to isolate the Customer ID validation from the sibling minimum-deposit rule."
+    ],
+    "weaknesses": [
+      "No concrete Customer Id value that the tester can enter.",
+      "The mapping from 'does not identify an existing customer' to the F30 'invalid' condition is used as a definite fact although REQ-023 states the invalid definition is not exclusively defined by T1/T2/T3/T3.1.",
+      "No location or form for the expected error is stated."
+    ],
+    "recommendations": [
+      "Record a concrete non-existent Customer Id value in Test Data once the business supplies it.",
+      "Add an explicit note that the business confirmed non-existence as the 'invalid' condition for this requirement, so the unresolved definition is not turned into an assumed rule.",
+      "Specify where the error is expected to appear (New Account page / against the Customer Id field)."
+    ],
+    "gap_type": "PARTIAL",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-035",
+    "requirement_ids": [
+      "REQ-024"
+    ],
+    "requirement_match": "matched",
+    "total_score": 90.0,
+    "max_score": 100.0,
+    "percentage": 90.0,
+    "dimensions": [
+      {
+        "name": "Requirement Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "Covers REQ-024 exception scenario 'initial deposit below 500 for a Current account' and acceptance criterion #1, with the correct Manager role and the New Account input set. Deduction: the expected result wording 'applied to the Current account type in the same way as stated by this requirement' assumes the threshold is uniform across account types, which the source document does not differentiate; the case hedges this but still phrases it as an application of the rule."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Seven ordered steps: login → open New Account → enter Customer Id → select Current → enter 250 → Submit → observe against the minimum deposit rule. Deductions: no concrete Customer Id, no currency/unit stated, and no observation location."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "States an error is displayed because 250 is less than 500, and correctly avoids asserting any consequence beyond the error display. Deduction: it additionally asserts the rule applies identically to the Current account type, which the requirement does not state, and the subsequent hedge makes the assertion self-contradictory; currency/unit is undefined."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "Preconditions cover role, function, an acceptable Customer Id and the Current account type. Deductions: Customer Id is a placeholder, the currency/unit of 250 and 500 is not stated (a flagged business-confirmation item), and 250 is chosen without justification for the boundary."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "REQ-024 is stated explicitly and the scenario reproduces the requirement's own exception scenario for a Current account; the expected result maps to acceptance criterion #1."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Consistent overall, but the expected result contains an assertion followed by a hedge ('whether the minimum differs per account type is not stated ... not asserted differently'), which is ambiguous for a tester deciding pass/fail."
+      }
+    ],
+    "strengths": [
+      "Targets a documented REQ-024 exception scenario (below-minimum deposit for a Current account) with the correct Manager role and inputs.",
+      "Correctly withholds any assertion about whether account creation is refused, which the requirement does not state.",
+      "Acknowledges that no per-account-type minimum is stated in the source document."
+    ],
+    "weaknesses": [
+      "Expected result simultaneously asserts uniform application to Current and hedges that this is not asserted differently — ambiguous.",
+      "No currency/unit for the 250 and 500 values.",
+      "Customer Id is a placeholder; 250 is an arbitrary sub-threshold value rather than a justified boundary."
+    ],
+    "recommendations": [
+      "Reword the expected result to: 'an error is displayed because 250 is less than 500; no per-account-type difference is asserted because the source document states none.'",
+      "Confirm the currency/unit of the threshold with the business and record it in Test Data.",
+      "Insert a concrete Customer Id, and consider using 499 as the boundary value or explicitly justify 250 with the business."
+    ],
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-036",
+    "requirement_ids": [
+      "REQ-024"
+    ],
+    "requirement_match": "matched",
+    "total_score": 93.0,
+    "max_score": 100.0,
+    "percentage": 93.0,
+    "dimensions": [
+      {
+        "name": "Requirement Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "Strongest coverage of REQ-024: 499 is exactly one below the stated 500 threshold and directly targets the 'less than 500' rule and acceptance criterion #1 for a Saving account. Correct Manager role and input set. Deduction: only the currency/unit of the threshold is undefined, which is a business-confirmation item rather than a case defect."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "Seven clear, ordered steps culminating in Submit and observation against the minimum deposit rule. Deduction: no concrete Customer Id value and no stated location of the expected error."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "States the error is displayed because 499 is less than 500, limits verification to the presence of the error indication (message text unspecified), and explicitly withholds any assertion about refusal of account creation. Deduction: no observation location and no currency/unit."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "Preconditions state role, function, acceptable Customer Id and Saving account type; the 499 value is a well-chosen boundary. Deductions: Customer Id is a placeholder and the currency/unit of 499/500 is not stated."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "REQ-024 stated explicitly; the scenario and 499 value map directly onto the requirement's 'less than 500' rule and its Saving-account exception scenario."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Boundary type with an error-expected result is consistent and the prose is clean. Minor deduction: the value 499 is described in the scenario as 'one below the stated minimum of 500', which presents the 500 minimum as confirmed although the requirement states only that values below 500 error."
+      }
+    ],
+    "strengths": [
+      "Uses the 499 boundary value, which directly exercises the 'less than 500' condition with minimal ambiguity.",
+      "Correctly limits verification to error presence and withholds any assertion about account creation being refused.",
+      "Correct Manager role, New Account function and complete input set; Test Type 'Boundary' is appropriate."
+    ],
+    "weaknesses": [
+      "No concrete Customer Id value in Test Data.",
+      "Currency/unit of the 500 threshold not stated.",
+      "Scenario wording presents 500 as 'the stated minimum' although the requirement only states that values less than 500 produce an error."
+    ],
+    "recommendations": [
+      "Insert a concrete Customer Id of a confirmed existing customer.",
+      "Record the confirmed currency/unit for the threshold alongside the 499 value.",
+      "Align the wording with the requirement: 'less than 500' rather than 'the stated minimum of 500', and add the error observation location."
+    ],
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-037",
+    "requirement_ids": [
+      "REQ-024"
+    ],
+    "requirement_match": "matched",
+    "total_score": 87.0,
+    "max_score": 100.0,
+    "percentage": 87.0,
+    "dimensions": [
+      {
+        "name": "Requirement Coverage",
+        "score": 21.0,
+        "max_score": 25.0,
+        "reason": "Covers the exactly-500 case, which REQ-024 addresses only through acceptance criterion #2 ('not less than 500 → this requirement does not mandate an error') and explicitly flags as business-to-be-confirmed behaviour. Deduction: the case builds its whole scenario on an item the requirement marks as requiring business confirmation and treats it as settled, without recording that confirmation."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Seven ordered steps: login → New Account → Customer Id → Current → 500 → Submit → check for the below-minimum error. Deductions: no concrete Customer Id, no currency/unit, and no stated location where the absence of the error is checked."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "States definitively that no minimum-initial-deposit error is shown at exactly 500. REQ-024 explicitly records that behaviour at exactly 500 must be confirmed by the business before being asserted as a fixed expectation; the case converts that unresolved item into a definite system behaviour instead of mirroring the requirement's 'does not mandate an error' wording. Deduction also for missing observation location and currency/unit."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "Preconditions state role, function, acceptable Customer Id and Current account type. Deductions: Customer Id is a placeholder, currency/unit is missing, and no business confirmation is recorded for the exact-500 behaviour on which the case depends."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "REQ-024 stated explicitly and the scenario clearly addresses the threshold condition; the expected result is derived from acceptance criterion #2, so traceability is intact despite the wording issue."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Logically coherent and well written, but the definite 'no error is shown' phrasing is inconsistent with the requirement's own qualification that exact-500 behaviour is unconfirmed."
+      }
+    ],
+    "strengths": [
+      "Addresses the exact-threshold value 500, the one boundary the requirement's exception scenarios do not cover.",
+      "Correct Manager role, New Account function and complete input set.",
+      "Correctly refrains from asserting any successful-creation output, which the requirement says is not described."
+    ],
+    "weaknesses": [
+      "Asserts as definite system behaviour ('no error is shown') an item REQ-024 explicitly marks as requiring business confirmation.",
+      "Does not distinguish 'the requirement mandates no error' from 'the system displays no error'.",
+      "No concrete Customer Id and no currency/unit for the 500 value."
+    ],
+    "recommendations": [
+      "Rephrase the expected result to mirror the requirement: 'at 500 the deposit is not less than 500, so this requirement mandates no error; confirm the actual behaviour at exactly 500 with the business before treating this as a fixed pass criterion.'",
+      "Record the business confirmation (and currency/unit) once obtained, or mark the case as provisional.",
+      "Insert a concrete Customer Id and state where the absence of the below-minimum error is observed."
+    ],
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-038",
+    "requirement_ids": [
+      "REQ-025"
+    ],
+    "requirement_match": "matched",
+    "total_score": 87.0,
+    "max_score": 100.0,
+    "percentage": 87.0,
+    "dimensions": [
+      {
+        "name": "Requirement Coverage",
+        "score": 22.0,
+        "max_score": 25.0,
+        "reason": "Covers REQ-025 normal_scenarios (Customer Id associated with the logged-in Manager) and acceptance criterion #2, with the correct Manager role and New Account input set, and explicitly preserves the unresolved association model as a business-confirmation item. Deduction: the case imports detailed Customer Id constraints and the 500 deposit value from sibling requirements, adding evidence that REQ-025 does not require and that dilutes the focus of this scenario."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Six ordered steps: login as Manager → open New Account → enter associated Customer Id → select Current → enter 500 → Submit → observe for the association error. Deductions: no concrete Customer Id, no description of how the association is verified before the test, and no observation location."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "States no Manager-Customer association error is displayed because the Customer Id is associated with the Manager, and correctly keeps the assertion scoped to the REQ-025 error. Deduction: negative-only assertion with no observation point, and it asserts 'no error is displayed' rather than the requirement's 'does not mandate an error'."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 12.0,
+        "max_score": 15.0,
+        "reason": "Preconditions state role, function, association in system-held data (flagged as to be confirmed), sibling-validation isolation and account type. Deductions: the Customer Id is a placeholder with no concrete value, and no evidence or setup step describes how the tester establishes that the association exists."
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "REQ-025 is stated explicitly and the scenario mirrors its normal_scenarios wording. Deduction: the preconditions and test data repeatedly cite sibling requirement IDs and their rules, which weakens the single-requirement focus of the traceability."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Consistent and professionally written, but verbose: the repeated constraint list from sibling requirements makes the precondition block harder to read and partially redundant."
+      }
+    ],
+    "strengths": [
+      "Correctly targets the REQ-025 normal scenario with the Manager role and New Account inputs.",
+      "Explicitly preserves the unresolved association-model gap ('association model to be confirmed by the business') instead of inventing a rule.",
+      "Isolates the other New Account validations so the association error is the only one under assertion."
+    ],
+    "weaknesses": [
+      "Imports detailed Customer Id constraints and the 500 deposit value from sibling requirements, adding scope detail REQ-025 does not require.",
+      "No concrete Customer Id, and no stated way to verify that the association exists before execution.",
+      "Expected result is a negative assertion with no observation location and uses 'no error is displayed' instead of the requirement's non-mandate wording."
+    ],
+    "recommendations": [
+      "Compress the sibling-requirement detail into one short isolation sentence (e.g. 'Customer Id and initial deposit are chosen so the other New Account validations do not fire').",
+      "Obtain a concrete Customer Id plus the documented evidence of its association with this Manager from the business.",
+      "State where the absence of the association error is observed and align wording with 'this requirement does not mandate an error'."
+    ],
+    "gap_type": "PARTIAL",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-039",
+    "requirement_ids": [
+      "REQ-025"
+    ],
+    "requirement_match": "matched",
+    "total_score": 90.0,
+    "max_score": 100.0,
+    "percentage": 90.0,
+    "dimensions": [
+      {
+        "name": "Requirement Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "Covers REQ-025 exception scenario (Customer Id not associated with the Manager) and acceptance criterion #1, with the correct Manager role, New Account function and full input set, and it keeps the association model flagged as business-to-be-confirmed. Deduction: the Customer Id is stated to identify an existing customer, but nothing in the case establishes how that existence and the absence of association are known, which is central to this scenario."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Six ordered steps: login as Manager → open New Account → enter unassociated Customer Id → select Saving → enter 500 → Submit → observe response. Deductions: no concrete Customer Id, no setup step verifying non-association, and no stated error location."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "States an error is displayed because the Customer Id does not associate with the Manager, and correctly limits pass/fail to whether an error is displayed since the message text and display form are unspecified. Deduction: no error location or form is stated and no timing/window is given."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "Preconditions state role, function, absence of association in system-held data, sibling-validation isolation, and the two account types per Section 2.2. Deductions: Customer Id is a placeholder, no evidence for non-association is recorded, and sibling-requirement constraint detail is imported."
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "REQ-025 is stated explicitly and the scenario reproduces the requirement's exception scenario wording. Deduction: cross-references to sibling requirements in preconditions and test data dilute the single-requirement traceability."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Negative type with an error-expected result is consistent and the text is professional. Minor deduction for the duplicated constraint list and for the unexplained basis of 'not associated'."
+      }
+    ],
+    "strengths": [
+      "Matches the REQ-025 exception scenario with the correct Manager role and complete New Account inputs.",
+      "Preserves both unresolved items: the association model is flagged for business confirmation and the error message text is not asserted.",
+      "Isolates the other New Account validations so only the association error is under assertion."
+    ],
+    "weaknesses": [
+      "No concrete Customer Id, and no recorded evidence or setup step proving the customer exists but is not associated with this Manager.",
+      "Pass/fail is limited to 'an error is displayed' with no location, form or timing stated.",
+      "Preconditions import detailed Customer Id constraints and the 500 deposit value from sibling requirements, adding unneeded scope."
+    ],
+    "recommendations": [
+      "Record a concrete Customer Id from the business together with how its non-association with the logged-in Manager was verified.",
+      "State where the association error is expected to appear (New Account page / against the Customer Id field).",
+      "Shorten the sibling-requirement isolation detail to a single sentence to keep the case focused on REQ-025."
+    ],
+    "gap_type": "PARTIAL",
+    "score_status": "SCORED"
+  }
+]

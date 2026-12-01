@@ -1,0 +1,764 @@
+[
+  {
+    "case_id": "AI-TC-001",
+    "requirement_ids": [
+      "REQ-001"
+    ],
+    "requirement_match": "matched",
+    "total_score": 90.0,
+    "max_score": 100.0,
+    "percentage": 90.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "Case claims the blank-Customer-Id scenario and REQ-001 states 'Customer ID is required', so the claimed scenario is fully instantiated by the empty-value negative test. Small deduction: the expected result adds 'The entry is not accepted', which REQ-001 does not state; REQ-001 only asserts the field is required."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Five ordered, executable steps (leave empty → enter payee account → enter description → submit → observe). Deduction: the submit action ('Submit the entry') does not name the control/screen, and there is no step confirming the field is actually empty at submit time."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "Error condition is clearly stated ('error stating that Customer Id is required') and consistent with steps, but no expected message text, error location (field-level vs page-level), or observable pass/fail artifact is given, and the 'entry is not accepted' assertion goes beyond REQ-001."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "Test data is concrete (Customer Id empty, Payees Account Number 1002003001, Description 'Rent payment') and does not contradict REQ-001. Deduction: precondition only says 'the entry screen that captures Customer Id' without screen name, user role, or required entry state; the payee/description values are unused for this scenario."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Single requirement REQ-001 is listed, the case_id matches, and the scenario directly mirrors the requirement description 'Customer Id - Customer ID is required' (source New Account / T1)."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Well-written and internally consistent (negative type, high priority, scenario/steps/expected aligned). Minor: test data carries two fields irrelevant to the claimed scenario."
+      }
+    ],
+    "strengths": [
+      "Scenario directly instantiates REQ-001: Customer Id submitted with no value, correctly typed as Negative.",
+      "Steps are ordered and executable with concrete companion data so the submission can actually be attempted.",
+      "Explicit single-requirement traceability to REQ-001."
+    ],
+    "weaknesses": [
+      "Expected result asserts 'The entry is not accepted', a submission-blocking behavior not stated in REQ-001.",
+      "Precondition is generic ('the entry screen that captures Customer Id') — no screen, role, or entry state identified.",
+      "No expected error message text or error location, so the observed result is only loosely verifiable.",
+      "Test data includes Payees Account Number and Description, which are not needed for this scenario."
+    ],
+    "recommendations": [
+      "Either align the expected result to REQ-001's wording (error is displayed / Customer Id is required) or record the confirmed reject-vs-warning behavior separately after business confirmation.",
+      "Name the screen and the submit control in the precondition/steps so the case is executable without interpretation.",
+      "Add the expected error text or the field-level indicator to make pass/fail objectively decidable.",
+      "Trim the unrelated Payees Account Number and Description values, or state why they are required to reach submission."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-002",
+    "requirement_ids": [
+      "REQ-002"
+    ],
+    "requirement_match": "matched",
+    "total_score": 91.0,
+    "max_score": 100.0,
+    "percentage": 91.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "Case claims a leading-space Customer Id, and REQ-002 states 'First character cannot have a space'; the value ' CUST1001' is an exact instantiation. No deduction for not testing trailing/embedded spaces (sibling scenarios)."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Steps state the leading space explicitly ('Enter ' CUST1001' ... so that the first character is a space') and are ordered through submit and observation. Deduction: no step verifies the space is retained in the submitted value (the UI may trim it), and the submit control/screen is not named."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "Expected error is clearly tied to the rule ('first character cannot have a space') and matches the steps, but no message text, error location, or observable artifact is specified; 'entry is not accepted' again exceeds REQ-002."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "Test data labels the value clearly (' CUST1001 (first character is a space)'). Deduction: precondition does not identify the screen, user role, or whether the customer id must otherwise be valid; payee/description data is unused for this scenario."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "REQ-002 is the only requirement listed and the scenario mirrors its description exactly (source New Account / T3.1)."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Consistent scenario/steps/expected result and correct Negative typing. Minor: the leading space is invisible in plain text, which slightly weakens readability of the data."
+      }
+    ],
+    "strengths": [
+      "Value ' CUST1001' precisely instantiates REQ-002's first-character rule.",
+      "Step 1 states the intent of the input (leading space), not just the value.",
+      "Clear one-to-one traceability to REQ-002."
+    ],
+    "weaknesses": [
+      "No step confirms the leading space is preserved on submit (auto-trim would silently invalidate the test).",
+      "Precondition lacks screen identification and user role.",
+      "Expected error message text and location are not specified.",
+      "'The entry is not accepted' is asserted although REQ-002 only states the validation rule."
+    ],
+    "recommendations": [
+      "Add a step to confirm the submitted Customer Id still begins with a space (or record if the UI trims it) so the precondition of the rule is provably met.",
+      "Identify the entry screen and submit control in the precondition.",
+      "Capture the actual error text / field indicator in the expected result.",
+      "Consider a sibling case for a trailing or embedded space if that behavior is in scope."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-003",
+    "requirement_ids": [
+      "REQ-003"
+    ],
+    "requirement_match": "matched",
+    "total_score": 87.0,
+    "max_score": 100.0,
+    "percentage": 87.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 21.0,
+        "max_score": 25.0,
+        "reason": "The claimed behavior (special characters rejected) matches REQ-003 'Special characters are not allowed', and 'CUST#1001' is a valid instantiation. Deduction: REQ-003 does not name the field, and its source section is Fund Transfer (T83), yet the case applies the rule to Customer Id — the field attribution is introduced by the case, not by the requirement."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Steps are ordered and executable (enter 'CUST#1001' → payee → description → submit → observe). Deduction: the submit control/screen is not named and the case does not state which character class boundary is being exercised beyond the single '#' example."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "Expected error is clearly tied to the rule ('special characters are not allowed'), but no message text or error location is provided, and 'The entry is not accepted' is not stated by REQ-003."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "Concrete value 'CUST#1001' supplied. Deduction: precondition does not identify the screen or confirm which field the rule applies to, and the payee/description data is unused for this scenario."
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "REQ-003 is correctly listed and the behavior maps to its description, but the requirement's Fund Transfer origin versus the case's Customer Id field leaves a residual field-mapping ambiguity in the trace."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Internally consistent and correctly typed Negative/Medium. Minor: field under test is asserted rather than sourced from the requirement."
+      }
+    ],
+    "strengths": [
+      "Concrete special-character value 'CUST#1001' makes the negative condition reproducible.",
+      "Scenario wording and expected result both mirror REQ-003's rule.",
+      "Correct single-requirement linkage to REQ-003."
+    ],
+    "weaknesses": [
+      "REQ-003 does not name a field; the case's attribution of the rule to Customer Id is an assumption introduced by the case, and the requirement's source section is Fund Transfer.",
+      "Only the '#' character is exercised (other special characters would need sibling cases).",
+      "Precondition does not identify the screen where the field is captured.",
+      "No expected error message text or error location."
+    ],
+    "recommendations": [
+      "Confirm with the business/requirement owner which field REQ-003 applies to, and state that field name explicitly in the scenario and precondition.",
+      "Name the screen and submit control so the case is executable as written.",
+      "Add the expected error text or field-level indicator to the expected result.",
+      "Keep additional special-character variants as separate cases rather than overloading this one."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-004",
+    "requirement_ids": [
+      "REQ-004"
+    ],
+    "requirement_match": "matched",
+    "total_score": 91.0,
+    "max_score": 100.0,
+    "percentage": 91.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "Case claims a blank Payees Account Number and REQ-004 states 'Payees Account Number must not be blank'; the empty-value negative test covers the claimed scenario completely."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Ordered executable steps (enter customer id → leave payee empty → enter description → submit → observe). Deduction: the submit control and screen are not named, and no step confirms the field remains empty at submit."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "Error condition is explicit and consistent with the steps ('error stating that Payees Account Number must not be blank'). Deduction: no expected message text or error location; 'entry is not accepted' is not stated by REQ-004."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "Test data explicitly marks the payee field as '(empty - no value entered)' and supplies a usable Customer Id. Deduction: precondition is generic ('the entry screen that captures Payees Account Number') with no screen, role, or entry state."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "REQ-004 is the sole listed requirement and the scenario mirrors its description verbatim in substance (source Fund Transfer / T85)."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Consistent, professionally written, correctly typed Negative/High. Minor: Description value is irrelevant to the claimed scenario."
+      }
+    ],
+    "strengths": [
+      "Direct one-to-one coverage of REQ-004 with an explicitly empty mandatory field.",
+      "Steps leave the target field empty while populating the others, isolating the variable under test.",
+      "Clean traceability to a single requirement."
+    ],
+    "weaknesses": [
+      "Precondition does not identify the screen, role, or entry state.",
+      "No expected error message text or error location specified.",
+      "'The entry is not accepted' is asserted although REQ-004 only states the field must not be blank.",
+      "Description test data is not needed for this scenario."
+    ],
+    "recommendations": [
+      "Specify the screen and submit control in the precondition/steps.",
+      "Add the expected error text or the field-level indicator to make the observation decidable.",
+      "Either align 'entry is not accepted' to the requirement wording or move it to a confirmed-behavior note.",
+      "Drop or justify the unrelated Description value."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-005",
+    "requirement_ids": [
+      "REQ-005"
+    ],
+    "requirement_match": "matched",
+    "total_score": 88.0,
+    "max_score": 100.0,
+    "percentage": 88.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 22.0,
+        "max_score": 25.0,
+        "reason": "The case covers alphabetic content in Payees Account Number under REQ-005 'Characters are not allowed'; '1002AB3001' instantiates that rule. Deduction: REQ-005 does not name the field or define 'characters' (alphabetic vs special), so the case's interpretation is an assumption, though it is coherent with the Fund Transfer payee-account context."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Ordered, executable steps ending in submit and observation. Deduction: submit control/screen not named; no step stating whether mixed alphanumeric vs purely alphabetic input matters for the rule."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "Expected error is tied to the rule ('characters are not allowed') and matches the steps. Deduction: no message text or error location; the 'entry is not accepted' assertion is not in REQ-005."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "Concrete value '1002AB3001' with a valid Customer Id supplied. Deduction: precondition does not identify the screen or confirm the expected valid format of the payee account field."
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "REQ-005 is listed and the behavior maps to 'Characters are not allowed', but the requirement gives no field, so the trace to Payees Account Number is inferred rather than explicit."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Internally consistent, correctly typed Negative/Medium. Minor: the term 'characters' is left undefined, which is inherited ambiguity rather than a case defect."
+      }
+    ],
+    "strengths": [
+      "Concrete mixed alphanumeric value makes the negative condition reproducible.",
+      "Scenario, steps and expected result are mutually consistent.",
+      "Field choice is coherent with the payee-account context of the Fund Transfer source section."
+    ],
+    "weaknesses": [
+      "REQ-005 does not name the field under test; the case assumes Payees Account Number.",
+      "REQ-005 does not define 'characters' — alphabetic vs special character interpretation is unresolved.",
+      "No expected error message text or error location.",
+      "Precondition does not identify the screen or the field's valid format."
+    ],
+    "recommendations": [
+      "Confirm the target field and the meaning of 'characters' with the requirement owner and reflect both in the scenario.",
+      "Name the screen and submit control for executability.",
+      "Add the expected error text or field-level indicator.",
+      "Keep a purely-alphabetic variant as a separate case if equivalence-class coverage is required."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-006",
+    "requirement_ids": [
+      "REQ-006"
+    ],
+    "requirement_match": "matched",
+    "total_score": 91.0,
+    "max_score": 100.0,
+    "percentage": 91.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "Case claims a blank Description and REQ-006 states 'Description cannot be blank'; the empty-value negative submission covers the claimed scenario fully."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Ordered executable steps (customer id → payee → leave description empty → submit → observe). Deduction: submit control/screen not named; no step confirming the description field is empty at submit (e.g., no whitespace-only clarification)."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "Expected error is explicit and consistent with the steps. Deduction: no message text or error location; 'The entry is not accepted' exceeds REQ-006."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "Description is explicitly marked '(empty - no value entered)' and supporting fields are valid. Deduction: precondition is generic ('the entry screen that captures Description') with no screen, role, or entry state."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "REQ-006 is the only listed requirement and the scenario matches its description exactly (source Fund Transfer / T91)."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Clear, consistent, correctly typed Negative/High. Minor: whitespace-only input is not distinguished from empty, but that is a sibling scenario."
+      }
+    ],
+    "strengths": [
+      "Exact instantiation of REQ-006 with the Description field left empty at submit.",
+      "Supporting fields are populated so the only variable is the blank Description.",
+      "Clean single-requirement traceability."
+    ],
+    "weaknesses": [
+      "Precondition lacks screen identification, role and entry state.",
+      "No expected error message text or error location.",
+      "'The entry is not accepted' is asserted although REQ-006 only states the field cannot be blank.",
+      "Empty vs whitespace-only input is not distinguished."
+    ],
+    "recommendations": [
+      "Identify the screen and submit control in the precondition/steps.",
+      "Add the expected error text or field-level indicator to the expected result.",
+      "Clarify that the field is truly empty (no spaces) or add a separate whitespace-only case.",
+      "Align the 'entry is not accepted' wording with the requirement's stated behavior."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-007",
+    "requirement_ids": [
+      "REQ-007"
+    ],
+    "requirement_match": "matched",
+    "total_score": 92.0,
+    "max_score": 100.0,
+    "percentage": 92.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "Case claims both source and destination invalid, which matches REQ-007 'If these source and destination account numbers are invalid, system displays an error'; both accounts are supplied as invalid. Deduction: only the both-invalid combination is exercised (source-only / destination-only are sibling scenarios, not required here), and the requirement does not state the transaction is blocked, though that is a reasonable reading."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Steps are ordered and executable (enter source → enter destination → submit → observe) and use the same values as the test data. Deduction: the submit control and the transaction screen are not named, and no amount/other mandatory input is addressed."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Expected result restates the requirement outcome ('transaction is not processed ... error because the source and destination account numbers are invalid') and is consistent with the steps. Deduction: no error message text, no indication of whether one or two errors are raised, and no post-condition check."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Strong point: the precondition explicitly asserts 'Account numbers 9000000001 and 9000000002 do not exist as valid accounts', and the data labels both as invalid. Deduction: no user role (source section is Manager) or screen/transaction state specified."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "REQ-007 is the sole listed requirement and the scenario mirrors its description (source Manager / F5)."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Logically consistent and well written; the precondition and test data agree on invalidity. Minor: 'invalid' is equated with 'does not exist', which is a reasonable but unstated equivalence."
+      }
+    ],
+    "strengths": [
+      "Precondition explicitly establishes that both account numbers do not exist, making the invalid condition verifiable.",
+      "Scenario, data, steps and expected result all consistently target the both-invalid condition of REQ-007.",
+      "Single-requirement traceability to REQ-007."
+    ],
+    "weaknesses": [
+      "Only the both-invalid combination is exercised; no case distinguishes which account drives the error.",
+      "No expected error message text or number of error messages.",
+      "Submit control and transaction screen are not named; no user role given despite the Manager source section.",
+      "'Invalid' is treated as 'does not exist' without stating that equivalence."
+    ],
+    "recommendations": [
+      "Add the expected error text (or field-level indicator) and state whether the system reports the source, the destination, or both.",
+      "Name the transaction screen, submit control and user role.",
+      "Add an observability step capturing whether any transaction record was created.",
+      "Cover source-only and destination-only invalid variants in separate cases if that granularity matters."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-008",
+    "requirement_ids": [
+      "REQ-008"
+    ],
+    "requirement_match": "matched",
+    "total_score": 93.0,
+    "max_score": 100.0,
+    "percentage": 93.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "Case claims source equals destination, matching REQ-008 'If these source and destination account numbers are same, system displays an error'; both fields hold 1001001001. No sibling-scenario gaps penalized."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Steps are ordered and executable and explicitly call out that the destination equals the source. Deduction: the submit control and transaction screen are not named, and no amount/other mandatory input is addressed."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Expected result restates the requirement outcome ('transaction is not processed ... error because ... same') and is consistent with the steps. Deduction: no error message text or location, and no post-condition (e.g., no transfer posted)."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Precondition helpfully asserts 'Account number 1001001001 exists as a valid account', so any failure is attributable to the sameness rule rather than an invalid account. Deduction: no user role (source section is Customer), screen, or account state (balance/open status)."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "REQ-008 is the only listed requirement and the scenario matches its description exactly (source Customer / F10)."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Internally consistent and unambiguous. Minor: the expected result's 'transaction is not processed' is slightly stronger than REQ-008's 'displays an error'."
+      }
+    ],
+    "strengths": [
+      "Precondition establishes account validity, isolating the same-account rule as the only variable.",
+      "Scenario, data and expected result all align tightly with REQ-008.",
+      "Clear single-requirement traceability."
+    ],
+    "weaknesses": [
+      "No expected error message text or error location.",
+      "Transaction screen, submit control and user role are not specified.",
+      "No post-condition check that no transfer was posted.",
+      "'Transaction is not processed' goes marginally beyond REQ-008's stated 'displays an error'."
+    ],
+    "recommendations": [
+      "Add the expected error text or field-level indicator.",
+      "Name the transaction screen, submit control and the user role performing the transaction.",
+      "Add an observability step verifying no transfer record or balance change resulted.",
+      "Consider a case-difference variant (same digits, different formatting) only if that is in scope."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-009",
+    "requirement_ids": [
+      "REQ-009"
+    ],
+    "requirement_match": "matched",
+    "total_score": 94.0,
+    "max_score": 100.0,
+    "percentage": 94.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "Case claims amount exceeds available balance, matching REQ-009 'If the source account does not have the necessary balance, system displays an error'; amount 1500 against balance 1000 instantiates it precisely."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "Steps are ordered, executable and include the amount entry, which is essential to this scenario, plus an explicit observation step. Deduction: the submit control and transaction screen are not named."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Expected result restates the requirement outcome and is consistent with the steps and data. Deduction: no error message text or location, and no post-condition (balance unchanged / no debit posted)."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Precondition states the source balance is 1000 and that the destination account exists; test data carries balance and amount explicitly. Deduction: no user role (source section is Customer), screen, currency, or statement that no holds/reservations affect the available balance."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "REQ-009 is the sole listed requirement and the scenario mirrors its description (source Customer / F11)."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Logically consistent with data, steps and expected result aligned. Minor: 'Available Balance' is listed as test data although it is an account state rather than an input."
+      }
+    ],
+    "strengths": [
+      "Balance 1000 / amount 1500 pair makes the insufficient-funds condition explicit and reproducible.",
+      "Precondition and test data both confirm the destination account is valid, isolating the balance rule.",
+      "Steps include the amount entry required to trigger the rule."
+    ],
+    "weaknesses": [
+      "No expected error message text or error location.",
+      "Transaction screen, submit control and user role are not specified.",
+      "No post-condition checks (balance unchanged, no debit posted).",
+      "'Available Balance' is presented as test data rather than as an account state set in preconditions."
+    ],
+    "recommendations": [
+      "Add the expected error text or field-level indicator for the insufficient-balance message.",
+      "Name the transaction screen, submit control and user role; move 'Available Balance' fully into the precondition as account state.",
+      "Add observability steps: balance before/after and confirmation that no transaction record was created.",
+      "Add an exact-boundary case (amount equal to available balance) as a separate case if that boundary is in scope."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-010",
+    "requirement_ids": [
+      "REQ-010"
+    ],
+    "requirement_match": "matched",
+    "total_score": 87.0,
+    "max_score": 100.0,
+    "percentage": 87.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "Case claims initial deposit 499, one below the 500 minimum, which directly exercises REQ-010 'If initial deposit is less than 500, System displays an error'. Credit is given for explicitly not converting the undefined reject/accept behavior into a rule. Deduction: only the below-threshold side is covered (exactly 500 is a sibling case, not required here), and the entry context (account type/screen) is not established."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "Three steps cover enter → submit → observe, but they are thin: the screen is not named, the submit control is not identified, and no other mandatory entry fields are addressed, so executability depends on tester interpretation."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "The core assertion ('system displays an error because the initial deposit of 499 is less than 500') is clear and matches REQ-010. Deduction: the parenthetical about undefined reject/accept behavior sits inside the expected result, which weakens the pass/fail decision for the tester, and no error message text, location, or post-condition is given."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 12.0,
+        "max_score": 15.0,
+        "reason": "Test data states 499 against a minimum of 500, which is well chosen. Deduction: the precondition is only 'the entry screen that captures the initial deposit' — no screen, user role (source section is Manager), account type, or other required fields/state are specified."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "REQ-010 is the only listed requirement, the case_id matches, and the scenario's 499/500 threshold comes directly from REQ-010 (source Manager / F31)."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Clearly written and honest about the unresolved reject/accept behavior. Deduction: mixing a requirement-gap note into the expected-result field slightly reduces the case's declarative clarity."
+      }
+    ],
+    "strengths": [
+      "Boundary value 499 directly targets REQ-010's 'less than 500' threshold.",
+      "Explicitly flags the undefined reject/accept behavior instead of inventing a business rule, which is correct gap handling.",
+      "Test data pairs the input with the 500 minimum for immediate readability."
+    ],
+    "weaknesses": [
+      "Expected result embeds a 'not defined by REQ-010 / business confirmation required' caveat, making the pass/fail judgment less crisp.",
+      "Precondition lacks screen, user role, account type and any other mandatory entry fields.",
+      "Steps are minimal (three steps) with no named submit control or screen.",
+      "No expected error message text, error location, or post-condition check."
+    ],
+    "recommendations": [
+      "Move the 'not defined by REQ-010' note out of the expected result into a separate gap/assumptions or notes field, and keep the expected result binary-testable.",
+      "Strengthen the precondition: name the screen, the user role (Manager per the source section), the account type and any other mandatory fields required to submit.",
+      "Add the expected error text or field-level indicator and a post-condition observation.",
+      "Add a separate case for an initial deposit of exactly 500 to close the other side of the boundary if in scope."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-011",
+    "requirement_ids": [
+      "REQ-010"
+    ],
+    "requirement_match": "matched",
+    "total_score": 83.0,
+    "max_score": 100.0,
+    "percentage": 83.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "The case targets the exact boundary value implied by REQ-010 ('If initial deposit is less than 500, System displays an error'): entering 500 is equal to, not less than, 500, so the error path must not trigger. The scenario it claims (500 = minimum, no error) is directly derivable from the single business rule and is fully covered by the steps and expected result. It does not convert any qualified or unresolved wording into an absolute rule (REQ-010 has no qualifiers and no TBD items). Minor deduction because the requirement states only the exception behaviour; the case asserts the complementary 'no error' outcome without any requirement-backed statement of what the system should do instead, so the alignment rests on logical inference rather than explicit requirement text."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "Steps 1-3 are ordered, short and executable: enter 500, submit, observe the response. However, 'Submit the entry' does not identify the submit action/control, and there is no step covering entry of any other fields the deposit-entry screen requires before submission, nor a step defining how the response is checked (which screen area/message). These omissions leave the tester with ambiguity at execution time for a scenario that is otherwise simple."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 15.0,
+        "max_score": 20.0,
+        "reason": "The expected result ('does not display the initial deposit error, because 500 is not less than 500') is measurable and consistent with step 3 and with REQ-010's '<500 triggers error' rule. It is weakened by being purely a negative assertion: it verifies absence of an error but states no positive outcome for a valid deposit, and it refers to 'the initial deposit error' without naming the error text/identifier (REQ-010 itself does not specify one), so judging pass/fail depends on the tester recognizing an unspecified message."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 11.0,
+        "max_score": 15.0,
+        "reason": "Precondition ('tester is on the entry screen that captures the initial deposit') establishes the needed starting state, and test data supplies both the entered value (500) and the threshold (500), which is appropriate for a boundary case. Deductions: no currency is given for the 500 amount, no account/product or customer context is stated, and no other field values required to complete the entry screen are provided. The requirement itself lists no preconditions, inputs or user roles, so these are execution gaps rather than requirement violations."
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "The case carries requirement_ids = ['REQ-010'], which matches the single requirement supplied for this batch, and the scenario, test data and expected result are all visibly derived from that requirement's rule. Full marks withheld only because the case does not reference the source locator available on the requirement (source_section 'Manager / 原编号 F31'), which would make back-tracing to the original requirement source immediate."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "The case is internally consistent: scenario, test_type 'Boundary', priority 'High', steps, data and expected result all agree, and the reasoning '500 is not less than 500' is stated explicitly and is correct. It is concise and professionally written. A small deduction because 'the initial deposit error' and 'the entry screen' are generic references not anchored to a defined message or screen name, leaving slight ambiguity despite the overall clarity."
+      }
+    ],
+    "strengths": [
+      "Correctly derives the boundary case 500 from REQ-010's 'less than 500' rule and states the reason ('500 is not less than 500'), showing the rule is interpreted precisely rather than loosely.",
+      "Scenario, test_type 'Boundary' and priority 'High' are mutually consistent and appropriate for the threshold value being tested.",
+      "Explicit traceability to REQ-010 via requirement_ids, with test data naming both the input value (500) and the threshold (500).",
+      "Concise and executable at a glance; no invented business rules, no conversion of qualified language into absolutes, and no contradiction of the requirement."
+    ],
+    "weaknesses": [
+      "Expected result is only a negative assertion (no error displayed) and does not state what the system should do for a valid initial deposit; REQ-010 defines only the error case, so the positive outcome is inferred, not requirement-backed.",
+      "Test steps do not identify the submit action/control and omit any other data the deposit-entry screen may require before submission.",
+      "'The initial deposit error' is referenced without a defined error text or message identifier, making pass/fail judgement dependent on tester interpretation.",
+      "Test data lacks currency for the 500 amount and any account/product/customer context needed to reach and populate the entry screen.",
+      "Precondition is generic ('the entry screen that captures the initial deposit') and does not state the screen, user entitlement or state required to begin the test."
+    ],
+    "recommendations": [
+      "Extend the expected result with a positive, observable outcome for the valid deposit (e.g. the entry is accepted and the flow proceeds), stated as an observation to confirm rather than as a new business rule, so the boundary value is verified from both directions.",
+      "Specify the concrete submit action in step 2 and add any fields that must be completed before submission, so step 3 can be reached without guesswork.",
+      "Reference the error message by its defined text or identifier if the system/requirement source provides one (e.g. from 原编号 F31), so the 'no error displayed' check is objectively verifiable.",
+      "Add currency (e.g. 500 CNY) and the minimum account/product context to the test data block to remove ambiguity about what the 500 represents.",
+      "Sharpen the precondition to name the entry screen and the state/entitlement required to access it (even generically), and add the requirement source locator (Manager / 原编号 F31) to the case for direct back-tracing."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  }
+]

@@ -1,0 +1,63 @@
+﻿
+# API keys and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python environments and caches
+.venv/
+.venv-browser/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# IDE
+.idea/
+.vscode/
+
+# Temporary files
+.tmp*/
+.pw_tmp/
+.v2_test_tmp/
+pw-test-*/
+pw-temp-*
+pip-build-tracker-*/
+pip-ephem-wheel-cache-*/
+pip-install-*/
+torchinductor_*/
+*.tmp
+*.log
+
+# Frontend dependencies
+node_modules/
+
+# Runtime outputs
+data/output/
+results/
+test_artifacts/
+
+# Historical backups
+_backup*/
+V1_FINAL_BACKUP*/
+*备份.py
+工业项目20261119prompt/
+用harness后出现的问题和解决方法/
+
+# Historical README files
+README_替换说明*
+README_使用说明*
+README_语义判断*
+
+# Local development notes
+_prompts_a*
+diag.txt
+headings.txt
+audit_batch_capacity_report.json
+
+# OS files
+.DS_Store
+Thumbs.db
+

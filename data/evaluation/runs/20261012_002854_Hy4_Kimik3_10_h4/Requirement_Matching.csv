@@ -1,0 +1,17 @@
+﻿No.,Case ID,Source Requirement ID,Requirement ID,Requirement Match,Gap Type,Scoring Eligibility,Scoreable Requirement ID,Supporting Requirement ID,Full Gap Requirement ID,Missing Requirement ID,Title
+1,AI-TC-001,,REQ-001,Matched,VALID,Eligible,REQ-001,,,,"Submit the New Account form with a Customer Id provided, satisfying the required-field rule"
+2,AI-TC-002,,REQ-001,Matched,VALID,Eligible,REQ-001,,,,"Submit the New Account form when Customer Id is left blank, so the required-field rule is not satisfied"
+3,AI-TC-003,,REQ-002,Matched,VALID,Eligible,REQ-002,,,,"Submit the New Account form with a Customer Id whose first character is not a space, satisfying the first-character rule"
+4,AI-TC-004,,REQ-002,Matched,VALID,Eligible,REQ-002,,,,"Submit the New Account form with a Customer Id whose first character is a space, violating the first-character rule"
+5,AI-TC-005,,REQ-003,Matched,VALID,Eligible,REQ-003,,,,"Submit the Fund Transfer form with input that contains no special characters, satisfying the special-characters rule"
+6,AI-TC-006,,REQ-004,Matched,VALID,Eligible,REQ-004,,,,"Submit the Fund Transfer form with Payees account no filled in, satisfying the non-blank rule"
+7,AI-TC-007,,REQ-004,Matched,VALID,Eligible,REQ-004,,,,"Submit the Fund Transfer form with Payees account no left blank, violating the non-blank rule"
+8,AI-TC-008,,REQ-005,Matched,VALID,Eligible,REQ-005,,,,"Submit the Fund Transfer form with numeric-only input containing no prohibited characters, satisfying the characters rule"
+9,AI-TC-009,,REQ-007,Matched,VALID,Eligible,REQ-007,,,,Manager 在 Fund Transfer 提交时，source 与 destination account number 均为有效账号，不触发“账号无效”错误规则
+10,AI-TC-010,,REQ-007,Matched,VALID,Eligible,REQ-007,,,,Manager 在 Fund Transfer 提交时，Payers account no 与 Payees account no 均为无效账号，系统显示错误
+11,AI-TC-011,,REQ-008,Matched,VALID,Eligible,REQ-008,,,,Customer 在 Fund Transfer 提交时，source account number 与 destination account number 不相同，不触发“账号相同”错误规则
+12,AI-TC-012,,REQ-008,Matched,VALID,Eligible,REQ-008,,,,Customer 在 Fund Transfer 提交时，source account number 与 destination account number 相同，系统显示错误
+13,AI-TC-013,,REQ-009,Matched,VALID,Eligible,REQ-009,,,,Customer 提交转账时 source account 具备必要余额（转账金额不超过可用余额），不触发“余额不足”错误规则
+14,AI-TC-014,,REQ-009,Matched,VALID,Eligible,REQ-009,,,,Customer 提交转账时 source account 不具备必要余额（转账金额大于可用余额），系统显示错误
+15,AI-TC-015,,REQ-010,Matched,VALID,Eligible,REQ-010,,,,Manager 在 New Account 提交的 Initial deposit 小于 500，系统显示错误
+16,AI-TC-016,,REQ-010,Matched,VALID,Eligible,REQ-010,,,,Manager 在 New Account 提交的 Initial deposit 等于阈值 500，不触发“小于 500”错误规则

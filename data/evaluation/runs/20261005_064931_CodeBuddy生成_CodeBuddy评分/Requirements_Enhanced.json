@@ -1,0 +1,1159 @@
+{
+  "run_id": "20261005_054527",
+  "stage": "ai_enhanced",
+  "count": 25,
+  "requirements": [
+    {
+      "requirement_id": "REQ-001",
+      "title": "Customer Id - Customer ID is r...",
+      "description": "Customer Id - Customer ID is required",
+      "requirement_type": "Validation",
+      "user_roles": [
+        "Manager"
+      ],
+      "preconditions": [
+        "用户以 Manager 角色访问 New Account 功能（文档载明 New Account 适用角色为 Manager）",
+        "存在待开户的既有客户（Manager 可为既有客户新增账户）；客户标识的获取方式文档未明确",
+        "使用 Chrome 27 及以上版本浏览器（文档仅说明银行站点兼容 Chrome 27 及以上版本）"
+      ],
+      "business_process": [
+        "进入 New Account 功能，页面字段包括 Customer Id、Account Type、Initial deposit、Submit、Reset",
+        "在 Customer Id 字段中填写客户标识",
+        "通过 Submit 提交（或通过 Reset 重置），系统对 Customer Id 执行必填校验"
+      ],
+      "business_rules": [
+        "Customer Id 为必填项（Customer ID is required）",
+        "Customer Id 不允许为空",
+        "纯空格是否等同于“未填写”文档未明确，待确认（T3.1 仅规定首字符不能为空格）",
+        "必填校验的触发时机（提交时/输入时）文档未明确，待确认"
+      ],
+      "inputs": [
+        "Customer Id"
+      ],
+      "outputs": [
+        "Customer Id 必填校验通过或不通过的结果",
+        "校验不通过时的具体提示形式与提示文案文档未明确，待确认"
+      ],
+      "normal_scenarios": [
+        "Manager 填写了 Customer Id 后提交，Customer Id 字段非空"
+      ],
+      "exception_scenarios": [
+        "Manager 未填写 Customer Id 即提交，Customer Id 为空"
+      ],
+      "acceptance_criteria": [
+        "提交时 Customer Id 字段有值，满足必填规则",
+        "提交时 Customer Id 字段为空，不满足必填规则",
+        "纯空格是否判定为未填写：待业务确认",
+        "校验不通过时的提示文案：待业务确认"
+      ],
+      "source_section": "New Account / 原编号 T1"
+    },
+    {
+      "requirement_id": "REQ-002",
+      "title": "Customer Id - Special characte...",
+      "description": "Customer Id - Special character are not allowed",
+      "requirement_type": "Validation",
+      "user_roles": [
+        "Manager"
+      ],
+      "preconditions": [
+        "用户以 Manager 角色访问 New Account 功能（New Account 适用角色为 Manager）",
+        "使用 Chrome 27 及以上版本浏览器（文档仅说明银行站点兼容 Chrome 27 及以上版本）"
+      ],
+      "business_process": [
+        "进入 New Account 功能并定位 Customer Id 字段",
+        "在 Customer Id 中输入包含特殊字符的值",
+        "提交后系统对 Customer Id 执行特殊字符校验"
+      ],
+      "business_rules": [
+        "Customer Id 不允许特殊字符（Special character are not allowed）",
+        "“特殊字符”的具体字符集合文档未明确，待业务确认",
+        "与 T3（Characters 不允许）为两条独立规则，两者的字符边界划分文档未明确，待确认"
+      ],
+      "inputs": [
+        "Customer Id（可包含特殊字符的输入值）"
+      ],
+      "outputs": [
+        "Customer Id 特殊字符校验通过或不通过的结果",
+        "校验不通过时的具体提示形式与提示文案文档未明确，待确认"
+      ],
+      "normal_scenarios": [
+        "Manager 输入的 Customer Id 不含特殊字符"
+      ],
+      "exception_scenarios": [
+        "Manager 输入的 Customer Id 含有特殊字符"
+      ],
+      "acceptance_criteria": [
+        "Customer Id 不含特殊字符时，满足“不允许特殊字符”规则",
+        "Customer Id 含特殊字符时，不满足“不允许特殊字符”规则",
+        "具体哪些字符属于特殊字符集合：待业务确认"
+      ],
+      "source_section": "New Account / 原编号 T2"
+    },
+    {
+      "requirement_id": "REQ-003",
+      "title": "Customer Id - Characters are n...",
+      "description": "Customer Id - Characters are not allowed",
+      "requirement_type": "Validation",
+      "user_roles": [
+        "Manager"
+      ],
+      "preconditions": [
+        "用户以 Manager 角色访问 New Account 功能（New Account 适用角色为 Manager）",
+        "使用 Chrome 27 及以上版本浏览器（文档仅说明银行站点兼容 Chrome 27 及以上版本）"
+      ],
+      "business_process": [
+        "进入 New Account 功能并定位 Customer Id 字段",
+        "在 Customer Id 中输入字母字符（Characters）",
+        "提交后系统对 Customer Id 执行字符校验"
+      ],
+      "business_rules": [
+        "Customer Id 不允许字符/字母（Characters are not allowed）",
+        "本条的“Characters”与 T2 的“Special characters”为两条独立规则，具体字符边界文档未明确，待确认",
+        "是否仅限 A-Z/a-z、是否包含非英文字符文档未明确，待确认"
+      ],
+      "inputs": [
+        "Customer Id（可包含字母字符的输入值）"
+      ],
+      "outputs": [
+        "Customer Id 字符校验通过或不通过的结果",
+        "校验不通过时的具体提示形式与提示文案文档未明确，待确认"
+      ],
+      "normal_scenarios": [
+        "Manager 输入的 Customer Id 不含字母字符"
+      ],
+      "exception_scenarios": [
+        "Manager 输入的 Customer Id 含有字母字符"
+      ],
+      "acceptance_criteria": [
+        "Customer Id 不含字母字符时，满足“不允许字符”规则",
+        "Customer Id 含字母字符时，不满足“不允许字符”规则",
+        "本条与“特殊字符”规则的具体字符边界：待业务确认"
+      ],
+      "source_section": "New Account / 原编号 T3"
+    },
+    {
+      "requirement_id": "REQ-004",
+      "title": "Customer Id - First character ...",
+      "description": "Customer Id - First character cannot have space",
+      "requirement_type": "Validation",
+      "user_roles": [
+        "Manager"
+      ],
+      "preconditions": [
+        "用户以 Manager 角色访问 New Account 功能（New Account 适用角色为 Manager）",
+        "Customer Id 字段已可输入内容",
+        "使用 Chrome 27 及以上版本浏览器（文档仅说明银行站点兼容 Chrome 27 及以上版本）"
+      ],
+      "business_process": [
+        "进入 New Account 功能并定位 Customer Id 字段",
+        "在 Customer Id 第一个字符位置输入空格",
+        "提交后系统对 Customer Id 首字符执行空格校验"
+      ],
+      "business_rules": [
+        "Customer Id 的第一个字符不能为空格（First character cannot have space）",
+        "首字符之外的位置是否允许空格文档未明确，待确认",
+        "是否对输入执行首尾空格 trim 文档未明确，待确认"
+      ],
+      "inputs": [
+        "Customer Id（首字符为空格的输入值）"
+      ],
+      "outputs": [
+        "Customer Id 首字符空格校验通过或不通过的结果",
+        "校验不通过时的具体提示形式与提示文案文档未明确，待确认"
+      ],
+      "normal_scenarios": [
+        "Manager 输入的 Customer Id 首字符不是空格"
+      ],
+      "exception_scenarios": [
+        "Manager 输入的 Customer Id 首字符为空格"
+      ],
+      "acceptance_criteria": [
+        "Customer Id 首字符不是空格时，满足首字符空格规则",
+        "Customer Id 首字符为空格时，不满足首字符空格规则",
+        "中间或末尾空格是否允许：待业务确认"
+      ],
+      "source_section": "New Account / 原编号 T3.1"
+    },
+    {
+      "requirement_id": "REQ-005",
+      "title": "Payers Account Number must not...",
+      "description": "Payers Account Number must not be blank",
+      "requirement_type": "Validation",
+      "user_roles": [
+        "Manager",
+        "Customer"
+      ],
+      "preconditions": [
+        "用户以 Manager 或 Customer 角色访问 Fund Transfer 功能（文档载明 Fund Transfer 适用角色为 Manager、Customer）",
+        "用户具备发起转账的权限（Manager 可从任意源账户转出，Customer 仅可从本人账户转出）",
+        "使用 Chrome 27 及以上版本浏览器（文档仅说明银行站点兼容 Chrome 27 及以上版本）"
+      ],
+      "business_process": [
+        "进入 Fund Transfer 功能，页面字段包括 Payers account no、Payees account no、Amount、Submit、Reset",
+        "在 Payers account no 字段中填写付款人账号",
+        "通过 Submit 提交（或通过 Reset 重置），系统对 Payers account no 执行非空校验"
+      ],
+      "business_rules": [
+        "Payers Account Number 不允许为空（must not be blank）",
+        "纯空格是否等同于“blank”文档未明确，待确认",
+        "非空校验的触发时机（提交时/输入时）文档未明确，待确认"
+      ],
+      "inputs": [
+        "Payers account no"
+      ],
+      "outputs": [
+        "Payers account no 非空校验通过或不通过的结果",
+        "校验不通过时的具体提示形式与提示文案文档未明确（F5/F9 仅说明账号无效时系统显示错误），待确认"
+      ],
+      "normal_scenarios": [
+        "Manager 或 Customer 填写了 Payers account no 后提交，该字段非空"
+      ],
+      "exception_scenarios": [
+        "Manager 或 Customer 未填写 Payers account no 即提交，该字段为空"
+      ],
+      "acceptance_criteria": [
+        "提交时 Payers account no 字段有值，满足非空规则",
+        "提交时 Payers account no 字段为空，不满足非空规则",
+        "纯空格是否判定为空：待业务确认"
+      ],
+      "source_section": "Fund Transfer / 原编号 T82"
+    },
+    {
+      "requirement_id": "REQ-006",
+      "title": "Special characters are not all...",
+      "description": "Special characters are not allowed",
+      "requirement_type": "Validation",
+      "user_roles": [
+        "Manager",
+        "Customer"
+      ],
+      "preconditions": [
+        "用户以 Manager 或 Customer 角色访问 Fund Transfer 功能（Fund Transfer 适用角色为 Manager、Customer）",
+        "使用 Chrome 27 及以上版本浏览器（文档仅说明银行站点兼容 Chrome 27 及以上版本）"
+      ],
+      "business_process": [
+        "进入 Fund Transfer 功能并在账号字段中输入包含特殊字符的值",
+        "通过 Submit 提交",
+        "系统对该字段执行特殊字符校验"
+      ],
+      "business_rules": [
+        "Fund Transfer 相关账号输入不允许特殊字符（Special characters are not allowed）",
+        "“特殊字符”的具体字符集合文档未明确，待业务确认",
+        "本条适用的具体字段文档未明确标注（T82–T87 为 Fund Transfer 项下的连续校验条目，按条目顺序可能分别对应 Payer's 与 Payee's 账号校验组），适用字段待业务确认"
+      ],
+      "inputs": [
+        "Fund Transfer 中待校验的账号字段值（文档列出的账号字段为 Payers account no 与 Payees account no；本条具体作用字段待业务确认）"
+      ],
+      "outputs": [
+        "特殊字符校验通过或不通过的结果",
+        "校验不通过时的具体提示形式与提示文案文档未明确，待确认"
+      ],
+      "normal_scenarios": [
+        "用户输入的账号字段值不含特殊字符"
+      ],
+      "exception_scenarios": [
+        "用户输入的账号字段值含有特殊字符"
+      ],
+      "acceptance_criteria": [
+        "输入不含特殊字符时，满足“不允许特殊字符”规则",
+        "输入含特殊字符时，不满足“不允许特殊字符”规则",
+        "特殊字符的具体集合及本条适用字段：待业务确认"
+      ],
+      "source_section": "Fund Transfer / 原编号 T83"
+    },
+    {
+      "requirement_id": "REQ-007",
+      "title": "Characters are not allowed",
+      "description": "Characters are not allowed",
+      "requirement_type": "Validation",
+      "user_roles": [
+        "Manager",
+        "Customer"
+      ],
+      "preconditions": [
+        "用户以 Manager 或 Customer 角色访问 Fund Transfer 功能（Fund Transfer 适用角色为 Manager、Customer）",
+        "使用 Chrome 27 及以上版本浏览器（文档仅说明银行站点兼容 Chrome 27 及以上版本）"
+      ],
+      "business_process": [
+        "进入 Fund Transfer 功能并在账号字段中输入字母字符（Characters）",
+        "通过 Submit 提交",
+        "系统对该字段执行字符校验"
+      ],
+      "business_rules": [
+        "Fund Transfer 相关账号输入不允许字符/字母（Characters are not allowed）",
+        "本条的“Characters”与相邻的“Special characters”规则为两条独立规则，具体字符边界文档未明确，待确认",
+        "本条适用的具体字段文档未明确标注（T82–T87 为 Fund Transfer 项下的连续校验条目），适用字段待业务确认"
+      ],
+      "inputs": [
+        "Fund Transfer 中待校验的账号字段值（文档列出的账号字段为 Payers account no 与 Payees account no；本条具体作用字段待业务确认）"
+      ],
+      "outputs": [
+        "字符校验通过或不通过的结果",
+        "校验不通过时的具体提示形式与提示文案文档未明确，待确认"
+      ],
+      "normal_scenarios": [
+        "用户输入的账号字段值不含字母字符"
+      ],
+      "exception_scenarios": [
+        "用户输入的账号字段值含有字母字符"
+      ],
+      "acceptance_criteria": [
+        "输入不含字母字符时，满足“不允许字符”规则",
+        "输入含字母字符时，不满足“不允许字符”规则",
+        "字符边界与本条适用字段：待业务确认"
+      ],
+      "source_section": "Fund Transfer / 原编号 T84"
+    },
+    {
+      "requirement_id": "REQ-008",
+      "title": "Payees Account Number must not...",
+      "description": "Payees Account Number must not be blank",
+      "requirement_type": "Validation",
+      "user_roles": [
+        "Manager",
+        "Customer"
+      ],
+      "preconditions": [
+        "用户以 Manager 或 Customer 角色访问 Fund Transfer 功能（Fund Transfer 适用角色为 Manager、Customer）",
+        "使用 Chrome 27 及以上版本浏览器（文档仅说明银行站点兼容 Chrome 27 及以上版本）"
+      ],
+      "business_process": [
+        "进入 Fund Transfer 功能，页面字段包括 Payers account no、Payees account no、Amount、Submit、Reset",
+        "在 Payees account no 字段中填写收款人账号",
+        "通过 Submit 提交（或通过 Reset 重置），系统对 Payees account no 执行非空校验"
+      ],
+      "business_rules": [
+        "Payees Account Number 不允许为空（must not be blank）",
+        "纯空格是否等同于“blank”文档未明确，待确认",
+        "非空校验的触发时机（提交时/输入时）文档未明确，待确认"
+      ],
+      "inputs": [
+        "Payees account no"
+      ],
+      "outputs": [
+        "Payees account no 非空校验通过或不通过的结果",
+        "校验不通过时的具体提示形式与提示文案文档未明确（F5/F9 仅说明账号无效时系统显示错误），待确认"
+      ],
+      "normal_scenarios": [
+        "Manager 或 Customer 填写了 Payees account no 后提交，该字段非空"
+      ],
+      "exception_scenarios": [
+        "Manager 或 Customer 未填写 Payees account no 即提交，该字段为空"
+      ],
+      "acceptance_criteria": [
+        "提交时 Payees account no 字段有值，满足非空规则",
+        "提交时 Payees account no 字段为空，不满足非空规则",
+        "纯空格是否判定为空：待业务确认"
+      ],
+      "source_section": "Fund Transfer / 原编号 T85"
+    },
+    {
+      "requirement_id": "REQ-009",
+      "title": "Special characters are not all...",
+      "description": "Special characters are not allowed",
+      "requirement_type": "Validation",
+      "user_roles": [
+        "Manager",
+        "Customer"
+      ],
+      "preconditions": [
+        "用户以 Manager 或 Customer 角色访问 Fund Transfer 功能（Fund Transfer 适用角色为 Manager、Customer）",
+        "使用 Chrome 27 及以上版本浏览器（文档仅说明银行站点兼容 Chrome 27 及以上版本）"
+      ],
+      "business_process": [
+        "进入 Fund Transfer 功能并在账号字段中输入包含特殊字符的值",
+        "通过 Submit 提交",
+        "系统对该字段执行特殊字符校验"
+      ],
+      "business_rules": [
+        "Fund Transfer 相关账号输入不允许特殊字符（Special characters are not allowed）",
+        "“特殊字符”的具体字符集合文档未明确，待业务确认",
+        "本条适用的具体字段文档未明确标注（T82–T87 为 Fund Transfer 项下的连续校验条目，按条目顺序可能分别对应 Payer's 与 Payee's 账号校验组），适用字段待业务确认"
+      ],
+      "inputs": [
+        "Fund Transfer 中待校验的账号字段值（文档列出的账号字段为 Payers account no 与 Payees account no；本条具体作用字段待业务确认）"
+      ],
+      "outputs": [
+        "特殊字符校验通过或不通过的结果",
+        "校验不通过时的具体提示形式与提示文案文档未明确，待确认"
+      ],
+      "normal_scenarios": [
+        "用户输入的账号字段值不含特殊字符"
+      ],
+      "exception_scenarios": [
+        "用户输入的账号字段值含有特殊字符"
+      ],
+      "acceptance_criteria": [
+        "输入不含特殊字符时，满足“不允许特殊字符”规则",
+        "输入含特殊字符时，不满足“不允许特殊字符”规则",
+        "特殊字符的具体集合及本条适用字段：待业务确认"
+      ],
+      "source_section": "Fund Transfer / 原编号 T86"
+    },
+    {
+      "requirement_id": "REQ-010",
+      "title": "Characters are not allowed",
+      "description": "Characters are not allowed",
+      "requirement_type": "Validation",
+      "user_roles": [
+        "Manager",
+        "Customer"
+      ],
+      "preconditions": [
+        "用户以 Manager 或 Customer 角色访问 Fund Transfer 功能（Fund Transfer 适用角色为 Manager、Customer）",
+        "使用 Chrome 27 及以上版本浏览器（文档仅说明银行站点兼容 Chrome 27 及以上版本）"
+      ],
+      "business_process": [
+        "进入 Fund Transfer 功能并在账号字段中输入字母字符（Characters）",
+        "通过 Submit 提交",
+        "系统对该字段执行字符校验"
+      ],
+      "business_rules": [
+        "Fund Transfer 相关账号输入不允许字符/字母（Characters are not allowed）",
+        "本条的“Characters”与相邻的“Special characters”规则为两条独立规则，具体字符边界文档未明确，待确认",
+        "本条适用的具体字段文档未明确标注（T82–T87 为 Fund Transfer 项下的连续校验条目），适用字段待业务确认"
+      ],
+      "inputs": [
+        "Fund Transfer 中待校验的账号字段值（文档列出的账号字段为 Payers account no 与 Payees account no；本条具体作用字段待业务确认）"
+      ],
+      "outputs": [
+        "字符校验通过或不通过的结果",
+        "校验不通过时的具体提示形式与提示文案文档未明确，待确认"
+      ],
+      "normal_scenarios": [
+        "用户输入的账号字段值不含字母字符"
+      ],
+      "exception_scenarios": [
+        "用户输入的账号字段值含有字母字符"
+      ],
+      "acceptance_criteria": [
+        "输入不含字母字符时，满足“不允许字符”规则",
+        "输入含字母字符时，不满足“不允许字符”规则",
+        "字符边界与本条适用字段：待业务确认"
+      ],
+      "source_section": "Fund Transfer / 原编号 T87"
+    },
+    {
+      "requirement_id": "REQ-011",
+      "title": "Amount Field must not be blank",
+      "description": "Amount Field must not be blank",
+      "requirement_type": "Validation",
+      "user_roles": [
+        "Manager",
+        "Customer（Fund Transfer 适用角色见 2.1）"
+      ],
+      "preconditions": [
+        "用户具备 Fund Transfer 功能的适用角色之一（Manager 或 Customer）（2.1 Fund Transfer Applicable Roles）",
+        "用户已进入 Fund Transfer 功能并可输入模块字段（具体功能入口与页面访问方式文档未明确，待确认）",
+        "银行站点运行于 Chrome 27 及以上版本（Section 1 全局说明）"
+      ],
+      "business_process": [
+        "Fund Transfer 模块字段包含 Payers account no、Payees account no、Amount，并提供 Submit、Reset 操作（3.1）",
+        "用户在 Amount 字段输入金额内容",
+        "具体的提交流程与校验触发步骤文档未明确描述，待确认"
+      ],
+      "business_rules": [
+        "Amount Field must not be blank（T88）",
+        "Amount 字段为空时是否等同于仅输入空格、是否进行首尾空格 trim 的处理规则文档未明确，待确认",
+        "Amount 字段允许的数值范围与格式规则文档未明确（本条仅规定非空）"
+      ],
+      "inputs": [
+        "Amount 字段值（Fund Transfer 模块）"
+      ],
+      "outputs": [
+        "文档未明确 Amount 字段为空时系统的具体输出（是否显示错误提示、提示形式与提示文案均待确认）"
+      ],
+      "normal_scenarios": [
+        "用户在 Amount 字段填写内容后提交，输入满足 T88 的非空规则"
+      ],
+      "exception_scenarios": [
+        "Amount 字段为空（未填写任何内容）时，输入不满足 T88 的非空规则",
+        "Amount 字段仅输入空格的情形是否判定为空，文档未明确，待确认"
+      ],
+      "acceptance_criteria": [
+        "Amount 字段有填写内容时，满足 T88「Amount 字段不得为空」规则",
+        "Amount 字段为空时，不满足 T88「Amount 字段不得为空」规则",
+        "系统在 Amount 为空时的具体反馈行为、提示形式与提示文案文档未明确，需业务确认后方可判定"
+      ],
+      "source_section": "Fund Transfer / 原编号 T88"
+    },
+    {
+      "requirement_id": "REQ-012",
+      "title": "Characters are not allowed",
+      "description": "Characters are not allowed",
+      "requirement_type": "Validation",
+      "user_roles": [
+        "Manager",
+        "Customer（Fund Transfer 适用角色见 2.1）"
+      ],
+      "preconditions": [
+        "用户具备 Fund Transfer 功能的适用角色之一（Manager 或 Customer）（2.1）",
+        "用户已进入 Fund Transfer 功能并可输入模块字段（具体入口文档未明确，待确认）",
+        "银行站点运行于 Chrome 27 及以上版本（Section 1 全局说明）"
+      ],
+      "business_process": [
+        "Fund Transfer 模块字段包含 Payers account no、Payees account no、Amount，并提供 Submit、Reset 操作（3.1）",
+        "用户在相关字段输入内容",
+        "具体校验触发时机与提交步骤文档未明确，待确认"
+      ],
+      "business_rules": [
+        "Characters are not allowed（T89）",
+        "本条适用字段原文未明确指明；按 3.2 编号顺序，T89 位于 T88（Amount）与 T91（Description）之间，具体字段归属待业务确认"
+      ],
+      "inputs": [
+        "Fund Transfer 模块的输入值（适用字段待业务确认）"
+      ],
+      "outputs": [
+        "文档未明确输入字母字符时系统的具体输出（是否显示错误提示、提示形式与提示文案均待确认）"
+      ],
+      "normal_scenarios": [
+        "输入内容不包含字母字符，满足 T89 规则"
+      ],
+      "exception_scenarios": [
+        "输入内容包含字母字符（Characters），不满足 T89 规则"
+      ],
+      "acceptance_criteria": [
+        "输入不包含字母字符时，满足 T89 规则",
+        "输入包含字母字符时，不满足 T89 规则",
+        "适用字段归属待业务确认，确认前该条无法形成确定的执行对象",
+        "系统在违反该规则时的具体提示形式与文案文档未明确，待确认"
+      ],
+      "source_section": "Fund Transfer / 原编号 T89"
+    },
+    {
+      "requirement_id": "REQ-013",
+      "title": "Special characters are not all...",
+      "description": "Special characters are not allowed",
+      "requirement_type": "Validation",
+      "user_roles": [
+        "Manager",
+        "Customer（Fund Transfer 适用角色见 2.1）"
+      ],
+      "preconditions": [
+        "用户具备 Fund Transfer 功能的适用角色之一（Manager 或 Customer）（2.1）",
+        "用户已进入 Fund Transfer 功能并可输入模块字段（具体入口文档未明确，待确认）",
+        "银行站点运行于 Chrome 27 及以上版本（Section 1 全局说明）"
+      ],
+      "business_process": [
+        "Fund Transfer 模块字段包含 Payers account no、Payees account no、Amount，并提供 Submit、Reset 操作（3.1）",
+        "用户在相关字段输入内容",
+        "具体校验触发时机与提交步骤文档未明确，待确认"
+      ],
+      "business_rules": [
+        "Special characters are not allowed（T90）",
+        "本条适用字段原文未明确指明；按 3.2 编号顺序，T90 位于 T88（Amount）与 T91（Description）之间，具体字段归属待业务确认",
+        "被禁止的「特殊字符」具体集合文档未定义，待确认"
+      ],
+      "inputs": [
+        "Fund Transfer 模块的输入值（适用字段待业务确认）"
+      ],
+      "outputs": [
+        "文档未明确输入特殊字符时系统的具体输出（是否显示错误提示、提示形式与提示文案均待确认）"
+      ],
+      "normal_scenarios": [
+        "输入内容不包含特殊字符，满足 T90 规则"
+      ],
+      "exception_scenarios": [
+        "输入内容包含特殊字符，不满足 T90 规则"
+      ],
+      "acceptance_criteria": [
+        "输入不含特殊字符时，满足 T90 规则",
+        "输入包含文档所定义的特殊字符时，不满足 T90 规则",
+        "禁止的特殊字符集合与适用字段均待业务确认，确认前测试取值需由业务方给出",
+        "系统在违反该规则时的具体提示形式与文案文档未明确，待确认"
+      ],
+      "source_section": "Fund Transfer / 原编号 T90"
+    },
+    {
+      "requirement_id": "REQ-014",
+      "title": "Description cannot be blank",
+      "description": "Description cannot be blank",
+      "requirement_type": "Validation",
+      "user_roles": [
+        "Manager",
+        "Customer（Fund Transfer 适用角色见 2.1）"
+      ],
+      "preconditions": [
+        "用户具备 Fund Transfer 功能的适用角色之一（Manager 或 Customer）（2.1）",
+        "用户已进入 Fund Transfer 功能并可输入相关字段（具体入口文档未明确，待确认）",
+        "银行站点运行于 Chrome 27 及以上版本（Section 1 全局说明）"
+      ],
+      "business_process": [
+        "用户输入 Description 内容（T91 表明存在 Description 字段）",
+        "Fund Transfer 模块提供 Submit、Reset 操作（3.1）",
+        "3.1 的 Fund Transfer 字段列表未列出 Description 字段，该字段的界面位置与输入形式待确认"
+      ],
+      "business_rules": [
+        "Description cannot be blank（T91）",
+        "Description 为空的判定口径（是否将纯空格视为空）文档未明确，待确认",
+        "Description 的长度、字符限制等其他规则文档未明确（本条仅规定非空）"
+      ],
+      "inputs": [
+        "Description 字段值"
+      ],
+      "outputs": [
+        "文档未明确 Description 为空时系统的具体输出（是否显示错误提示、提示形式与提示文案均待确认）"
+      ],
+      "normal_scenarios": [
+        "Description 字段填写内容，满足 T91 的非空规则"
+      ],
+      "exception_scenarios": [
+        "Description 字段为空（未填写内容），不满足 T91 的非空规则"
+      ],
+      "acceptance_criteria": [
+        "Description 有填写内容时，满足 T91「Description 不得为空」规则",
+        "Description 为空时，不满足 T91「Description 不得为空」规则",
+        "系统在 Description 为空时的具体反馈行为、提示形式与提示文案文档未明确，需业务确认后方可判定"
+      ],
+      "source_section": "Fund Transfer / 原编号 T91"
+    },
+    {
+      "requirement_id": "REQ-015",
+      "title": "If these source and destinatio...",
+      "description": "If these source and destination account numbers are invalid, system displays an error",
+      "requirement_type": "Validation",
+      "user_roles": [
+        "Manager（2.1：Manager 可从任意 source bank account 向 destination account 转账；3.3 该条归入 Manager）"
+      ],
+      "preconditions": [
+        "操作用户为 Manager 角色",
+        "Manager 已发起 Fund Transfer 并已输入 source account number 与 destination account number（具体功能入口与操作路径文档未明确，待确认）",
+        "银行站点运行于 Chrome 27 及以上版本（Section 1 全局说明）"
+      ],
+      "business_process": [
+        "Manager 发起资金转账：从任意 source bank account 转至 destination account（2.1）",
+        "系统对 source account number 与 destination account number 进行校验",
+        "若校验不通过，系统显示错误（system displays an error）"
+      ],
+      "business_rules": [
+        "source account number 与 destination account number 必须有效（valid）",
+        "「invalid」的具体判定标准（账号是否存在、格式、长度、校验位等）文档未明确，待确认",
+        "错误提示的具体文案与展现形式文档未明确，待确认"
+      ],
+      "inputs": [
+        "source account number（Payers account no）",
+        "destination account number（Payees account no）",
+        "Amount（Fund Transfer 模块字段，见 3.1）"
+      ],
+      "outputs": [
+        "系统显示错误提示（system displays an error）",
+        "具体错误文案与提示形式文档未明确，待确认"
+      ],
+      "normal_scenarios": [
+        "Manager 输入的 source 与 destination account numbers 均有效，不触发 F5 的错误"
+      ],
+      "exception_scenarios": [
+        "source account number 或 destination account number 无效（invalid），系统显示错误",
+        "source 与 destination account numbers 同时无效的情形，文档未说明错误提示的呈现方式（单条或多条提示），待确认"
+      ],
+      "acceptance_criteria": [
+        "source 与 destination account numbers 均有效时，不触发 F5 定义的错误",
+        "source 或 destination account number 无效时，系统显示错误",
+        "「无效账号」的判定口径待业务确认，确认前无法构造确定的测试数据",
+        "错误提示的具体文案待业务确认，判定以「系统显示错误」为准"
+      ],
+      "source_section": "Manager / 原编号 F5"
+    },
+    {
+      "requirement_id": "REQ-016",
+      "title": "If these source and destinatio...",
+      "description": "If these source and destination account numbers are same, system displays an error",
+      "requirement_type": "Validation",
+      "user_roles": [
+        "Manager（3.3 该条归入 Manager）"
+      ],
+      "preconditions": [
+        "操作用户为 Manager 角色",
+        "Manager 已发起 Fund Transfer 并已输入 source account number 与 destination account number（具体功能入口与操作路径文档未明确，待确认）",
+        "银行站点运行于 Chrome 27 及以上版本（Section 1 全局说明）"
+      ],
+      "business_process": [
+        "Manager 发起资金转账：从任意 source bank account 转至 destination account（2.1）",
+        "系统比对 source account number 与 destination account number",
+        "若两者相同，系统显示错误（system displays an error）"
+      ],
+      "business_rules": [
+        "source account number 与 destination account number 不得相同（不得为同一账号）",
+        "相同性的比对口径（是否忽略空格、是否区分大小写、是否按账号唯一标识比对）文档未明确，待确认",
+        "错误提示的具体文案与展现形式文档未明确，待确认"
+      ],
+      "inputs": [
+        "source account number（Payers account no）",
+        "destination account number（Payees account no）",
+        "Amount（Fund Transfer 模块字段，见 3.1）"
+      ],
+      "outputs": [
+        "系统显示错误提示（system displays an error）",
+        "具体错误文案与提示形式文档未明确，待确认"
+      ],
+      "normal_scenarios": [
+        "Manager 输入的 source 与 destination account numbers 为不同账号，不触发 F6 的错误"
+      ],
+      "exception_scenarios": [
+        "source account number 与 destination account number 相同，系统显示错误"
+      ],
+      "acceptance_criteria": [
+        "source 与 destination account numbers 不同时，不触发 F6 定义的错误",
+        "source 与 destination account numbers 相同时，系统显示错误",
+        "账号相同性的比对口径待业务确认",
+        "错误提示的具体文案待业务确认，判定以「系统显示错误」为准"
+      ],
+      "source_section": "Manager / 原编号 F6"
+    },
+    {
+      "requirement_id": "REQ-017",
+      "title": "If the source account does not...",
+      "description": "If the source account does not have the necessary balance, system displays an error",
+      "requirement_type": "Validation",
+      "user_roles": [
+        "Manager（3.3 该条归入 Manager）"
+      ],
+      "preconditions": [
+        "操作用户为 Manager 角色",
+        "Manager 已发起 Fund Transfer，并已指定 source account、destination account 与转账金额（具体功能入口与操作路径文档未明确，待确认）",
+        "系统可获取 source account 的余额信息（余额获取方式文档未明确，待确认）",
+        "银行站点运行于 Chrome 27 及以上版本（Section 1 全局说明）"
+      ],
+      "business_process": [
+        "Manager 发起资金转账：从任意 source bank account 转至 destination account（2.1）",
+        "系统判断 source account 是否具备完成本次转账所需的余额（necessary balance）",
+        "若 source account 不具备所需余额，系统显示错误（system displays an error）"
+      ],
+      "business_rules": [
+        "source account 必须具备完成转账所需的余额（necessary balance）",
+        "「necessary balance」的具体口径（是否等于转账金额、是否包含手续费、是否考虑冻结金额等）文档未明确，待确认",
+        "错误提示的具体文案与展现形式文档未明确，待确认"
+      ],
+      "inputs": [
+        "source account number（Payers account no）",
+        "destination account number（Payees account no）",
+        "Amount（转账金额）"
+      ],
+      "outputs": [
+        "系统显示错误提示（system displays an error）",
+        "具体错误文案与提示形式文档未明确，待确认"
+      ],
+      "normal_scenarios": [
+        "source account 具备完成本次转账所需的余额，不触发 F7 的错误"
+      ],
+      "exception_scenarios": [
+        "source account 不具备完成本次转账所需的余额（necessary balance），系统显示错误"
+      ],
+      "acceptance_criteria": [
+        "source account 余额满足本次转账所需余额时，不触发 F7 定义的错误",
+        "source account 余额不满足本次转账所需余额时，系统显示错误",
+        "「所需余额」的具体判定口径待业务确认，确认前无法构造确定的余额测试数据",
+        "错误提示的具体文案待业务确认，判定以「系统显示错误」为准"
+      ],
+      "source_section": "Manager / 原编号 F7"
+    },
+    {
+      "requirement_id": "REQ-018",
+      "title": "If the source account does not...",
+      "description": "If the source account does not associated with manager, System displays an error",
+      "requirement_type": "Validation / Permission",
+      "user_roles": [
+        "Manager（3.3 该条归入 Manager）"
+      ],
+      "preconditions": [
+        "操作用户为 Manager 角色",
+        "Manager 已发起 Fund Transfer 并已指定 source account（具体功能入口与操作路径文档未明确，待确认）",
+        "系统可判断 source account 与该 Manager 的关联关系（关联关系的存储与判断方式文档未明确，待确认）",
+        "银行站点运行于 Chrome 27 及以上版本（Section 1 全局说明）"
+      ],
+      "business_process": [
+        "Manager 发起资金转账：从 source bank account 转至 destination account（2.1）",
+        "系统校验 source account 是否与当前 Manager 关联",
+        "若 source account 未与该 Manager 关联，系统显示错误（System displays an error）"
+      ],
+      "business_rules": [
+        "source account 必须与执行转账的 Manager 相关联",
+        "「associated with manager」的具体关联定义与判定口径文档未明确，待确认",
+        "2.1 仅说明 Manager 可从任意 source bank account 转账，与本条校验的适用边界关系文档未进一步说明，待确认",
+        "错误提示的具体文案与展现形式文档未明确，待确认"
+      ],
+      "inputs": [
+        "source account number（Payers account no）",
+        "destination account number（Payees account no）",
+        "Amount（转账金额）",
+        "当前 Manager 的身份/关联信息"
+      ],
+      "outputs": [
+        "系统显示错误提示（System displays an error）",
+        "具体错误文案与提示形式文档未明确，待确认"
+      ],
+      "normal_scenarios": [
+        "source account 与执行转账的 Manager 存在关联关系，不触发 F8 的错误"
+      ],
+      "exception_scenarios": [
+        "source account 未与该 Manager 关联，系统显示错误"
+      ],
+      "acceptance_criteria": [
+        "source account 与当前 Manager 关联时，不触发 F8 定义的错误",
+        "source account 未与当前 Manager 关联时，系统显示错误",
+        "Manager 与 source account 关联关系的具体判定口径待业务确认，确认前无法构造确定的测试数据",
+        "错误提示的具体文案待业务确认，判定以「系统显示错误」为准"
+      ],
+      "source_section": "Manager / 原编号 F8"
+    },
+    {
+      "requirement_id": "REQ-019",
+      "title": "If the destination account num...",
+      "description": "If the destination account number is not valid, system displays an error",
+      "requirement_type": "Validation",
+      "user_roles": [
+        "Customer（2.1：Customer 可从其 own account 向任意 destination account 转账；3.3 该条归入 Customer）"
+      ],
+      "preconditions": [
+        "操作用户为 Customer 角色",
+        "Customer 已发起 Fund Transfer 并已输入 destination account number（具体功能入口与操作路径文档未明确，待确认）",
+        "银行站点运行于 Chrome 27 及以上版本（Section 1 全局说明）"
+      ],
+      "business_process": [
+        "Customer 发起资金转账：从其 own account 转至任意 destination account（2.1）",
+        "系统对 destination account number 进行校验",
+        "若 destination account number 无效，系统显示错误（system displays an error）"
+      ],
+      "business_rules": [
+        "destination account number 必须有效（valid）",
+        "「not valid」的具体判定标准（账号是否存在、格式、长度等）文档未明确，待确认",
+        "错误提示的具体文案与展现形式文档未明确，待确认"
+      ],
+      "inputs": [
+        "destination account number（Payees account no）",
+        "source account number（Payers account no，Customer 的 own account）",
+        "Amount（转账金额）"
+      ],
+      "outputs": [
+        "系统显示错误提示（system displays an error）",
+        "具体错误文案与提示形式文档未明确，待确认"
+      ],
+      "normal_scenarios": [
+        "Customer 输入的 destination account number 有效，不触发 F9 的错误"
+      ],
+      "exception_scenarios": [
+        "destination account number 无效（not valid），系统显示错误"
+      ],
+      "acceptance_criteria": [
+        "destination account number 有效时，不触发 F9 定义的错误",
+        "destination account number 无效时，系统显示错误",
+        "「无效账号」的判定口径待业务确认，确认前无法构造确定的测试数据",
+        "错误提示的具体文案待业务确认，判定以「系统显示错误」为准"
+      ],
+      "source_section": "Customer / 原编号 F9"
+    },
+    {
+      "requirement_id": "REQ-020",
+      "title": "If these source and destinatio...",
+      "description": "If these source and destination account numbers are same, system displays an error",
+      "requirement_type": "Validation",
+      "user_roles": [
+        "Customer（3.3 该条归入 Customer）"
+      ],
+      "preconditions": [
+        "操作用户为 Customer 角色",
+        "Customer 已发起 Fund Transfer 并已输入 source 与 destination account numbers（具体功能入口与操作路径文档未明确，待确认）",
+        "银行站点运行于 Chrome 27 及以上版本（Section 1 全局说明）"
+      ],
+      "business_process": [
+        "Customer 发起资金转账：从其 own account 转至任意 destination account（2.1）",
+        "系统比对 source account number 与 destination account number",
+        "若两者相同，系统显示错误（system displays an error）"
+      ],
+      "business_rules": [
+        "source account number 与 destination account number 不得相同（不得为同一账号）",
+        "相同性的比对口径（是否忽略空格、是否区分大小写）文档未明确，待确认",
+        "错误提示的具体文案与展现形式文档未明确，待确认"
+      ],
+      "inputs": [
+        "source account number（Payers account no）",
+        "destination account number（Payees account no）",
+        "Amount（转账金额）"
+      ],
+      "outputs": [
+        "系统显示错误提示（system displays an error）",
+        "具体错误文案与提示形式文档未明确，待确认"
+      ],
+      "normal_scenarios": [
+        "Customer 输入的 source 与 destination account numbers 为不同账号，不触发 F10 的错误"
+      ],
+      "exception_scenarios": [
+        "source account number 与 destination account number 相同，系统显示错误"
+      ],
+      "acceptance_criteria": [
+        "source 与 destination account numbers 不同时，不触发 F10 定义的错误",
+        "source 与 destination account numbers 相同时，系统显示错误",
+        "账号相同性的比对口径待业务确认",
+        "错误提示的具体文案待业务确认，判定以「系统显示错误」为准"
+      ],
+      "source_section": "Customer / 原编号 F10"
+    },
+    {
+      "requirement_id": "REQ-021",
+      "title": "If the source account does not...",
+      "description": "If the source account does not have the necessary balance, system displays an error",
+      "requirement_type": "Validation / Exception",
+      "user_roles": [
+        "Customer"
+      ],
+      "preconditions": [
+        "The actor is a logged-in Customer (Fund Transfer applicable roles per source document: Manager, Customer)",
+        "The Fund Transfer module is available and the Customer is initiating a transfer of funds from a source account to a destination account",
+        "Payers account no, Payees account no and Amount have been provided or are to be provided for the transfer",
+        "Other Fund Transfer customer-side validations (destination account validity F9, same source/destination account F10, source account ownership F12) are separate requirements and are not restated as preconditions of this requirement",
+        "Limits of the evaluation scope: non-functional testing, performance/stress testing and automation testing are declared out of scope; the site is stated to be compatible only with Chrome version 27 and above"
+      ],
+      "business_process": [
+        "Customer opens the Fund Transfer function",
+        "Customer provides the source account (Payers account no), the destination account (Payees account no) and the transfer Amount",
+        "Customer triggers Submit to perform the fund transfer (Reset is listed as an available control in the Fund Transfer module; its behaviour is not specified in the source document)",
+        "The system checks whether the source account has the necessary balance for the transfer",
+        "If the source account does not have the necessary balance, the system displays an error"
+      ],
+      "business_rules": [
+        "For the Customer role, if the source account does not have the necessary balance, the system displays an error (source F11)",
+        "A Customer may transfer funds from his own account to any destination account (Section 2.1); the ownership check itself is covered by separate requirement F12",
+        "The exact meaning of \"necessary balance\" is not further defined in the source document — whether it refers only to the entered Amount, or to Amount plus any charge / minimum balance requirement, is TBD",
+        "The source document does not define the relative priority or execution order among the multiple Fund Transfer validation rules (F9-F12) — do not assume which rule is evaluated first (TBD)"
+      ],
+      "inputs": [
+        "Payers account no (source account)",
+        "Payees account no (destination account)",
+        "Amount (transfer amount)",
+        "Source account available balance (system-held data used by this check, not a user input)"
+      ],
+      "outputs": [
+        "System displays an error when the source account does not have the necessary balance",
+        "The specific error message text and display form are not specified in the source document (TBD)",
+        "Whether the transfer itself is blocked / not executed beyond displaying the error is not explicitly stated in the source document (TBD)"
+      ],
+      "normal_scenarios": [
+        "Customer transfers funds from his own account to a destination account where the source account has the necessary balance — no balance-related error is triggered by this requirement (business context supported by Section 2.1)",
+        "The resulting successful transfer outcome (e.g. account balances updated, confirmation output) is not described in this requirement or elsewhere in the provided document (TBD)"
+      ],
+      "exception_scenarios": [
+        "Customer submits a transfer whose Amount is greater than the balance available in the source account",
+        "Customer submits a transfer while the source account has no available balance sufficient for the entered amount",
+        "Customer enters a transfer amount while the source account balance is below the amount required by the system (exact required amount definition TBD)"
+      ],
+      "acceptance_criteria": [
+        "When a Customer performs a fund transfer and the source account does not have the necessary balance, the system displays an error",
+        "When the source account has the necessary balance, this requirement does not mandate an error to be displayed",
+        "The precise definition of \"necessary balance\" and the exact error message / presentation must be confirmed by the business before being asserted as a fixed expectation (TBD, not specified in source document)"
+      ],
+      "source_section": "Customer / 原编号 F11"
+    },
+    {
+      "requirement_id": "REQ-022",
+      "title": "If the source account is not a...",
+      "description": "If the source account is not associate with customer itself, System displays an error.",
+      "requirement_type": "Permission / Validation",
+      "user_roles": [
+        "Customer"
+      ],
+      "preconditions": [
+        "The actor is a logged-in Customer (Fund Transfer applicable roles per source document: Manager, Customer)",
+        "The Fund Transfer module is available and the Customer is initiating a transfer by specifying a source account and a destination account",
+        "Payers account no, Payees account no and Amount have been provided or are to be provided",
+        "Other Fund Transfer customer-side validations (destination account validity F9, same account F10, insufficient balance F11) are separate requirements and are not restated as preconditions of this requirement"
+      ],
+      "business_process": [
+        "Customer opens the Fund Transfer function",
+        "Customer provides the source account (Payers account no), the destination account (Payees account no) and the Amount",
+        "Customer triggers Submit",
+        "The system checks whether the specified source account is associated with the Customer himself",
+        "If the source account is not associated with the Customer, the system displays an error"
+      ],
+      "business_rules": [
+        "For the Customer role, the source account of a fund transfer must be associated with the Customer himself (source F12)",
+        "A Customer may transfer funds only from his \"own\" account; the destination may be any account (Section 2.1)",
+        "How the system determines that an account \"is associated with\" a Customer is not described in the source document (TBD)",
+        "Whether this check is applied before, after or together with the other Customer-side transfer validations (F9-F11) is not specified (TBD)"
+      ],
+      "inputs": [
+        "Payers account no (source account)",
+        "Payees account no (destination account)",
+        "Amount (transfer amount)",
+        "Identity / association relationship between the logged-in Customer and the source account (system-held data, not a user input)"
+      ],
+      "outputs": [
+        "System displays an error when the specified source account is not associated with the Customer himself",
+        "The specific error message text and display form are not specified in the source document (TBD)",
+        "Any additional consequence beyond displaying the error (e.g. whether the transfer is refused) is not explicitly stated (TBD)"
+      ],
+      "normal_scenarios": [
+        "Customer performs a transfer where the source account is his own account — no ownership error is triggered by this requirement (supported by Section 2.1)"
+      ],
+      "exception_scenarios": [
+        "Customer specifies a source account that belongs to another customer and is not associated with himself",
+        "Customer specifies a source account number that has no association with his Customer profile"
+      ],
+      "acceptance_criteria": [
+        "When the specified source account is not associated with the Customer himself, the system displays an error",
+        "When the specified source account is associated with the Customer himself, this requirement does not mandate an error to be displayed",
+        "The exact association model and error message must be confirmed by the business before being treated as fixed expectations (TBD)"
+      ],
+      "source_section": "Customer / 原编号 F12"
+    },
+    {
+      "requirement_id": "REQ-023",
+      "title": "If Customer ID is invalid",
+      "description": "If Customer ID is invalid, system displays an error.",
+      "requirement_type": "Validation",
+      "user_roles": [
+        "Manager"
+      ],
+      "preconditions": [
+        "The actor is a logged-in Manager (New Account applicable role per source document: Manager)",
+        "The New Account function is available and the Manager is adding a new account for an existing customer",
+        "The system provides two account types: Saving and Current (Section 2.2)",
+        "Other New Account validations (initial deposit minimum F31, customer-manager association F32) are separate requirements and are not restated as preconditions of this requirement"
+      ],
+      "business_process": [
+        "Manager opens the New Account function",
+        "Manager provides the Customer Id, selects the Account Type (Saving or Current) and enters the Initial deposit",
+        "Manager triggers Submit to create the new account",
+        "The system validates whether the Customer ID is valid",
+        "If the Customer ID is invalid, the system displays an error"
+      ],
+      "business_rules": [
+        "For the Manager role, if the Customer ID is invalid, the system displays an error (source F30)",
+        "Documented Customer Id field constraints: Customer ID is required (T1); special characters are not allowed (T2); characters are not allowed (T3); the first character cannot have a space (T3.1)",
+        "Whether the \"invalid\" condition of F30 is defined exclusively by T1/T2/T3/T3.1 is not explicitly stated in the source document (TBD)",
+        "A Manager can add a new account only for an existing customer (Section 2.2); how the system determines whether a Customer ID represents an existing customer is not further described (TBD)"
+      ],
+      "inputs": [
+        "Customer Id",
+        "Account Type (Saving or Current)",
+        "Initial deposit",
+        "Submit / Reset controls (Reset behaviour is not specified in the source document)"
+      ],
+      "outputs": [
+        "System displays an error when the Customer ID is invalid",
+        "The specific error message text and display form are not specified in the source document (TBD)",
+        "No successful-creation output (e.g. generated account number, confirmation message) is described in the source document (TBD)"
+      ],
+      "normal_scenarios": [
+        "Manager provides a valid Customer ID when adding a new account — no invalid-Customer-ID error is triggered by this requirement"
+      ],
+      "exception_scenarios": [
+        "Manager provides a Customer ID that does not identify an existing customer",
+        "Manager provides a Customer ID that does not satisfy the documented Customer Id field constraints (blank, containing special characters, containing characters, beginning with a space) — the mapping of these constraints to F30 \"invalid\" is TBD"
+      ],
+      "acceptance_criteria": [
+        "When a Manager enters an invalid Customer ID during New Account creation, the system displays an error",
+        "When the entered Customer ID is valid, this requirement does not mandate an error to be displayed",
+        "The precise definition of an invalid Customer ID and the exact error message must be confirmed by the business before being asserted as fixed expectations (TBD)"
+      ],
+      "source_section": "Manager / 原编号 F30"
+    },
+    {
+      "requirement_id": "REQ-024",
+      "title": "If initial deposit is less tha...",
+      "description": "If initial deposit is less than 500, System displays an error.",
+      "requirement_type": "Business Rule / Validation",
+      "user_roles": [
+        "Manager"
+      ],
+      "preconditions": [
+        "The actor is a logged-in Manager (New Account applicable role per source document: Manager)",
+        "The New Account function is available and the Manager is adding a new account for an existing customer",
+        "A Customer Id has been provided and an Account Type (Saving or Current) has been selected",
+        "Other New Account validations (invalid Customer ID F30, customer-manager association F32) are separate requirements and are not restated as preconditions of this requirement"
+      ],
+      "business_process": [
+        "Manager opens the New Account function",
+        "Manager provides the Customer Id, selects the Account Type (Saving or Current) and enters the Initial deposit amount",
+        "Manager triggers Submit",
+        "The system checks the entered initial deposit against the stated minimum",
+        "If the initial deposit is less than 500, the system displays an error"
+      ],
+      "business_rules": [
+        "For the Manager role, if the initial deposit is less than 500, the system displays an error (source F31)",
+        "The implied threshold is a minimum initial deposit of 500; the source document states only that values below 500 produce an error",
+        "The currency or unit of the value 500 is not specified in the source document (TBD)",
+        "Behaviour at exactly 500 is not explicitly stated beyond this rule — the source document only defines values \"less than 500\" as producing an error (TBD)",
+        "Whether the Initial deposit field is mandatory or whether a blank/empty value is rejected is not specified for New Account in the source document (the must-not-be-blank rule T88 is documented for the Fund Transfer Amount field) (TBD)",
+        "Whether the minimum initial deposit differs between Savings and Current accounts is not specified in the source document (TBD)"
+      ],
+      "inputs": [
+        "Customer Id",
+        "Account Type (Saving or Current)",
+        "Initial deposit amount"
+      ],
+      "outputs": [
+        "System displays an error when the initial deposit is less than 500",
+        "The specific error message text and display form are not specified in the source document (TBD)",
+        "Whether the account creation is refused beyond displaying the error is not explicitly stated (TBD)"
+      ],
+      "normal_scenarios": [
+        "Manager enters an initial deposit that is not less than 500 — no minimum-deposit error is triggered by this requirement"
+      ],
+      "exception_scenarios": [
+        "Manager enters an initial deposit amount below 500 for a Savings account",
+        "Manager enters an initial deposit amount below 500 for a Current account",
+        "Manager enters a zero or negative initial deposit — whether negative values are handled by this rule or rejected elsewhere is not specified (TBD)"
+      ],
+      "acceptance_criteria": [
+        "When a Manager enters an initial deposit less than 500 during New Account creation, the system displays an error",
+        "When the entered initial deposit is not less than 500, this requirement does not mandate an error to be displayed",
+        "The currency/unit of the threshold and the expected behaviour at exactly 500 must be confirmed by the business before being asserted as fixed expectations (TBD)"
+      ],
+      "source_section": "Manager / 原编号 F31"
+    },
+    {
+      "requirement_id": "REQ-025",
+      "title": "If Customer Id does not associ...",
+      "description": "If Customer Id does not associate with manager, System displays an error.",
+      "requirement_type": "Permission / Validation",
+      "user_roles": [
+        "Manager"
+      ],
+      "preconditions": [
+        "The actor is a logged-in Manager (New Account applicable role per source document: Manager)",
+        "The New Account function is available and the Manager is adding a new account for an existing customer",
+        "The system provides two account types: Saving and Current (Section 2.2)",
+        "Other New Account validations (invalid Customer ID F30, initial deposit minimum F31) are separate requirements and are not restated as preconditions of this requirement"
+      ],
+      "business_process": [
+        "Manager opens the New Account function",
+        "Manager provides the Customer Id, selects the Account Type (Saving or Current) and enters the Initial deposit",
+        "Manager triggers Submit",
+        "The system checks whether the provided Customer Id is associated with this Manager",
+        "If the Customer Id does not associate with the Manager, the system displays an error"
+      ],
+      "business_rules": [
+        "For the Manager role, if the Customer Id does not associate with the Manager, the system displays an error (source F32)",
+        "A Manager can add a new account for an existing customer (Section 2.2)",
+        "How the system establishes that a Customer Id \"associates with\" a specific Manager (e.g. relationship model, ownership or assignment) is not described in the source document (TBD)",
+        "Whether all Managers may act on any Customer Id or whether restrictions exist is not specified beyond this rule (TBD)",
+        "The relative order or priority of this check against F30 and F31 is not specified (TBD)"
+      ],
+      "inputs": [
+        "Customer Id",
+        "Account Type (Saving or Current)",
+        "Initial deposit",
+        "Association relationship between the logged-in Manager and the Customer Id (system-held data, not a user input)"
+      ],
+      "outputs": [
+        "System displays an error when the Customer Id does not associate with the Manager",
+        "The specific error message text and display form are not specified in the source document (TBD)",
+        "Any further consequence beyond displaying the error (e.g. whether account creation is refused) is not explicitly stated (TBD)"
+      ],
+      "normal_scenarios": [
+        "Manager enters a Customer Id that is associated with that Manager — no association error is triggered by this requirement"
+      ],
+      "exception_scenarios": [
+        "Manager enters a Customer Id that is not associated with that Manager",
+        "Manager enters a Customer Id belonging to a customer managed by a different manager — the manager-customer assignment model itself is TBD"
+      ],
+      "acceptance_criteria": [
+        "When the entered Customer Id does not associate with the Manager performing the operation, the system displays an error",
+        "When the entered Customer Id is associated with the Manager, this requirement does not mandate an error to be displayed",
+        "The definition of the Manager-Customer association and the exact error message must be confirmed by the business before being asserted as fixed expectations (TBD)"
+      ],
+      "source_section": "Manager / 原编号 F32"
+    }
+  ]
+}

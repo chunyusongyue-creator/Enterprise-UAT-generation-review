@@ -1,0 +1,14 @@
+{
+  "requirements": [
+    {
+      "requirement_id": "REQ-001",
+      "title": "RUN_B_ACCOUNT account management",
+      "description": "RUN_B_ACCOUNT: the customer manages an account.",
+      "acceptance_criteria": [
+        "RUN_B_ACCOUNT: Given an active account, when updated, then the account change is accepted."
+      ],
+      "business_rules": [],
+      "source": "concurrency fixture B"
+    }
+  ]
+}

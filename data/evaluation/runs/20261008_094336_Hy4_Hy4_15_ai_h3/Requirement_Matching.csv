@@ -1,0 +1,12 @@
+﻿No.,Case ID,Source Requirement ID,Requirement ID,Requirement Match,Gap Type,Scoring Eligibility,Scoreable Requirement ID,Full Gap Requirement ID,Missing Requirement ID,Title
+1,AI-TC-001,,REQ-001,Matched,VALID,Eligible,REQ-001,,,Customer Id containing special characters is rejected
+2,AI-TC-002,,REQ-002,Matched,VALID,Eligible,REQ-002,,,Customer Id containing alphabetic characters is rejected
+3,AI-TC-003,,REQ-003,Matched,VALID,Eligible,REQ-003,,,Transaction is rejected when Payers Account Number is left blank
+4,AI-TC-004,,REQ-007,Matched,VALID,Eligible,REQ-007,,,Transaction is rejected when the Amount field is left blank
+5,AI-TC-005,,REQ-009,Matched,VALID,Eligible,REQ-009,,,Transaction is rejected when source account number equals destination account number
+6,AI-TC-006,,REQ-010,Matched,VALID,Eligible,REQ-010,,,Transaction is rejected when the source account lacks the balance required for the entered amount
+7,AI-TC-007,,REQ-011,Matched,VALID,Eligible,REQ-011,,,Transaction is rejected when the source account is not associated with the manager
+8,AI-TC-008,,REQ-012,Matched,VALID,Eligible,REQ-012,,,Transaction is rejected when the destination account number is not valid
+9,AI-TC-009,,REQ-013,Matched,VALID,Eligible,REQ-013,,,Manager submits a fund transfer with a source (payer's) account that is not associated with the entered customer
+10,AI-TC-010,,REQ-014,Matched,VALID,Eligible,REQ-014,,,经理提交请求时使用业务方确认的无效 Customer ID，系统显示错误（Customer ID 格式规则与录入入口待业务确认，确认前暂缓执行）
+11,AI-TC-012,,REQ-015,Matched,VALID,Eligible,REQ-015,,,经理使用有效但未与其关联的 Customer ID 提交请求，系统显示错误

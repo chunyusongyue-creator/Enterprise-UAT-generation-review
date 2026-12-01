@@ -1,0 +1,25 @@
+{
+  "baseline_id": "BANK_UAT_CHAT_BASELINE_BEFORE_PHASE12",
+  "python": "3.12.10",
+  "git": {
+    "available": false,
+    "note": "not a git repository"
+  },
+  "sources": {
+    "app.py": "805ddbb7b3f7a76f459a4aa367c66d36a1939381247708f5429c9b06aedf8839",
+    "ai_main.py": "f57d4914343f0990ea54fd671a253c34326c50da32c07d821b60bd6ea54f3442",
+    "src/uat_chat/assistant.py": "40e11841701a2a61de65c9ea0bae2cf85a926070251423de91965d4589770372",
+    "src/uat_chat/local_review.py": "45dce0d0af32a3f071a2797610f64a9da0146afc5e94cfeb88f92c23158dc55d",
+    "src/uat_chat/repair_controller.py": "590d5cd2828292abdfa9f4ad1db8aeb66f79c60661e24f9191b758206e5e183d",
+    "src/uat_chat/actions.py": "d9184dd2c798800f7464262a10cb0886d0873e5708e3df31e01f1b0ebab29e5d",
+    "src/uat_chat/memory.py": "92237b08cd78085d5a39a8c595a1b073e47049fdde84dafbcc2547214d9ed6ec",
+    "src/uat_chat/case_context.py": "1f2ded9b57bc4e85f3b6a95a92e317a0bd171bad17c5a65c15dca7ba1a2b3745",
+    "src/uat_chat/ui.py": "1d7b7f6df649b139c476575c0e99ca99b63f3f5995bab482e28daf0b9468bfdc",
+    "src/review/ai_test_case_reviewer.py": "f40418fd0fd4e6944fc1b468b197f7464833c758911337e406420b08b8b2a02d",
+    "bank_uat/candidate_validation.py": "f5c0b18b637143eb549eb0cd21529ae8a28ce87793c61136cc9720f489682cef",
+    "src/generation/ai_test_case_generator.py": "d002b7a831d6aa8a8aa33b257f234df0396cc4d2261fe360c63123f009fb7e24",
+    "src/generation/ai_test_case_generator_h2_DeepSeek.py": "3857f2f9872b1715c79af5f67bb7959e018debc290ed18c913d708a96e85e39e",
+    "src/generation/ai_test_case_generator_h4_Hy4.py": "f2133f95096b1d6b6c69d54a983e6d61b9ef116699da73e7b2325b52dac0ff3e",
+    "src/generation/ai_test_case_generator_h3_GLM53.py": "b91cc4fb3c7dd2481763a8ef922b035e10f0d98609929fee603dae66c1f1dafb"
+  }
+}

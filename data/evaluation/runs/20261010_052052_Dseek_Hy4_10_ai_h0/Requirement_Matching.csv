@@ -1,0 +1,21 @@
+﻿No.,Case ID,Source Requirement ID,Requirement ID,Requirement Match,Gap Type,Scoring Eligibility,Scoreable Requirement ID,Full Gap Requirement ID,Missing Requirement ID,Title
+1,AI-TC-001,,REQ-001,Matched,VALID,Eligible,REQ-001,,,Manager 为既有客户新增账户时提供了 Customer Id
+2,AI-TC-002,,REQ-001,Matched,VALID,Eligible,REQ-001,,,Manager 新增账户时未提供 Customer Id
+3,AI-TC-003,,REQ-002,Matched,VALID,Eligible,REQ-002,,,Customer Id 的首个字符不是空格
+4,AI-TC-004,,REQ-002,Matched,VALID,Eligible,REQ-002,,,Customer Id 的首个字符为空格
+5,AI-TC-005,,REQ-003,Matched,VALID,Eligible,REQ-003,,,Fund Transfer 输入内容中不含特殊字符
+6,AI-TC-006,,REQ-003,Matched,VALID,Eligible,REQ-003,,,Fund Transfer 输入内容中包含特殊字符
+7,AI-TC-007,,REQ-004,Matched,VALID,Eligible,REQ-004,,,已填写 Payees Account Number
+8,AI-TC-008,,REQ-004,Matched,VALID,Eligible,REQ-004,,,Payees Account Number 为空
+9,AI-TC-009,,REQ-005,Matched,VALID,Eligible,REQ-005,,,输入内容中不含字符（符合该字段的类型要求）
+10,AI-TC-010,,REQ-005,Matched,VALID,Eligible,REQ-005,,,输入内容中包含字符
+11,AI-TC-011,,REQ-006,Matched,VALID,Eligible,REQ-006,,,已填写 Description
+12,AI-TC-012,,REQ-006,Matched,VALID,Eligible,REQ-006,,,Description 为空
+13,AI-TC-013,,REQ-007,Matched,VALID,Eligible,REQ-007,,,source 与 destination account numbers 均有效
+14,AI-TC-014,,REQ-007,Matched,VALID,Eligible,REQ-007,,,source 与 destination account numbers 无效
+15,AI-TC-015,,REQ-008,Matched,VALID,Eligible,REQ-008,,,source 与 destination account numbers 不相同
+16,AI-TC-016,,REQ-008,Matched,VALID,Eligible,REQ-008,,,source 与 destination account numbers 相同
+17,AI-TC-017,,REQ-009,Matched,VALID,Eligible,REQ-009,,,Customer 以 Customer 角色执行 Fund Transfer，源账户具备必要余额，系统不触发余额不足错误。
+18,AI-TC-018,,REQ-009,Matched,VALID,Eligible,REQ-009,,,Customer 以 Customer 角色执行 Fund Transfer，源账户不具备必要余额（余额不足），系统显示错误。
+19,AI-TC-019,,REQ-010,Matched,VALID,Eligible,REQ-010,,,Manager 以 Manager 角色执行 New Account，initial deposit 小于 500，系统显示错误。
+20,AI-TC-020,,REQ-010,Matched,VALID,Eligible,REQ-010,,,Manager 以 Manager 角色执行 New Account，initial deposit 恰好等于阈值 500，系统不触发错误。

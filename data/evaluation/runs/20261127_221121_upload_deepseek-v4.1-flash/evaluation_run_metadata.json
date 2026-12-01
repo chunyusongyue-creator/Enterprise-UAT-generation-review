@@ -1,0 +1,51 @@
+{
+  "schema_version": "UAT_EVALUATION_RUN_V1",
+  "created_at": "2026-11-27T22:11:21+08:00",
+  "status": "COMPLETED",
+  "run_id": "",
+  "source": "upload",
+  "source_label": "upload:uat__AI_UAT_2_人工手写案例.xlsx",
+  "uat_path": "C:\\Users\\Lenovo\\Desktop\\中银python\\data\\output\\_scoring_uploads\\dd15979f9e057f13\\uat__AI_UAT_2_人工手写案例.xlsx",
+  "requirements_path": "C:\\Users\\Lenovo\\Desktop\\中银python\\data\\output\\_scoring_uploads\\4693386150b5aaed\\requirements__Requirements_Base.json",
+  "evaluation_model": "deepseek-v4.1-flash",
+  "evaluation_backend": "direct_api",
+  "evaluator_backend": "direct_api",
+  "evaluator_model_id": "deepseek-v4.1-flash",
+  "scoring_input": {
+    "source_run_id": "",
+    "source_generation": {
+      "run_id": "",
+      "backend": "",
+      "model": "",
+      "generator_prompt_version": ""
+    },
+    "uat_sha256": "dd15979f9e057f139996130a06610f9e129e619272f6d208938ee26b376df6e8",
+    "requirements_sha256": "4693386150b5aaed5afee6728267a3897d5ffcd27e604ad07d2140ef01645d8f",
+    "scored_case_count": 3
+  },
+  "evaluator_model_label": "DeepSeek V4.1 Flash",
+  "evaluation_prompt_version": "1.2.1",
+  "evaluation_prompt_sha256": "39d939f6c5270e20f35d284061ab9e2cb0fbaa3e26013edf48e285169ebba4d9",
+  "rubric_version": "1.2.1",
+  "scored_at": "2026-11-27T22:11:21+08:00",
+  "fallback_evaluator": true,
+  "fallback_reason": "Operator selected the configured DeepSeek fallback evaluator.",
+  "model": "deepseek-v4.1-flash",
+  "setting_sources": "project",
+  "timeout_seconds": 600,
+  "initial_batch_size": 10,
+  "total_cases": 3,
+  "matched_cases": 3,
+  "eligible_for_scoring": 3,
+  "successfully_scored": 3,
+  "failed_or_not_scored": 0,
+  "full_gap_na": 0,
+  "latest_result_path": "C:\\Users\\Lenovo\\Desktop\\中银python\\data\\evaluation\\evaluation_results.json",
+  "archive_result_path": "C:\\Users\\Lenovo\\Desktop\\中银python\\data\\evaluation\\runs\\20261127_221121_upload_deepseek-v4.1-flash\\evaluation_results.json",
+  "ac_statistics": {
+    "available": false,
+    "reason": "UPLOAD_SOURCE"
+  },
+  "score_dimensions_unchanged": true,
+  "model_calls_made_by_python_weights": false
+}

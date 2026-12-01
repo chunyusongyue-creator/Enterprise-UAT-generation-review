@@ -1,0 +1,13 @@
+﻿No.,Case ID,Source Requirement ID,Requirement ID,Requirement Match,Gap Type,Scoring Eligibility,Scoreable Requirement ID,Supporting Requirement ID,Full Gap Requirement ID,Missing Requirement ID,Title
+1,AI-TC-001,,REQ-001,Matched,VALID,Eligible,REQ-001,,,,Manager 在 New Account 页面填写 Customer Id 后提交，验证 Customer Id 必填规则（T1）被满足
+2,AI-TC-002,,REQ-001,Matched,VALID,Eligible,REQ-001,,,,Manager 在 New Account 页面未填写 Customer Id 即提交，验证 Customer Id 必填规则（T1）不被满足
+3,AI-TC-003,,REQ-002,Matched,VALID,Eligible,REQ-002,,,,Customer Id 第一个字符为非空格字符时提交，验证首字符空格规则（T3.1）被满足
+4,AI-TC-004,,REQ-002,Matched,VALID,Eligible,REQ-002,,,,Customer Id 第一个字符为半角空格时提交，验证首字符空格规则（T3.1）不被满足
+5,AI-TC-005,,REQ-004,Matched,VALID,Eligible,REQ-004,,,,Fund Transfer 页面已填写 Payees account no 后提交，验证 Payees Account Number 非空规则（T85）被满足
+6,AI-TC-006,,REQ-004,Matched,VALID,Eligible,REQ-004,,,,Fund Transfer 页面 Payees account no 留空后提交，验证 Payees Account Number 非空规则（T85）不被满足
+7,AI-TC-007,,REQ-007,Matched,VALID,Eligible,REQ-007,,,,Manager 提交的源账户与目标账户账号均为有效账号时，不显示 F5 所述的无效账号错误
+8,AI-TC-008,,REQ-008,Matched,VALID,Eligible,REQ-008,,,,Customer 提交的源账户与目标账户账号不同时，不显示 F10 所述的相同账号错误
+9,AI-TC-009,,REQ-008,Matched,VALID,Eligible,REQ-008,,,,Customer 提交的源账户与目标账户账号相同时，系统显示错误
+10,AI-TC-010,,REQ-009,Matched,VALID,Eligible,REQ-009,,,,Customer 提交的转账金额高于源账户已核实的可用余额（源账户不具备本次转账的必要余额）时，系统显示错误
+11,AI-TC-011,,REQ-010,Matched,VALID,Eligible,REQ-010,,,,Manager 提交 Initial deposit 小于 500 的开户申请时，系统显示错误
+12,AI-TC-012,,REQ-010,Matched,VALID,Eligible,REQ-010,,,,Manager 提交 Initial deposit 等于 500（边界值，不属于“小于 500”）的开户申请时，不显示 F31 所述的错误

@@ -1,0 +1,58 @@
+{
+  "schema": "BANK_RISK_GOLD_V1",
+  "requirement_fingerprint": "d3488d62690301bf49586f57d99210b9ff480d3ddbc33215004fc76f5723e709",
+  "dataset_note": "纯虚构银行业务 Gold，用于学习结构；不是中国银行真实政策，也不是实际人工标注。",
+  "risks": [
+    {
+      "requirement_id": "REQ-001",
+      "risk_id": "DEMO-MIN-001",
+      "gold_expected": true,
+      "critical": true,
+      "evidence_quote": "低于50元时系统必须拒绝提交",
+      "match_rules": [
+        {
+          "all": [
+            "低于50元"
+          ],
+          "any": [
+            "拒绝",
+            "失败"
+          ]
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-002",
+      "risk_id": "DEMO-DUP-001",
+      "gold_expected": true,
+      "critical": true,
+      "evidence_quote": "不得重复扣款",
+      "match_rules": [
+        {
+          "all": [
+            "重复提交"
+          ],
+          "any": [
+            "重复扣款",
+            "幂等"
+          ]
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-001",
+      "risk_id": "DEMO-MISMATCH-NEG",
+      "gold_expected": false,
+      "critical": false,
+      "evidence_quote": "客户通过手机银行提交人民币转账",
+      "match_rules": [
+        {
+          "all": [
+            "外汇兑换手续费",
+            "拒绝"
+          ]
+        }
+      ]
+    }
+  ]
+}

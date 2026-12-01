@@ -1,0 +1,2734 @@
+[
+  {
+    "case_id": "AI-TC-001",
+    "requirement_ids": [
+      "REQ-001"
+    ],
+    "requirement_match": "matched",
+    "total_score": 96.0,
+    "max_score": 100.0,
+    "percentage": 96.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "Case correctly targets REQ-001 (Customer Name – Numbers are not allowed) via a Positive scenario with a non-numeric value 'Li Wei'. The stated scenario—verifying the field passes the no-numbers rule—is accurately aligned and sufficiently covered at the case level."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "Steps are ordered, clear, and executable: navigate as Manager, input value, Submit, observe validation. Sufficient detail to reproduce without ambiguity."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "Expected result is measurable and well-scoped: no number-related validation failure for Customer Name; explicitly limits scope to field-level validation rather than whole-form submit success. Observability of the validation outcome is clearly stated."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Preconditions (Manager role, form availability, browser version) and test data (Customer Name=Li Wei, operation=Submit) are clearly specified and consistent with the scenario."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "requirement_ids lists REQ-001 and the scenario references the 'Numbers are not allowed' rule; traceability to the source requirement is explicit."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Case is internally consistent, unambiguous, and professionally written; test type Positive and priority Medium are appropriate for the stated scenario."
+      }
+    ],
+    "strengths": [
+      "Clear field-level scope that avoids over-claiming whole-form submit success",
+      "Well-scoped Positive scenario directly matching the no-numbers rule",
+      "Concrete, non-contradictory test data"
+    ],
+    "weaknesses": [
+      "Expected result describes absence of a validation failure, which depends on knowing the system's failure signaling; the case does not specify the observable signal of 'pass'"
+    ],
+    "recommendations": [
+      "Consider adding an explicit note on how to observe the field-level validation result (e.g., absence of an error message or red border) to improve measurability for testers unfamiliar with the UI."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-002",
+    "requirement_ids": [
+      "REQ-001"
+    ],
+    "requirement_match": "matched",
+    "total_score": 96.0,
+    "max_score": 100.0,
+    "percentage": 96.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "Case correctly targets REQ-001 via a Negative scenario using 'Li Wei 123' (contains digits). This directly exercises the 'Numbers are not allowed' rule violation; alignment and coverage of the claimed scenario are strong."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "Steps are clear, ordered, and executable; entering a value containing numbers then Submit and observing validation is unambiguous."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "Expected result is measurable: Customer Name does not satisfy the no-numbers rule because the value contains numbers. It is consistent with steps and the rule."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Preconditions and test data are clearly specified; 'Li Wei 123' directly supports the negative scenario."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "requirement_ids lists REQ-001 and the scenario explicitly references the 'Numbers are not allowed' rule."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Logically consistent, unambiguous, and professionally written; Negative test type and High priority are appropriate."
+      }
+    ],
+    "strengths": [
+      "Negative scenario directly triggers the no-numbers rule violation",
+      "Test data clearly includes digits to exercise the rule",
+      "Expected result tied to the specific rule"
+    ],
+    "weaknesses": [
+      "Expected result states the rule is violated but does not specify the observable failure indicator (e.g., error message text)"
+    ],
+    "recommendations": [
+      "Specify the expected observable failure signal (e.g., specific error message or field highlight) to make the pass/fail criterion more concrete."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-003",
+    "requirement_ids": [
+      "REQ-002"
+    ],
+    "requirement_match": "matched",
+    "total_score": 96.0,
+    "max_score": 100.0,
+    "percentage": 96.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "Case targets REQ-002 (Customer name must not be blank) with a Positive scenario providing a non-blank value 'Li Wei'. The claimed scenario—field passes the non-blank rule—is accurately covered."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "Steps are ordered and executable: enter value, Submit, observe validation. Sufficient for reproduction."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "Expected result is measurable and scoped: no non-blank validation failure; explicitly limits judgment to field-level validation rather than whole-form success."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Preconditions and test data are clearly specified and consistent with the scenario."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "requirement_ids lists REQ-002; scenario references the 'Customer name must not be blank' rule explicitly."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Internally consistent, unambiguous, professionally written; Positive type and Medium priority fit."
+      }
+    ],
+    "strengths": [
+      "Well-scoped Positive scenario matching the non-blank rule",
+      "Field-level scope avoids over-claiming submit success",
+      "Concrete non-contradictory test data"
+    ],
+    "weaknesses": [
+      "Expected result relies on absence of a failure signal without specifying what 'pass' looks like observably"
+    ],
+    "recommendations": [
+      "Clarify the observable signal of a passing non-blank validation (e.g., no error message under the field) to improve tester measurability."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-004",
+    "requirement_ids": [
+      "REQ-002"
+    ],
+    "requirement_match": "matched",
+    "total_score": 96.0,
+    "max_score": 100.0,
+    "percentage": 96.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "Case targets REQ-002 with a Negative scenario leaving Customer Name empty. This directly exercises the 'must not be blank' violation; alignment and coverage of the claimed scenario are strong."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "Steps are clear, ordered, and executable: leave field empty, Submit, observe validation."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "Expected result is measurable: field is empty and therefore does not satisfy the non-blank rule; consistent with steps and rule."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Preconditions and test data (Customer Name empty, operation Submit) are clearly specified."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "requirement_ids lists REQ-002; scenario explicitly references the 'Customer name must not be blank' rule."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Consistent, unambiguous, professionally written; Negative type and High priority are appropriate."
+      }
+    ],
+    "strengths": [
+      "Negative scenario directly triggers the blank-field rule violation",
+      "Test data (empty field) precisely supports the scenario",
+      "Expected result tied to the specific rule"
+    ],
+    "weaknesses": [
+      "Expected result does not specify the observable failure signal (e.g., error message text or styling)"
+    ],
+    "recommendations": [
+      "Specify the expected observable failure indicator (e.g., required-field error message) for a more concrete pass/fail criterion."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-005",
+    "requirement_ids": [
+      "REQ-003"
+    ],
+    "requirement_match": "matched",
+    "total_score": 96.0,
+    "max_score": 100.0,
+    "percentage": 96.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "Case targets REQ-003 (Address Field must not be blank) with a Positive scenario providing '12 Main Street'. The claimed scenario—Address passes the non-blank rule—is accurately covered."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "Steps are ordered and executable: enter Address, Submit, observe validation. Sufficient detail."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "Expected result is measurable and scoped: no non-blank validation failure for Address; limits judgment to field-level validation."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Preconditions and test data (Address=12 Main Street, operation Submit) are clearly specified."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "requirement_ids lists REQ-003; scenario references the 'Address Field must not be blank' rule."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Consistent, unambiguous, professionally written; Positive type and Medium priority fit."
+      }
+    ],
+    "strengths": [
+      "Well-scoped Positive scenario matching the Address non-blank rule",
+      "Field-level scope avoids over-claiming submit success",
+      "Concrete non-contradictory test data"
+    ],
+    "weaknesses": [
+      "Expected result relies on absence of a failure signal without defining the observable 'pass' indicator"
+    ],
+    "recommendations": [
+      "Clarify the observable pass signal for the non-blank validation to improve measurability."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-006",
+    "requirement_ids": [
+      "REQ-003"
+    ],
+    "requirement_match": "matched",
+    "total_score": 96.0,
+    "max_score": 100.0,
+    "percentage": 96.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "Case targets REQ-003 with a Negative scenario leaving Address empty. This directly exercises the 'must not be blank' violation; alignment and coverage are strong."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "Steps are clear, ordered, and executable: leave Address empty, Submit, observe validation."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "Expected result is measurable: Address is empty and therefore does not satisfy the non-blank rule; consistent with steps and rule."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Preconditions and test data (Address empty, operation Submit) are clearly specified."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "requirement_ids lists REQ-003; scenario explicitly references the 'Address Field must not be blank' rule."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Consistent, unambiguous, professionally written; Negative type and High priority are appropriate."
+      }
+    ],
+    "strengths": [
+      "Negative scenario directly triggers the blank-Address rule violation",
+      "Test data (empty field) precisely supports the scenario",
+      "Expected result tied to the specific rule"
+    ],
+    "weaknesses": [
+      "Expected result does not specify the observable failure signal (e.g., error message text or styling)"
+    ],
+    "recommendations": [
+      "Specify the expected observable failure indicator (e.g., required-field error message) for a more concrete pass/fail criterion."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-007",
+    "requirement_ids": [
+      "REQ-004"
+    ],
+    "requirement_match": "matched",
+    "total_score": 96.0,
+    "max_score": 100.0,
+    "percentage": 96.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "Case targets REQ-004 (City Field must not be blank) with a Positive scenario providing 'Pune'. The claimed scenario—City passes the non-blank rule—is accurately covered."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "Steps are ordered and executable: enter City, Submit, observe validation. Sufficient detail."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "Expected result is measurable and scoped: no non-blank validation failure for City; limits judgment to field-level validation."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Preconditions and test data (City=Pune, operation Submit) are clearly specified."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "requirement_ids lists REQ-004; scenario references the 'City Field must not be blank' rule."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Consistent, unambiguous, professionally written; Positive type and Medium priority fit."
+      }
+    ],
+    "strengths": [
+      "Well-scoped Positive scenario matching the City non-blank rule",
+      "Field-level scope avoids over-claiming submit success",
+      "Concrete non-contradictory test data"
+    ],
+    "weaknesses": [
+      "Expected result relies on absence of a failure signal without defining the observable 'pass' indicator"
+    ],
+    "recommendations": [
+      "Clarify the observable pass signal for the non-blank validation to improve measurability."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-008",
+    "requirement_ids": [
+      "REQ-004"
+    ],
+    "requirement_match": "matched",
+    "total_score": 96.0,
+    "max_score": 100.0,
+    "percentage": 96.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "Case targets REQ-004 with a Negative scenario leaving City empty. This directly exercises the 'must not be blank' violation; alignment and coverage are strong."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "Steps are clear, ordered, and executable: leave City empty, Submit, observe validation."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "Expected result is measurable: City is empty and therefore does not satisfy the non-blank rule; consistent with steps and rule."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Preconditions and test data (City empty, operation Submit) are clearly specified."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "requirement_ids lists REQ-004; scenario explicitly references the 'City Field must not be blank' rule."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Consistent, unambiguous, professionally written; Negative type and High priority are appropriate."
+      }
+    ],
+    "strengths": [
+      "Negative scenario directly triggers the blank-City rule violation",
+      "Test data (empty field) precisely supports the scenario",
+      "Expected result tied to the specific rule"
+    ],
+    "weaknesses": [
+      "Expected result does not specify the observable failure signal (e.g., error message text or styling)"
+    ],
+    "recommendations": [
+      "Specify the expected observable failure indicator (e.g., required-field error message) for a more concrete pass/fail criterion."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-009",
+    "requirement_ids": [
+      "REQ-005"
+    ],
+    "requirement_match": "matched",
+    "total_score": 95.0,
+    "max_score": 100.0,
+    "percentage": 95.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "Case targets REQ-005 (State must not be blank) with a Positive scenario providing 'Maharashtra'. The claimed scenario—State passes the non-blank rule—is accurately covered at the case level."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Steps are ordered and executable: enter State, Submit, observe validation. Sufficient detail. Minor: step 1 omits explicit navigation/role entry, but preconditions cover this context."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "Expected result is measurable and scoped: State not judged blank; limits judgment to field-level validation rather than whole-form success."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Preconditions and test data (State=Maharashtra, operation Submit) are clearly specified and consistent."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "requirement_ids lists REQ-005; scenario references T16 'State must not be blank' explicitly."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Consistent, unambiguous, professionally written; Positive type and Medium priority fit."
+      }
+    ],
+    "strengths": [
+      "Well-scoped Positive scenario matching the State non-blank rule",
+      "Field-level scope avoids over-claiming submit success",
+      "Explicit reference to source section T16"
+    ],
+    "weaknesses": [
+      "Test steps omit the explicit 'enter New Customer as Manager' navigation step present in sibling cases, slightly reducing self-containment"
+    ],
+    "recommendations": [
+      "Add an explicit navigation/role-login step at the start of test_steps for self-containment, and clarify the observable pass signal for the non-blank validation."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-010",
+    "requirement_ids": [
+      "REQ-005"
+    ],
+    "requirement_match": "matched",
+    "total_score": 95.0,
+    "max_score": 100.0,
+    "percentage": 95.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "Case targets REQ-005 with a Negative scenario leaving State empty. This directly exercises the 'must not be blank' violation; alignment and coverage are strong."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Steps are clear, ordered, and executable: leave State empty, Submit, observe validation. Minor: step 1 omits explicit navigation/role entry, though preconditions cover context."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "Expected result is measurable: State judged empty and therefore does not satisfy the non-blank rule; consistent with steps and rule."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Preconditions and test data (State left blank, operation Submit) are clearly specified. Using '留空' to denote empty is clear in context."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "requirement_ids lists REQ-005; scenario explicitly references T16 'State must not be blank'."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Consistent, unambiguous, professionally written; Negative type and High priority are appropriate."
+      }
+    ],
+    "strengths": [
+      "Negative scenario directly triggers the blank-State rule violation",
+      "Test data (empty field) precisely supports the scenario",
+      "Explicit reference to source section T16"
+    ],
+    "weaknesses": [
+      "Test steps omit the explicit 'enter New Customer as Manager' navigation step present in sibling cases, slightly reducing self-containment"
+    ],
+    "recommendations": [
+      "Add an explicit navigation/role-login step at the start of test_steps for self-containment, and specify the expected observable failure indicator (e.g., required-field error message)."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-011",
+    "requirement_ids": [
+      "REQ-006"
+    ],
+    "requirement_match": "matched",
+    "total_score": 92.0,
+    "max_score": 100.0,
+    "percentage": 92.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "Case covers the positive non-blank scenario for REQ-006 (PIN Code must not be blank). Scenario, test data (400001), steps, and expected result all align to verify the field is not judged blank. No unsupported assumptions introduced."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Three clear, ordered, executable steps: input value, submit, observe non-blank validation. Sufficient detail to execute."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Expected result is measurable (PIN not judged blank) and appropriately scoped to avoid over-claiming submission success. Clear and consistent with steps."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Preconditions specify function, role, and browser compatibility range. Test data provides concrete PIN value and action. Clearly specified."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Case explicitly references T19 and requirement_ids contains REQ-006. Clear traceability to source requirement."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Logically consistent, unambiguous, professionally written in Chinese with consistent terminology across scenario/steps/expected."
+      }
+    ],
+    "strengths": [
+      "Scenario precisely targets the positive non-blank rule of REQ-006 without over-claiming whole-form submission success",
+      "Expected result explicitly narrows the assertion to the PIN non-blank validation rather than full submission success",
+      "Concrete test data (400001) is illustrative and does not contradict the requirement"
+    ],
+    "weaknesses": [
+      "Expected result describes conformance in slightly abstract terms ('not judged as empty') without specifying the observable signal testers should look for"
+    ],
+    "recommendations": [
+      "Consider adding an explicit observation point for how 'blank' judgment is surfaced (e.g., absence of a required-field error) to make pass/fail determination even more observable."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-012",
+    "requirement_ids": [
+      "REQ-006"
+    ],
+    "requirement_match": "matched",
+    "total_score": 93.0,
+    "max_score": 100.0,
+    "percentage": 93.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "Negative scenario (PIN left blank) directly tests the failure condition of REQ-006 'must not be blank'. Test data, steps, and expected result all align. No unsupported assumptions."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Steps are clear, ordered, executable: leave PIN empty, submit, observe validation. Minimal but sufficient."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Expected result is measurable: PIN judged as blank, violating the rule. Clear and consistent with the negative scenario."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Preconditions clear; test data explicitly marks PIN as '留空' and action Submit. Adequately specified."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Explicit T19 reference and requirement_ids lists REQ-006. Clear trace."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Consistent terminology, unambiguous, professionally written."
+      }
+    ],
+    "strengths": [
+      "Directly and correctly tests the negative/blank path of REQ-006",
+      "Test data clearly denotes the blank state ('留空')",
+      "Expected result is appropriately scoped to the non-blank rule violation"
+    ],
+    "weaknesses": [
+      "Expected result does not specify the observable indicator that PIN was judged blank (e.g., error message presence)"
+    ],
+    "recommendations": [
+      "Specify the observable validation signal (e.g., error message or field highlight) to make the pass/fail verdict more concrete."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-013",
+    "requirement_ids": [
+      "REQ-007"
+    ],
+    "requirement_match": "matched",
+    "total_score": 92.0,
+    "max_score": 100.0,
+    "percentage": 92.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "Positive scenario for REQ-007 (6-digit rule): inputs exactly 6 digits (400001) and verifies the 6-digit rule passes. Well aligned, no over-claiming."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Three clear ordered steps: input 6-digit PIN, submit, observe digit-count validation. Executable."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Measurable: digit count equals 6, satisfying the rule; explicitly avoids asserting full submission success. Clear and consistent."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Preconditions specify function, role, browser. Concrete 6-digit test data provided. Clear."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Explicit T21 reference and requirement_ids contains REQ-007. Clear trace."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Consistent, unambiguous, professional."
+      }
+    ],
+    "strengths": [
+      "Scenario correctly validates the positive 6-digit path of REQ-007",
+      "Expected result explicitly limits the claim to the digit-count rule, not overall submission",
+      "Concrete 6-digit test data aligns with the requirement"
+    ],
+    "weaknesses": [
+      "Expected result is framed in terms of rule conformance rather than an explicit observable system response"
+    ],
+    "recommendations": [
+      "Add the observable signal for the 6-digit validation pass (e.g., no digit-count error) to strengthen measurability."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-014",
+    "requirement_ids": [
+      "REQ-007"
+    ],
+    "requirement_match": "matched",
+    "total_score": 93.0,
+    "max_score": 100.0,
+    "percentage": 93.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "Boundary scenario: 5-digit PIN (one less than 6) tests the lower boundary failure of REQ-007. Correctly classified as Boundary, well aligned, no unsupported assumptions."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Clear ordered executable steps: input 5-digit PIN, submit, observe digit-count validation."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Measurable: digit count is 5 (less than 6), violating the rule. Clear and consistent with the boundary scenario."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Preconditions clear; test data provides concrete 5-digit value and Submit action."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Explicit T21 reference and requirement_ids lists REQ-007. Clear trace."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Consistent, unambiguous, professionally written."
+      }
+    ],
+    "strengths": [
+      "Well-chosen lower-boundary value (5 digits) directly exercising the 6-digit rule failure",
+      "Correctly labeled as Boundary test type",
+      "Expected result precisely states the digit count mismatch"
+    ],
+    "weaknesses": [
+      "Observable system response (e.g., error message) is not specified in the expected result"
+    ],
+    "recommendations": [
+      "Specify the observable validation response (e.g., digit-count error message) to make pass/fail more concrete."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-015",
+    "requirement_ids": [
+      "REQ-007"
+    ],
+    "requirement_match": "matched",
+    "total_score": 93.0,
+    "max_score": 100.0,
+    "percentage": 93.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "Boundary scenario: 7-digit PIN (one more than 6) tests the upper boundary failure of REQ-007. Correctly classified as Boundary, well aligned, no unsupported assumptions."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Clear ordered executable steps: input 7-digit PIN, submit, observe digit-count validation."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Measurable: digit count is 7 (more than 6), violating the rule. Clear and consistent."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Preconditions clear; concrete 7-digit test data provided."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Explicit T21 reference and requirement_ids lists REQ-007. Clear trace."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Consistent, unambiguous, professionally written."
+      }
+    ],
+    "strengths": [
+      "Well-chosen upper-boundary value (7 digits) exercising the 6-digit rule failure",
+      "Correctly labeled as Boundary test type",
+      "Expected result precisely states the digit count mismatch"
+    ],
+    "weaknesses": [
+      "Observable system response for the over-length case is not specified"
+    ],
+    "recommendations": [
+      "Add the observable validation signal for the over-length failure to strengthen measurability."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-016",
+    "requirement_ids": [
+      "REQ-008"
+    ],
+    "requirement_match": "matched",
+    "total_score": 92.0,
+    "max_score": 100.0,
+    "percentage": 92.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "Positive scenario for REQ-008 (Mobile no must not be blank): inputs a mobile number and verifies the field is not judged blank. Well aligned, no over-claiming."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Clear ordered executable steps: input telephone number, submit, observe non-blank validation."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Measurable: Telephone Number not judged blank, satisfying the rule; explicitly avoids over-claiming submission success. Clear and consistent."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Preconditions clear; concrete telephone number test data provided."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Explicit T23 reference and requirement_ids lists REQ-008. Clear trace."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Consistent, unambiguous, professionally written."
+      }
+    ],
+    "strengths": [
+      "Scenario correctly validates the positive non-blank path of REQ-008",
+      "Expected result explicitly narrows the assertion to the non-blank rule",
+      "Concrete telephone number test data is illustrative without contradicting the requirement"
+    ],
+    "weaknesses": [
+      "Expected result frames conformance abstractly rather than via an explicit observable system response"
+    ],
+    "recommendations": [
+      "Specify the observable signal for the non-blank pass (e.g., no required-field error) to strengthen measurability."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-017",
+    "requirement_ids": [
+      "REQ-008"
+    ],
+    "requirement_match": "matched",
+    "total_score": 93.0,
+    "max_score": 100.0,
+    "percentage": 93.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "Negative scenario for REQ-008: leaves Telephone Number blank and verifies the field is judged blank, violating the rule. Well aligned, no unsupported assumptions."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Clear ordered executable steps: leave field empty, submit, observe non-blank validation."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Measurable: Telephone Number judged blank, violating the rule. Clear and consistent with negative scenario."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Preconditions clear; test data explicitly marks Telephone Number as '留空'."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Explicit T23 reference and requirement_ids lists REQ-008. Clear trace."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Consistent, unambiguous, professionally written."
+      }
+    ],
+    "strengths": [
+      "Directly tests the negative/blank path of REQ-008",
+      "Test data clearly denotes the blank state",
+      "Expected result is appropriately scoped to the non-blank rule violation"
+    ],
+    "weaknesses": [
+      "Observable indicator that the field was judged blank is not specified"
+    ],
+    "recommendations": [
+      "Add the observable validation indicator (e.g., required-field error message) to make the pass/fail verdict more concrete."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-018",
+    "requirement_ids": [
+      "REQ-009"
+    ],
+    "requirement_match": "matched",
+    "total_score": 96.0,
+    "max_score": 100.0,
+    "percentage": 96.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "Positive scenario for REQ-009 (Email ID must not be blank): fills an email and verifies the field is not judged blank. Test data note explicitly avoids asserting email format validity, correctly scoping to REQ-009 rather than REQ-010. Well aligned, no unsupported assumptions."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "Four clear ordered executable steps including role-based page open, input, submit, observe. Slightly more detailed than siblings."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "Measurable: Email Id not judged blank under T27; explicitly states it does not assert submission success nor email format validity. Clear, scoped, and consistent."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Preconditions clear; test data provides a valid-format email and notes it is only for non-blank verification. Clearly specified and appropriately scoped."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Explicit T27 reference and requirement_ids lists REQ-009. Clear trace."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Consistent, unambiguous, professionally written; the scoping note in test data and expected result is a clarity strength."
+      }
+    ],
+    "strengths": [
+      "Explicitly scopes the assertion to REQ-009 (non-blank) and avoids over-reaching into REQ-010 (format validity), with a clear note in both test data and expected result",
+      "Expected result is measurable and well-scoped, avoiding over-claiming",
+      "Steps are detailed and ordered including role-based access"
+    ],
+    "weaknesses": [
+      "Observable system signal for the non-blank pass (e.g., absence of required-field error) is not explicitly stated"
+    ],
+    "recommendations": [
+      "No major improvements needed; optionally specify the observable non-blank pass signal for consistency with execution."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-019",
+    "requirement_ids": [
+      "REQ-009"
+    ],
+    "requirement_match": "matched",
+    "total_score": 96.0,
+    "max_score": 100.0,
+    "percentage": 96.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "Negative scenario for REQ-009: leaves Email Id blank and verifies it is judged blank, violating T27. Well aligned; expected result explicitly avoids asserting prompt text/form/blocking, correctly scoping to the requirement. No unsupported assumptions."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "Four clear ordered executable steps including role-based open, leave blank, submit, observe."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "Measurable: Email Id judged blank, failing T27 non-blank rule; explicitly states it does not judge prompt text/form/blocking. Clear and consistent."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Preconditions clear; test data explicitly states '不输入任何内容，保持为空'."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Explicit T27 reference and requirement_ids lists REQ-009. Clear trace."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Consistent, unambiguous, professionally written with deliberate scoping notes."
+      }
+    ],
+    "strengths": [
+      "Directly tests the negative/blank path of REQ-009",
+      "Expected result deliberately avoids over-reaching into prompt text/form/blocking details not specified by the requirement",
+      "Test data clearly denotes the blank state"
+    ],
+    "weaknesses": [
+      "Observable indicator that the field was judged blank is not explicitly specified"
+    ],
+    "recommendations": [
+      "Optionally specify the observable validation signal (e.g., required-field error) for more concrete pass/fail determination."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-020",
+    "requirement_ids": [
+      "REQ-010"
+    ],
+    "requirement_match": "matched",
+    "total_score": 96.0,
+    "max_score": 100.0,
+    "percentage": 96.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "Negative scenario for REQ-010 (Email ID is not valid): inputs a structurally invalid email (missing @ and domain structure) and verifies the system judges it invalid. Well aligned; expected result avoids asserting prompt text/form/blocking, correctly scoping to the requirement. No unsupported assumptions."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "Four clear ordered executable steps including role-based open, input invalid email, submit, observe."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "Measurable: Email ID judged as not valid, satisfying T28; explicitly avoids over-asserting prompt text/form/blocking. Clear and consistent."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Preconditions clear; test data provides a structurally invalid email (missing @) and annotates it. Clearly specified and illustrative of the invalid case."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Explicit T28 reference and requirement_ids lists REQ-010. Clear trace."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Consistent, unambiguous, professionally written with deliberate scoping notes."
+      }
+    ],
+    "strengths": [
+      "Directly tests the invalid-email path of REQ-010 with a clearly structurally invalid value (missing @)",
+      "Expected result deliberately avoids over-reaching into prompt text/form/blocking not specified by the requirement",
+      "Steps are detailed and ordered"
+    ],
+    "weaknesses": [
+      "Observable indicator that the email was judged invalid is not explicitly specified in the expected result"
+    ],
+    "recommendations": [
+      "Optionally specify the observable invalid-email signal (e.g., format error message) for more concrete pass/fail determination."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-021",
+    "requirement_ids": [
+      "REQ-011"
+    ],
+    "requirement_match": "matched",
+    "total_score": 95.0,
+    "max_score": 100.0,
+    "percentage": 95.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "Positive scenario for REQ-011 (Account No must not be blank) in Balance enquiry. Enters a non-empty Account No and submits, verifying the non-empty condition holds. Coverage of the specific scenario is complete; case-level alignment is strong."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "Steps are ordered, clear, executable: login as Customer, enter Account No, click Submit, observe result. Sufficient detail for execution."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Expected result is measurable: Account No non-empty satisfies T30, system returns balance query result. The clause 'Customer 仅可查看其本人账户的余额' is an added access-control assertion not present in REQ-011; per scope rules it is a mild unverified assumption but not asserted as a mandatory business rule of the requirement."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Preconditions clearly specify entry into Balance enquiry UI, listed controls, Customer role, and account ownership. Test data specifies a concrete Account No tied to the Customer."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Case references REQ-011 and T30 explicitly in scenario and expected result; clear traceability to source requirement."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Case is logically consistent and professionally written; scenario, steps, data, and expected result align with no ambiguity."
+      }
+    ],
+    "strengths": [
+      "Clear positive coverage of the non-blank Account No rule (T30).",
+      "Concrete test data tied to account ownership supports reproducibility.",
+      "Well-ordered, executable test steps."
+    ],
+    "weaknesses": [
+      "Expected result includes an access-control clause ('Customer 仅可查看其本人账户的余额') not derived from REQ-011, introducing an unsupported assertion."
+    ],
+    "recommendations": [
+      "Remove or soften the access-control assertion 'Customer 仅可查看其本人账户的余额' since REQ-011 only governs the Account No non-blank rule; if access scope is desired, map it to a separate requirement.",
+      "Optionally clarify the observable query-result format (e.g., balance value display) to make the expected result fully measurable, though this is not required by the requirement."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-022",
+    "requirement_ids": [
+      "REQ-011"
+    ],
+    "requirement_match": "matched",
+    "total_score": 95.0,
+    "max_score": 100.0,
+    "percentage": 95.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "Positive scenario for REQ-011 using Manager role with a supervised-customer Account No. Verifies non-empty Account No satisfies T30. Case-level coverage of its claimed scenario is sufficient."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "Steps are clear and ordered: Manager enters Account No, submits, observes result. Executable as written."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Expected result states Account No non-empty satisfies T30 and returns balance result. The clause 'Manager 可查看其监管下所有客户的余额' is an added access-scope assertion not present in REQ-011, a mild unsupported assumption."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Preconditions specify UI entry, controls, Manager role, and supervised-account ownership. Test data provides a concrete Account No with ownership context."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Explicit reference to REQ-011/T30 in scenario and expected result; traceable."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Consistent and unambiguous; professional language throughout."
+      }
+    ],
+    "strengths": [
+      "Distinct role-based positive coverage of the non-blank rule.",
+      "Concrete supervised-account test data with clear ownership context.",
+      "Executable, well-ordered steps."
+    ],
+    "weaknesses": [
+      "Expected result adds a Manager access-scope assertion unsupported by REQ-011."
+    ],
+    "recommendations": [
+      "Remove or soften the access-scope assertion 'Manager 可查看其监管下所有客户的余额' as it is not part of REQ-011.",
+      "Consider clarifying the observable form of the returned balance result for stronger measurability (optional, not required)."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-023",
+    "requirement_ids": [
+      "REQ-011"
+    ],
+    "requirement_match": "matched",
+    "total_score": 98.0,
+    "max_score": 100.0,
+    "percentage": 98.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 25.0,
+        "max_score": 25.0,
+        "reason": "Negative scenario for REQ-011: Account No left blank on Submit, verifying the non-blank rule is violated. Directly and completely covers the specific negative scenario it claims."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "Steps are ordered and executable: enter as Manager, leave Account No blank, Submit, observe handling. Clear and sufficiently detailed."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "Expected result is measurable: system judges Account No as blank, fails non-blank validation. Appropriately scopes out specific prompt text/display, avoiding unsupported assertions."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 15.0,
+        "max_score": 15.0,
+        "reason": "Preconditions specify UI entry, controls, Manager role. Test data explicitly states Account No kept empty and action Submit."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Explicit REQ-011/T30 reference in scenario and expected result."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Logically consistent negative case; unambiguous and professionally scoped."
+      }
+    ],
+    "strengths": [
+      "Direct negative coverage of the must-not-be-blank rule.",
+      "Test data explicitly defines the empty input.",
+      "Expected result correctly scopes out unverified prompt-text details."
+    ],
+    "weaknesses": [
+      "No significant weakness for the claimed scenario."
+    ],
+    "recommendations": [
+      "Optionally specify a concrete observable signal for validation failure (e.g., field-level error indicator) to improve measurability, though the case already correctly avoids asserting prompt text."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-024",
+    "requirement_ids": [
+      "REQ-012"
+    ],
+    "requirement_match": "matched",
+    "total_score": 95.0,
+    "max_score": 100.0,
+    "percentage": 95.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "Positive scenario for REQ-012 (Amount Lower Limit is required) in Customized Statement. Fills Amount Lower Limit and submits, verifying the required-field condition. Case-level coverage of its claimed scenario is sufficient."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "Steps are clear and ordered: enter fields, Submit, observe records. Executable."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Expected result states Amount Lower Limit filled satisfies T37 and system displays records per date/amount conditions. The clause 'Manager 可查看任意账户的 Customized Statement' is an added access-scope assertion not in REQ-012; mild unsupported assumption."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Preconditions list UI controls and Manager role. Test data provides concrete values for all fields including Amount Lower Limit=1000."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Explicit REQ-012/T37 reference in scenario and expected result."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Consistent and professionally written; no ambiguity."
+      }
+    ],
+    "strengths": [
+      "Clear positive coverage of the Amount Lower Limit required rule (T37).",
+      "Concrete test data for all relevant filter fields.",
+      "Well-ordered, executable steps."
+    ],
+    "weaknesses": [
+      "Expected result adds an access-scope assertion unsupported by REQ-012."
+    ],
+    "recommendations": [
+      "Remove or soften the access-scope assertion 'Manager 可查看任意账户的 Customized Statement' since REQ-012 only governs the Amount Lower Limit required rule."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-025",
+    "requirement_ids": [
+      "REQ-012"
+    ],
+    "requirement_match": "matched",
+    "total_score": 95.0,
+    "max_score": 100.0,
+    "percentage": 95.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "Positive scenario for REQ-012 using Customer role with own account, filling Amount Lower Limit and submitting. Covers its specific claimed scenario adequately."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "Steps are clear and ordered; executable as written."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Expected result states Amount Lower Limit filled satisfies T37 and records display per conditions. The clause 'Customer 仅可查看其本人账户的 Customized Statement' is an added access-scope assertion not in REQ-012; mild unsupported assumption."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Preconditions specify UI controls, Customer role, own-account ownership. Test data provides concrete field values including Amount Lower Limit=500."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Explicit REQ-012/T37 reference."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Consistent and unambiguous; professional wording."
+      }
+    ],
+    "strengths": [
+      "Distinct role-based positive coverage of the Amount Lower Limit required rule.",
+      "Concrete test data with own-account context.",
+      "Executable, ordered steps."
+    ],
+    "weaknesses": [
+      "Expected result adds an access-scope assertion unsupported by REQ-012."
+    ],
+    "recommendations": [
+      "Remove or soften the access-scope assertion 'Customer 仅可查看其本人账户的 Customized Statement' as it is not part of REQ-012."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-026",
+    "requirement_ids": [
+      "REQ-012"
+    ],
+    "requirement_match": "matched",
+    "total_score": 98.0,
+    "max_score": 100.0,
+    "percentage": 98.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 25.0,
+        "max_score": 25.0,
+        "reason": "Negative scenario for REQ-012: other filter fields filled but Amount Lower Limit left blank on Submit, verifying the required rule is violated. Directly and completely covers its claimed negative scenario."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "Steps are ordered and executable: fill other fields, leave Amount Lower Limit empty, Submit, observe handling. Clear and sufficiently detailed."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "Expected result is measurable: system judges Amount Lower Limit empty, fails required validation. Correctly scopes out specific prompt text/display."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 15.0,
+        "max_score": 15.0,
+        "reason": "Preconditions list UI controls and Manager role. Test data explicitly states Amount Lower Limit kept empty with other fields concrete."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Explicit REQ-012/T37 reference."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Logically consistent negative case; unambiguous and professionally scoped."
+      }
+    ],
+    "strengths": [
+      "Direct negative coverage of the Amount Lower Limit required rule.",
+      "Test data explicitly defines the empty input while keeping other fields filled.",
+      "Expected result correctly scopes out unverified prompt-text details."
+    ],
+    "weaknesses": [
+      "No significant weakness for the claimed scenario."
+    ],
+    "recommendations": [
+      "Optionally specify a concrete observable signal for required-field validation failure (e.g., field-level error indicator) to enhance measurability, though prompt text is correctly excluded."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-027",
+    "requirement_ids": [
+      "REQ-013"
+    ],
+    "requirement_match": "matched",
+    "total_score": 98.0,
+    "max_score": 100.0,
+    "percentage": 98.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 25.0,
+        "max_score": 25.0,
+        "reason": "Positive scenario for REQ-013 (Account No must not be blank) in Deposit. Enters non-empty Account Number and submits, verifying the non-blank condition holds. Case-level coverage of its claimed scenario is complete."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "Steps are clear and ordered: enter Account Number, Amount Deposit, Description, Submit, observe validation result. Executable."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 20.0,
+        "max_score": 20.0,
+        "reason": "Expected result is measurable: Account Number non-empty satisfies T48. Appropriately scopes out deposit-success display form, avoiding unsupported assertions."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Preconditions specify Deposit UI and controls and Manager role. Test data provides concrete Account Number, Amount Deposit, Description."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Explicit REQ-013/T48 reference in scenario and expected result."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Consistent and unambiguous; professionally written with careful scope boundaries."
+      }
+    ],
+    "strengths": [
+      "Direct positive coverage of the Account No non-blank rule (T48).",
+      "Expected result correctly limits scope to non-blank validation and excludes deposit-success display form.",
+      "Concrete test data and executable steps."
+    ],
+    "weaknesses": [
+      "No significant weakness for the claimed scenario."
+    ],
+    "recommendations": [
+      "Optionally clarify the observable signal for non-blank validation pass (e.g., no field-level error) to strengthen measurability, though not required."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-028",
+    "requirement_ids": [
+      "REQ-013"
+    ],
+    "requirement_match": "matched",
+    "total_score": 99.0,
+    "max_score": 100.0,
+    "percentage": 99.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 25.0,
+        "max_score": 25.0,
+        "reason": "Negative scenario for REQ-013: Account Number left blank on Submit, verifying the non-blank rule is violated. Directly and completely covers its claimed negative scenario."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "Steps are ordered and executable: leave Account Number blank, fill other fields, Submit, observe validation result. Clear and sufficiently detailed."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 20.0,
+        "max_score": 20.0,
+        "reason": "Expected result is measurable: Account Number judged blank, fails T48 non-blank validation. Clear and consistent with steps."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 15.0,
+        "max_score": 15.0,
+        "reason": "Preconditions specify Deposit UI/controls and Manager role. Test data explicitly states Account Number kept blank with other fields concrete."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Explicit REQ-013/T48 reference."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Logically consistent negative case; unambiguous and professional."
+      }
+    ],
+    "strengths": [
+      "Direct negative coverage of the Account No non-blank rule (T48).",
+      "Test data explicitly defines the empty input while keeping other fields filled.",
+      "Expected result is clear and consistent with steps."
+    ],
+    "weaknesses": [
+      "No significant weakness for the claimed scenario."
+    ],
+    "recommendations": [
+      "Optionally specify a concrete observable signal for validation failure (e.g., field-level error indicator) to enhance measurability."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-029",
+    "requirement_ids": [
+      "REQ-014"
+    ],
+    "requirement_match": "matched",
+    "total_score": 98.0,
+    "max_score": 100.0,
+    "percentage": 98.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 25.0,
+        "max_score": 25.0,
+        "reason": "Positive scenario for REQ-014 (Amount field must not be blank) in Deposit. Enters non-empty Amount Deposit and submits, verifying the non-blank condition holds. Case-level coverage of its claimed scenario is complete."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "Steps are clear and ordered: enter Account Number, Amount Deposit, Description, Submit, observe Amount Deposit validation. Executable."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 20.0,
+        "max_score": 20.0,
+        "reason": "Expected result is measurable: Amount Deposit non-empty satisfies T51. Appropriately scopes out deposit-success display form, avoiding unsupported assertions."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Preconditions specify Deposit UI/controls and Manager role. Test data provides concrete Account Number, Amount Deposit, Description."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Explicit REQ-014/T51 reference in scenario and expected result."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Consistent and unambiguous; professional with careful scope boundaries."
+      }
+    ],
+    "strengths": [
+      "Direct positive coverage of the Amount field non-blank rule (T51).",
+      "Expected result correctly limits scope to non-blank validation and excludes deposit-success display form.",
+      "Concrete test data and executable steps."
+    ],
+    "weaknesses": [
+      "No significant weakness for the claimed scenario."
+    ],
+    "recommendations": [
+      "Optionally clarify the observable signal for non-blank validation pass (e.g., no field-level error) to strengthen measurability, though not required."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-030",
+    "requirement_ids": [
+      "REQ-014"
+    ],
+    "requirement_match": "matched",
+    "total_score": 99.0,
+    "max_score": 100.0,
+    "percentage": 99.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 25.0,
+        "max_score": 25.0,
+        "reason": "Negative scenario for REQ-014: Amount Deposit left blank on Submit, verifying the non-blank rule is violated. Directly and completely covers its claimed negative scenario."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "Steps are ordered and executable: enter Account Number, leave Amount Deposit blank, fill Description, Submit, observe Amount Deposit validation. Clear and sufficiently detailed."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 20.0,
+        "max_score": 20.0,
+        "reason": "Expected result is measurable: Amount Deposit judged blank, fails T51 non-blank validation. Clear and consistent with steps."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 15.0,
+        "max_score": 15.0,
+        "reason": "Preconditions specify Deposit UI/controls and Manager role. Test data explicitly states Amount Deposit kept blank with other fields concrete."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Explicit REQ-014/T51 reference."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Logically consistent negative case; unambiguous and professional."
+      }
+    ],
+    "strengths": [
+      "Direct negative coverage of the Amount field non-blank rule (T51).",
+      "Test data explicitly defines the empty input while keeping other fields filled.",
+      "Expected result is clear and consistent with steps."
+    ],
+    "weaknesses": [
+      "No significant weakness for the claimed scenario."
+    ],
+    "recommendations": [
+      "Optionally specify a concrete observable signal for validation failure (e.g., field-level error indicator) to enhance measurability."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-031",
+    "requirement_ids": [
+      "REQ-015"
+    ],
+    "requirement_match": "matched",
+    "total_score": 93.0,
+    "max_score": 100.0,
+    "percentage": 93.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "REQ-015 only requires Description not be blank. The case claims to verify the positive non-blank scenario with a concrete non-empty value, aligning well. Scope note correctly limits assertion to non-empty validation only."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "Steps are ordered, clear, executable: enter account, amount, description, submit, observe validation. Sufficient detail for the claimed scenario."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Expected result states Description non-empty satisfies the requirement and explicitly scopes judgment to non-empty validation, not success display. Clear and measurable."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Preconditions specify role and entry into Deposit interface with field list. Test data provides concrete values for all three fields. Clear and sufficient."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "Case references REQ-015 and T54 in scenario and expected result, directly traceable to source."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Logically consistent, unambiguous, professionally written. No contradictions between steps, data, and expected result."
+      }
+    ],
+    "strengths": [
+      "Scenario directly matches the non-blank positive path of REQ-015",
+      "Expected result explicitly scopes the assertion to field validation only, avoiding over-claiming deposit success behavior",
+      "Test data is concrete and internally consistent with test steps"
+    ],
+    "weaknesses": [
+      "Expected result references 'non-empty validation result' but does not specify the exact observable indicator (e.g., absence of an error message or field highlight) that proves validation passed"
+    ],
+    "recommendations": [
+      "Step 5 could specify the exact observable outcome that indicates non-empty validation passed (e.g., no validation error shown) to strengthen measurability."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-032",
+    "requirement_ids": [
+      "REQ-015"
+    ],
+    "requirement_match": "matched",
+    "total_score": 94.0,
+    "max_score": 100.0,
+    "percentage": 94.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "REQ-015 requires Description not be blank. The case tests the negative blank path, directly verifying the validation rule triggers when field is empty. Aligned and sufficient."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "Steps are ordered and executable: enter account, amount, leave Description empty, submit, observe validation. Clear."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Expected result states Description judged empty and fails non-blank validation per T54. Clear and measurable, correctly scoped."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Preconditions specify role and entry interface with field list. Test data explicitly states Description left empty. Sufficient."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "References REQ-015 and T54 in scenario and expected result. Directly traceable."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Consistent, unambiguous, professionally written. Note: scenario text contains a typographical character '留' instead of '留' but intent remains clear."
+      }
+    ],
+    "strengths": [
+      "Negative scenario directly verifies the blank-validation rule of REQ-015",
+      "Test data explicitly states the field is left empty, removing ambiguity",
+      "Expected result is correctly scoped to validation failure only"
+    ],
+    "weaknesses": [
+      "Expected result does not specify the concrete observable indicator (e.g., specific error message or UI cue) that proves validation failed",
+      "Scenario text has a character rendering issue ('留空' appears where '留空' is intended)"
+    ],
+    "recommendations": [
+      "Add the specific expected error message or UI cue to make the validation-failure outcome directly observable.",
+      "Correct the '留空' typo to '留空'."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-033",
+    "requirement_ids": [
+      "REQ-016"
+    ],
+    "requirement_match": "matched",
+    "total_score": 94.0,
+    "max_score": 100.0,
+    "percentage": 94.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "REQ-016 requires User-ID not be blank. Case tests positive non-blank path with concrete value. Aligned and sufficient."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "Steps are ordered and executable: enter User-ID, enter Password, submit, observe validation. Clear."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Expected result states User-ID non-empty satisfies T92 and scopes to field validation only. Clear and measurable."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Preconditions specify role and entry to Login interface. Test data provides concrete User-ID and Password. Sufficient."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "References REQ-016 and T92 in scenario and expected result. Directly traceable."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Consistent, unambiguous, professionally written."
+      }
+    ],
+    "strengths": [
+      "Positive scenario directly verifies the non-blank rule of REQ-016",
+      "Expected result explicitly scopes judgment to field validation, not post-login system behavior",
+      "Concrete test data supports reproducibility"
+    ],
+    "weaknesses": [
+      "Expected result does not name the concrete observable indicator that proves User-ID validation passed"
+    ],
+    "recommendations": [
+      "Specify the observable indicator of non-empty validation pass (e.g., no User-ID error shown) to strengthen measurability."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-034",
+    "requirement_ids": [
+      "REQ-016"
+    ],
+    "requirement_match": "matched",
+    "total_score": 94.0,
+    "max_score": 100.0,
+    "percentage": 94.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "REQ-016 requires User-ID not be blank. Case tests negative blank path. Aligned and sufficient."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "Steps ordered and executable: leave User-ID empty, enter Password, submit, observe validation. Clear."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Expected result states User-ID judged empty and fails non-blank validation per T92. Clear and measurable."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Preconditions specify role and Login entry. Test data explicitly states User-ID left empty. Sufficient."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "References REQ-016 and T92. Directly traceable."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Consistent, unambiguous, professionally written."
+      }
+    ],
+    "strengths": [
+      "Negative scenario directly verifies the blank-validation rule of REQ-016",
+      "Test data explicitly states User-ID is left empty",
+      "Expected result correctly scoped to validation failure"
+    ],
+    "weaknesses": [
+      "Expected result does not specify the concrete observable indicator (e.g., error message text) proving validation failed"
+    ],
+    "recommendations": [
+      "Add the specific expected error message or UI cue to make the validation-failure outcome directly observable."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-035",
+    "requirement_ids": [
+      "REQ-017"
+    ],
+    "requirement_match": "matched",
+    "total_score": 94.0,
+    "max_score": 100.0,
+    "percentage": 94.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "REQ-017 requires Password not be blank. Case tests positive non-blank path. Aligned and sufficient."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "Steps ordered and executable: enter User-ID, enter Password, submit, observe validation. Clear."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Expected result states Password non-empty satisfies T93 and scopes to field validation only. Clear and measurable."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Preconditions specify role and Login entry. Test data provides concrete User-ID and Password. Sufficient."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "References REQ-017 and T93. Directly traceable."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Consistent, unambiguous, professionally written."
+      }
+    ],
+    "strengths": [
+      "Positive scenario directly verifies the non-blank rule of REQ-017",
+      "Expected result explicitly scopes judgment to field validation, not post-login behavior",
+      "Concrete test data supports reproducibility"
+    ],
+    "weaknesses": [
+      "Expected result does not name the concrete observable indicator that proves Password validation passed"
+    ],
+    "recommendations": [
+      "Specify the observable indicator of non-empty validation pass (e.g., no Password error shown) to strengthen measurability."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-036",
+    "requirement_ids": [
+      "REQ-017"
+    ],
+    "requirement_match": "matched",
+    "total_score": 94.0,
+    "max_score": 100.0,
+    "percentage": 94.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "REQ-017 requires Password not be blank. Case tests negative blank path. Aligned and sufficient."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "Steps ordered and executable: enter User-ID, leave Password empty, submit, observe validation. Clear."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Expected result states Password judged empty and fails non-blank validation per T93. Clear and measurable."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Preconditions specify role and Login entry. Test data explicitly states Password left empty. Sufficient."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "References REQ-017 and T93. Directly traceable."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Consistent, unambiguous, professionally written."
+      }
+    ],
+    "strengths": [
+      "Negative scenario directly verifies the blank-validation rule of REQ-017",
+      "Test data explicitly states Password is left empty",
+      "Expected result correctly scoped to validation failure"
+    ],
+    "weaknesses": [
+      "Expected result does not specify the concrete observable indicator proving validation failed"
+    ],
+    "recommendations": [
+      "Add the specific expected error message or UI cue to make the validation-failure outcome directly observable."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-037",
+    "requirement_ids": [
+      "REQ-018"
+    ],
+    "requirement_match": "matched",
+    "total_score": 79.0,
+    "max_score": 100.0,
+    "percentage": 79.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 20.0,
+        "max_score": 25.0,
+        "reason": "REQ-018 states: if account associated with Customer Id, system displays an error. This case tests the complement (no active accounts -> no error -> deletion allowed). The requirement is phrased conditionally on association existing; the case reasonably covers the non-triggering scenario. However, the requirement explicitly addresses the error-triggering case, while the 'deletion allowed' outcome is an inference about the non-error path rather than a directly stated requirement assertion."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Steps ordered and executable: enter Customer Id, submit, observe result. Clear and sufficient for the claimed scenario."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 14.0,
+        "max_score": 20.0,
+        "reason": "Expected result states no association error shown and customer allowed to delete. The 'allowed to delete' outcome goes beyond the requirement, which only asserts that an error is shown when an association exists. The deletion-allowed assertion is an inferred behavior not explicitly stated in REQ-018."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 11.0,
+        "max_score": 15.0,
+        "reason": "Preconditions specify role, entry to Delete Customer interface, and that C1003 has no active current/saving accounts. Test data consistent. However, the distinction between 'current' and 'saving' account types is not present in REQ-018, which only says 'account associate with Customer Id'; the case introduces account-type specificity as a test design choice."
+      },
+      {
+        "name": "Traceability",
+        "score": 8.0,
+        "max_score": 10.0,
+        "reason": "References REQ-018 in requirement_ids; scenario does not cite the original code F24 in text but the link is present via requirement_ids. Traceable."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 8.0,
+        "max_score": 10.0,
+        "reason": "Internally consistent and professionally written. The introduction of 'active current/saving' account-type detail is not contradicted by the requirement but is an added specificity."
+      }
+    ],
+    "strengths": [
+      "Covers the non-triggering complement of the REQ-018 conditional rule",
+      "Preconditions clearly establish a customer with no active accounts",
+      "Test steps are simple and executable"
+    ],
+    "weaknesses": [
+      "Expected result asserts 'customer is allowed to delete' as a definite business outcome, which is not stated in REQ-018 (the requirement only specifies the error path)",
+      "The 'active current' vs 'active saving' account-type distinction is introduced by the case and not present in the source requirement",
+      "Scenario does not explicitly reference the original requirement code F24 for traceability clarity"
+    ],
+    "recommendations": [
+      "Reframe the expected result to focus on the absence of the association error (directly tied to REQ-018) rather than asserting 'deletion allowed' as a definite outcome, since the requirement does not state the success behavior.",
+      "Avoid introducing 'active current' vs 'active saving' account-type distinctions as if required; either generalize to 'no associated accounts' or mark this as test-design enrichment."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-038",
+    "requirement_ids": [
+      "REQ-018"
+    ],
+    "requirement_match": "matched",
+    "total_score": 92.0,
+    "max_score": 100.0,
+    "percentage": 92.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "REQ-018 states if account associated with Customer Id, system displays an error. This case directly tests the error-triggering path with an associated active current account. Well aligned with the explicit requirement assertion."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Steps ordered and executable: enter Customer Id, submit, observe result. Clear and sufficient."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "Expected result states system displays error because Customer Id is associated with an active current account. Directly matches REQ-018's stated error behavior. Clear and measurable."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "Preconditions specify role, entry interface, and a customer C1001 with one active current account. Test data consistent. The 'active current' account-type specificity is a test-design choice beyond the requirement's generic 'account associate', but it does not contradict the requirement."
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "References REQ-018 via requirement_ids. Directly traceable."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Internally consistent, unambiguous, professionally written."
+      }
+    ],
+    "strengths": [
+      "Directly verifies the explicit error-triggering path of REQ-018",
+      "Preconditions concretely establish an associated account so the error is reproducible",
+      "Expected result matches the requirement's stated error behavior"
+    ],
+    "weaknesses": [
+      "The case introduces 'active current account' account-type specificity not present in the generic requirement phrasing, though it does not contradict it"
+    ],
+    "recommendations": [
+      "Consider noting that the 'active current account' specificity is a test-data choice rather than a requirement-mandated account-type distinction, to avoid implying the requirement distinguishes account types."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-039",
+    "requirement_ids": [
+      "REQ-018"
+    ],
+    "requirement_match": "matched",
+    "total_score": 92.0,
+    "max_score": 100.0,
+    "percentage": 92.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "REQ-018 states if account associated with Customer Id, system displays an error. This case tests the error path with an active saving account. Directly aligned with the requirement's error-triggering assertion."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Steps ordered and executable: enter Customer Id, submit, observe result. Clear and sufficient."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 19.0,
+        "max_score": 20.0,
+        "reason": "Expected result states system displays error due to associated active saving account. Matches REQ-018's stated error behavior. Clear and measurable."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "Preconditions specify role, entry interface, and a customer C1002 with one active saving account and no active current account. Test data consistent. The account-type specificity is a test-design enrichment beyond the generic requirement."
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "References REQ-018 via requirement_ids. Directly traceable."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Internally consistent, unambiguous, professionally written."
+      }
+    ],
+    "strengths": [
+      "Directly verifies the error-triggering path of REQ-018 with a second account-type variant",
+      "Preconditions concretely establish an associated saving account for reproducibility",
+      "Expected result matches the requirement's stated error behavior"
+    ],
+    "weaknesses": [
+      "The case introduces 'active saving account' account-type specificity not present in the generic requirement phrasing; the requirement does not distinguish account types"
+    ],
+    "recommendations": [
+      "Clarify that the 'active saving account' specificity is a representative test-data choice rather than a requirement-mandated account-type distinction."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-040",
+    "requirement_ids": [
+      "REQ-019"
+    ],
+    "requirement_match": "matched",
+    "total_score": 89.0,
+    "max_score": 100.0,
+    "percentage": 89.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 21.0,
+        "max_score": 25.0,
+        "reason": "REQ-019 states if same Email Id exists, system shows an error. This case tests the complement: a new Email Id not existing -> no error. The requirement explicitly addresses the duplicate-error path; the non-duplicate non-error path is the reasonable complement. Aligned for the claimed scenario."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Steps ordered and executable: fill customer fields, enter Email Id, submit, observe result. Clear and sufficient."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Expected result states no duplicate-Email error shown because the Email Id does not exist, so duplicate validation not triggered. Directly tied to REQ-019's conditional rule. Clear and measurable."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Preconditions specify role, entry to New Customer interface with field list, and that the Email Id does not exist in system. Test data provides concrete values for all fields and notes an existing Email Id for contrast. Sufficient and clear."
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "References REQ-019 via requirement_ids. Directly traceable."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Internally consistent, unambiguous, professionally written. The contrast with an existing Email Id in test data is a reasonable aid."
+      }
+    ],
+    "strengths": [
+      "Covers the non-duplicate complement of the REQ-019 conditional rule",
+      "Preconditions explicitly establish that the Email Id does not exist in the system",
+      "Test data includes a contrasting existing Email Id to clarify the non-duplicate scenario"
+    ],
+    "weaknesses": [
+      "Expected result asserts 'duplicate validation not triggered', which is the inferred complement; REQ-019 only explicitly states the error path, so the non-error outcome is an inference (though reasonable)"
+    ],
+    "recommendations": [
+      "Consider focusing the expected result solely on the absence of the duplicate-Email error to stay within the requirement's explicit assertion scope."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-041",
+    "requirement_ids": [
+      "REQ-019"
+    ],
+    "requirement_match": "matched",
+    "total_score": 94.0,
+    "max_score": 100.0,
+    "percentage": 94.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 24.0,
+        "max_score": 25.0,
+        "reason": "REQ-019 requires that when the same Email Id exists in the system, an error is shown. The case directly targets this duplicate-Email-Id scenario: it pre-seeds an existing record with email existing.customer@bank.com, then submits the same Email Id and expects an error. Coverage of the claimed scenario is exact and sufficient."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Steps are ordered and executable: fill all customer fields, enter the duplicate Email Id, click Submit, observe the result. They are clear enough to reproduce; minor detail missing is the explicit observation of the error message wording, but the expected_result compensates."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Expected result states the system shows an error and that the Email Id duplicate validation fails, which is measurable and consistent with REQ-019. It does not over-specify exact error text, which is acceptable given the requirement does not prescribe wording."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Preconditions clearly establish the existing customer record with the duplicate Email Id, and test data is concrete and consistent (same email used in seeded record and submitted form). This is the key data needed to trigger the scenario."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "The case explicitly lists REQ-019 and the scenario directly maps to the requirement's stated condition (same Email Id exists -> error)."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "The case is logically consistent, unambiguous, and professionally written; scenario, steps, data, and expected result all align without contradiction."
+      }
+    ],
+    "strengths": [
+      "Scenario maps one-to-one to REQ-019's duplicate Email Id condition.",
+      "Pre-seeded existing record and submitted test data both use the identical Email Id, directly triggering the duplicate condition.",
+      "Expected result correctly asserts an error is shown, matching the requirement's behavior."
+    ],
+    "weaknesses": [
+      "Expected result does not specify exact error message text or code, making pass/fail observation slightly less precise.",
+      "No explicit post-condition check confirming the new customer record was not persisted after the error."
+    ],
+    "recommendations": [
+      "Add the expected error message text or error identifier if known, to make the expected result more precisely observable during execution.",
+      "Explicitly state in steps that the tester should verify the customer record was NOT created after the error, strengthening the negative verification."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-042",
+    "requirement_ids": [
+      "REQ-020"
+    ],
+    "requirement_match": "matched",
+    "total_score": 77.0,
+    "max_score": 100.0,
+    "percentage": 77.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 13.0,
+        "max_score": 25.0,
+        "reason": "REQ-020's only stated behavior is an exception rule: 'If From Date is greater than To Date, System displays an error.' This Case instead tests a positive scenario (From Date 2026-01-01 < To Date 2026-01-31) and asserts that no error is shown and transactions are filtered/displayed. Per the case-level scoring rule, the case is judged on the specific scenario it claims. The claimed scenario (valid date ordering yields no error) is a reasonable complementary boundary check to the Requirement's exception rule. However, the Case asserts a positive system behavior (displaying filtered transactions) that goes beyond the Requirement's only explicit assertion, and it does not directly exercise the From>To error trigger the Requirement names. The complementary positive scenario is defensible but it only partially aligns with the single explicit behavior the Requirement states."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "Steps are clear, ordered, and executable: enter Account No, From Date, To Date, Amount Lower Limit, Number Of Transaction, then Submit, then observe result. Each step references a concrete field and value. Minor gap: step 6 ('查看系统返回的处理结果') is generic and does not specify where/how to observe the absence of the error vs. the displayed records, but it is adequate to execute."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "Expected result is clear and measurable on its two claims: (1) the 'From Date greater than To Date' error is NOT shown, and (2) transactions are filtered/displayed per Account 3000001 and the 2026-01-01~2026-01-31 range. The negative assertion (no error) is directly observable. The positive display assertion is consistent with the steps. It does not assert unsupported business rules."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 14.0,
+        "max_score": 15.0,
+        "reason": "Preconditions specify the Manager role, the Customized Statement interface with its fields, and a concrete account (3000001) with transactions in the target date range. Test data provides concrete values for all input fields. This is sufficient and clearly specified."
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "The Case carries requirement_id REQ-020, lists it in _evaluation_requirement_ids, and the scenario references the Customized Statement date-ordering context matching the Requirement's subject. Traceability is clear."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "The Case is internally consistent and professionally written: preconditions, data, steps, and expected result all align (valid date range, no error, records shown). No contradictions or ambiguity in the claimed scenario."
+      }
+    ],
+    "strengths": [
+      "Test data and preconditions are concrete and sufficient: account 3000001 with transactions in the 2026-01-01~2026-01-31 range directly supports the stated positive scenario.",
+      "Expected result correctly distinguishes two observable outcomes: absence of the date-order error AND successful filtered display of transactions.",
+      "Steps are ordered and map one-to-one to the interface fields enumerated in the preconditions, making the case executable."
+    ],
+    "weaknesses": [
+      "The Case tests a positive date-ordering scenario (From<To) whereas REQ-020's only explicit behavior is the exception rule (From>To triggers an error); the named exception path itself is not exercised by this case.",
+      "The Case asserts a positive system behavior (filtered transaction display) that is not stated in REQ-020, going beyond the Requirement's evidence; while not contradicting it, it introduces an assertion the Requirement does not prescribe.",
+      "Step 6 is generic ('查看系统返回的处理结果') and does not specify the observation point for confirming the absence of the error message versus the presence of records."
+    ],
+    "recommendations": [
+      "Add a Negative companion case (or convert this case) that directly exercises REQ-020's named exception: set From Date > To Date (e.g., From 2026-01-31, To 2026-01-01) and assert the system displays the 'From Date greater than To Date' error, so the Requirement's sole explicit behavior is directly verified.",
+      "For this Positive case, tighten step 6 to explicitly state where to observe the result (e.g., the transaction list area) and confirm the absence of the date-order error message, improving observability of the negative assertion.",
+      "Keep the positive display assertion, but frame the expected result so the 'no error' claim is the primary verification target, since transaction display is not itself mandated by REQ-020."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "score_retry_attempted": true,
+    "score_fallback_zero_dimensions": [],
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-043",
+    "requirement_ids": [
+      "REQ-020"
+    ],
+    "requirement_match": "matched",
+    "total_score": 95.0,
+    "max_score": 100.0,
+    "percentage": 95.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 25.0,
+        "max_score": 25.0,
+        "reason": "The case claims to test the scenario where From Date > To Date and the system displays an error, which is exactly the single scenario described in REQ-020. The test data (From Date 2026-02-01 > To Date 2026-01-31) correctly sets up the inverted-date condition. The case covers the specific negative scenario it claims to test. No deduction for not covering sibling scenarios per scoring rule 13. Full marks justified as the case aligns precisely with the one requirement assertion."
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "Steps are ordered 1-6, each step is a concrete action, and the sequence progresses logically from entering each field to clicking Submit and observing the result. Steps reference the specific test data values. Clear and executable. Minor: the steps do not specify whether to reset/clear the form before entry or how to access the Customized Statement interface (covered in preconditions), but this is not required by the rubric for this scenario. Strong enough to merit near-full."
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "The expected result clearly states the system displays an error when From Date > To Date, mirroring the requirement. It is consistent with the test steps and the negative test type. It is observable. However, the wording is slightly verbose/repetitive ('不满足日期校验要求' restates the same condition) and the error message text/form is not specified; but the Requirement itself only says 'System displays an error' without prescribing exact wording, so requiring exact wording would violate rule 14. Score reflects solid but non-perfect clarity."
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 15.0,
+        "max_score": 15.0,
+        "reason": "Preconditions specify the role (Manager), the interface and its fields, and the existence of a specific account (3000001) with transaction records. Test data provides concrete values for all referenced fields, with From Date (2026-02-01) correctly greater than To Date (2026-01-31). The test data does not contradict the requirement and is illustrative (allowed by rule 15). Clearly specified and sufficient."
+      },
+      {
+        "name": "Traceability",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "requirement_id REQ-020 is explicitly linked, and _evaluation_requirement_ids confirms the match. The scenario title and expected result map directly to the requirement description. Source section (Manager / 原编号 F40) is present. Clear traceability."
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 10.0,
+        "max_score": 10.0,
+        "reason": "The case is internally consistent: test data, steps, and expected result all align on the From Date > To Date condition. The scenario and preconditions are written in Chinese, professionally and unambiguously. No contradictions detected. Full marks for clarity and consistency."
+      }
+    ],
+    "strengths": [
+      "Test data precisely establishes the inverted-date condition (From Date 2026-02-01 > To Date 2026-01-31), directly exercising the single scenario the Requirement describes.",
+      "Negative test type and High priority are correctly assigned for an error-path validation scenario.",
+      "Preconditions specify both the required role (Manager), the interface fields, and a concrete existing account with transaction records, making the case executable.",
+      "Clear one-to-one traceability to REQ-020 with matching scenario title and expected result wording that mirrors the requirement assertion.",
+      "Steps are sequentially ordered and each step references the exact test data value, leaving no ambiguity for the tester."
+    ],
+    "weaknesses": [
+      "Expected result does not specify the form/content of the error (e.g., a specific message text or error location); it only restates that From Date > To Date fails validation, which is slightly circular.",
+      "Test steps do not mention navigating to or opening the Customized Statement interface itself (relied on preconditions) or any pre-step form reset; minor gap in full executability independence.",
+      "Slight redundancy in the expected result phrasing ('不满足日期校验要求' repeats the condition rather than describing an observable system outcome)."
+    ],
+    "recommendations": [
+      "Strengthen the expected result by describing an observable error indicator the tester can verify (e.g., an error message appearing on screen, a specific field highlighted, or Submit being blocked) — without inventing exact wording not in the Requirement.",
+      "Add a brief step 0 or note confirming the tester is already on the Customized Statement interface (or how to reach it) and that fields are clear before entry, to make the steps fully self-contained.",
+      "Remove the restating clause '不满足日期校验要求' from the expected result and instead describe the concrete error behavior the system should exhibit."
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "score_retry_attempted": true,
+    "score_fallback_zero_dimensions": [],
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  }
+]

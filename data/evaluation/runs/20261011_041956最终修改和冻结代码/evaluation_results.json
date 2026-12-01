@@ -1,0 +1,1211 @@
+[
+  {
+    "case_id": "AI-TC-001",
+    "requirement_ids": [
+      "REQ-001"
+    ],
+    "requirement_match": "matched",
+    "total_score": 83.0,
+    "max_score": 100.0,
+    "percentage": 83.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 22.0,
+        "max_score": 25.0,
+        "reason": "案例明确针对 REQ-001『Customer ID is required』的正向场景，测试数据 Customer Id=\"CUST1001\" 满足必填；expected result 仅限定为『不因 Customer Id 必填校验被拒绝』，未越权断言开户成功，未把需求外的规则写成确定业务规则，符合需求证据范围。扣分点：正向断言只停留在『不被拒绝』，未给出可观测的通过判据。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "步骤 1 录入三项字段、步骤 2 点击 Submit，顺序清晰、可执行；但未包含『观察并记录系统反馈/提交结果』的验证步骤，判定动作缺失，且未说明在何处读取结果。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 15.0,
+        "max_score": 20.0,
+        "reason": "预期『本次提交不因 Customer Id 必填校验被拒绝』与步骤一致，但未说明测试人员应观察到什么（如是否显示必填校验提示、提交是否被系统接受），主观判定空间较大。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 12.0,
+        "max_score": 15.0,
+        "reason": "已给出 Manager 角色、New Account 模块及『系统中存在已有客户记录』，测试数据以 JSON 明确 CUST1001/Saving/500；但前置条件未确认 CUST1001 即为系统内有效的已有客户号，测试数据可用性依赖假设。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "requirement_ids 标注 REQ-001，scenario 与 expected result 均引用原编号 T1，与需求 source_section『New Account / 原编号 T1』直接对应；仅缺需求标题级引用。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "scenario、Positive 类型、测试数据、步骤与预期之间一致，无自相矛盾表述，文字简洁专业。"
+      }
+    ],
+    "strengths": [
+      "精准对应 REQ-001 / 原编号 T1，必填规则的正向场景与需求描述完全一致",
+      "测试数据以结构化 JSON 给出具体取值，可直接录入执行",
+      "预期结果范围克制，只断言『不因必填校验被拒绝』，未把需求未规定的开户成功结果写成强制断言"
+    ],
+    "weaknesses": [
+      "步骤缺少观察/记录系统反馈的验证动作",
+      "预期结果无可观测判定依据（是否出现必填错误提示、提交是否继续）",
+      "前置条件仅泛称『存在已有客户记录』，未确认 CUST1001 为有效客户号"
+    ],
+    "recommendations": [
+      "在第 2 步后增加『观察并记录系统返回信息与页面反馈』步骤",
+      "将预期结果改写为可观测判据，例如『未出现 Customer Id 必填校验提示，提交流程继续』",
+      "在前置条件中明确『系统中已存在客户号 CUST1001』以确保测试数据可用"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-002",
+    "requirement_ids": [
+      "REQ-001"
+    ],
+    "requirement_match": "matched",
+    "total_score": 84.0,
+    "max_score": 100.0,
+    "percentage": 84.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "直接命中 REQ-001 的核心规则：Customer Id 留空提交，属必填规则的典型反向验证，场景与需求高度一致；其他字段保持有效，隔离了被测字段。扣分仅因预期未说明系统如何『不接受』。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "步骤明确『将 Customer Id 留空』并填写 Account Type 与 Initial deposit 后提交，可执行；但同样缺少观察/记录系统响应的步骤，且未说明是否需在提交前确认字段确为空值。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 15.0,
+        "max_score": 20.0,
+        "reason": "『系统不接受该空值提交』方向与步骤一致，但未定义可观测表现（必填错误提示、提交被阻断、页面停留等），难以客观判定通过与失败。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 12.0,
+        "max_score": 15.0,
+        "reason": "前置条件给出角色与模块、已有客户记录，测试数据明确 Customer Id 为空字符串；但未说明其余字段（Saving/500）是否为系统接受的合法值，可能引入与被测规则无关的拒绝原因。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "标注 REQ-001 并在 scenario/expected result 中引用原编号 T1，与需求 source_section 对应清晰。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Negative 类型与留空场景、步骤、预期一致，无歧义。"
+      }
+    ],
+    "strengths": [
+      "直接覆盖 REQ-001 必填规则的反向场景，是该需求最关键的验证点",
+      "其他字段保持有效取值，使拒绝原因可归因于 Customer Id 必填校验",
+      "测试数据明确使用空字符串表达『留空』，无歧义"
+    ],
+    "weaknesses": [
+      "预期结果未定义系统『不接受』的可观测表现",
+      "步骤缺少结果观察与记录动作",
+      "未说明 Account Type/Initial deposit 取值合法，存在被其它字段校验干扰的风险"
+    ],
+    "recommendations": [
+      "将预期结果细化为『提交被阻断并在 Customer Id 处显示必填校验提示』等可观测判据",
+      "增加『点击 Submit 后观察页面提示与提交状态并记录』步骤",
+      "在前置条件补充『Saving 账户类型与 500 初始存款为系统可接受取值』"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-003",
+    "requirement_ids": [
+      "REQ-002"
+    ],
+    "requirement_match": "matched",
+    "total_score": 82.0,
+    "max_score": 100.0,
+    "percentage": 82.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 21.0,
+        "max_score": 25.0,
+        "reason": "针对 REQ-002『First character cannot have space』构造首字符为非空格的 CUST1001，场景与规则正向一致；但作为正向确认，预期仅断言『不因首字符为空格拒绝』，未提供可观测依据，覆盖深度有限。未因未覆盖其它等价类（数字开头等）扣分。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "步骤说明录入首字符为非空格的 Customer Id 及其他字段后提交，可执行；但未要求核对输入框中实际保留的值（无前后空格），也未包含结果观察步骤。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 15.0,
+        "max_score": 20.0,
+        "reason": "预期与步骤一致，但『系统不因首字符为空格拒绝该输入』是负向表述的通过条件，未给出可观测的接受表现。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 12.0,
+        "max_score": 15.0,
+        "reason": "角色、模块与已有客户记录具备，测试数据具体；但未确认 CUST1001 在系统内存在且有效，Account Type/Initial deposit 合法性亦未说明。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "标注 REQ-002，并在 scenario/expected result 中引用原编号 T3.1，与需求 source_section『New Account / 原编号 T3.1』一致。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Positive 类型、测试数据与预期表述相互一致，无矛盾。"
+      }
+    ],
+    "strengths": [
+      "明确对应 REQ-002 / 原编号 T3.1，首字符规则的正向场景表述准确",
+      "测试数据 CUST1001 首字符为字母，直观满足『首字符非空格』条件",
+      "预期结果未越权断言开户成功，仅限定首字符规则的校验结果"
+    ],
+    "weaknesses": [
+      "预期结果缺少可观测的接受判据",
+      "步骤未要求确认录入值未被自动 trim 或前后无意加入空格",
+      "前置条件未确认 CUST1001 为系统内有效客户号"
+    ],
+    "recommendations": [
+      "补充可观测预期，如『Customer Id 字段无首字符校验错误提示，提交继续』",
+      "在步骤中增加『确认 Customer Id 输入框实际值首尾无空格』",
+      "前置条件明确『系统中已存在客户号 CUST1001』"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-004",
+    "requirement_ids": [
+      "REQ-002"
+    ],
+    "requirement_match": "matched",
+    "total_score": 86.0,
+    "max_score": 100.0,
+    "percentage": 86.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "直接命中 REQ-002 的禁止性规则：首字符为空格的 Customer Id 应被拒绝，是该需求的核心反向场景，与需求证据一致。扣分仅因未处理『系统自动去除首尾空格』可能导致测试假通过的风险，以及预期缺少可观测判据。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 18.0,
+        "max_score": 20.0,
+        "reason": "步骤 1 明确要求『先输入一个空格再输入 CUST1001』，给出了构造首字符空格的可执行输入方式，细节优于同批多数案例；仍缺结果观察步骤与提交前确认空格未被自动清除的动作。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 15.0,
+        "max_score": 20.0,
+        "reason": "『系统不接受该输入』方向与需求一致，但未说明可观测表现（是否显示首字符禁止空格的校验提示、提交是否被阻断）。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 12.0,
+        "max_score": 15.0,
+        "reason": "测试数据以 \" CUST1001\" 直观表达首字符空格，前置条件给出角色与模块；但未确认该客户号其余部分有效，也未说明其余字段取值合法，拒绝原因可能混入其它校验。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "标注 REQ-002 并引用原编号 T3.1，与需求 source_section 一致，可追溯性强。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Negative 类型与首字符空格场景、步骤、预期一致，表述清晰。"
+      }
+    ],
+    "strengths": [
+      "精准覆盖 REQ-002 的核心反向规则，首字符为空格的输入构造明确",
+      "步骤给出了『先输入空格再输入 CUST1001』的具体录入方式，可执行性高",
+      "测试数据直接用 \" CUST1001\" 表达前导空格，无歧义"
+    ],
+    "weaknesses": [
+      "未考虑系统自动 trim 首尾空格导致测试假通过的情形",
+      "预期结果未定义『不接受』的可观测表现",
+      "步骤缺少提交后结果观察与记录"
+    ],
+    "recommendations": [
+      "在步骤中增加『提交前确认 Customer Id 输入框首字符仍为空格，未被系统自动去除』",
+      "将预期细化为『提交被阻断并显示首字符不得为空格的校验提示』",
+      "补充『点击 Submit 后记录系统反馈』的观察步骤"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-005",
+    "requirement_ids": [
+      "REQ-003"
+    ],
+    "requirement_match": "matched",
+    "total_score": 81.0,
+    "max_score": 100.0,
+    "percentage": 81.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 21.0,
+        "max_score": 25.0,
+        "reason": "针对 REQ-003『Special characters are not allowed』，在 Fund Transfer 的 Payers/Payees/Amount 三个字段均使用不含特殊字符的取值，正向场景与规则一致。扣分因『特殊字符』的界定仅以 @、#、$ 举例，需求未定义范围，且预期无可观测判据。未因未覆盖反向场景扣分。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "步骤 1 录入三字段、步骤 2 提交，顺序清晰可执行；但缺少『观察并记录提交结果』步骤，也未要求确认录入值未被系统改写。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 15.0,
+        "max_score": 20.0,
+        "reason": "『系统不因特殊字符校验拒绝该输入』与步骤一致，但未给出可观测的接受表现（无错误提示/提交继续），判定主观性较强。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 11.0,
+        "max_score": 15.0,
+        "reason": "前置条件给出角色与『存在可用的源账户与目标账户』，但未将其与测试数据中的 12345/98765 建立对应关系，也未说明账户状态/余额是否支持 100 的转账，测试数据可执行性存在缺口。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "标注 REQ-003 并在 scenario/expected result 引用原编号 T83，与需求 source_section『Fund Transfer / 原编号 T83』对应。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Positive 类型、字段命名、测试数据与预期表述一致；仅『特殊字符』范围以举例方式表达，略有模糊。"
+      }
+    ],
+    "strengths": [
+      "对应 REQ-003 / 原编号 T83，同时在付款方、收款方与金额三字段验证无特殊字符",
+      "测试数据具体（12345/98765/100），可直接录入",
+      "预期结果限定在特殊字符校验维度，未越权断言转账成功"
+    ],
+    "weaknesses": [
+      "前置条件中的『可用源账户与目标账户』未与测试数据账号对应",
+      "『特殊字符』仅以 @、#、$ 举例，未定义判定边界",
+      "缺少提交后的观察步骤与可观测预期"
+    ],
+    "recommendations": [
+      "在前置条件中明确『源账户 12345、目标账户 98765 为系统内可用账户，余额足以支持 100 的转账』",
+      "补充『点击 Submit 后观察并记录系统提示与提交状态』步骤",
+      "将预期改为『未出现特殊字符校验错误提示，提交继续』"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-006",
+    "requirement_ids": [
+      "REQ-003"
+    ],
+    "requirement_match": "matched",
+    "total_score": 81.0,
+    "max_score": 100.0,
+    "percentage": 81.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 22.0,
+        "max_score": 25.0,
+        "reason": "针对 REQ-003，在 Payers account no 输入含 @、# 的取值验证被拒绝，反向场景与规则一致；其他字段保持合法，便于归因。扣分因含特殊字符的账号本身可能并非系统内账户，拒绝原因可能来自『账户不存在』而非特殊字符校验，案例未隔离该干扰。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "步骤明确录入含 @ 与 # 的 Payers account no 及另两字段后提交，可执行；但缺少结果观察步骤，也未要求确认录入值完整保留。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 14.0,
+        "max_score": 20.0,
+        "reason": "『系统不接受该输入』未说明可观测表现，且未限定拒绝原因必须来自特殊字符校验，与 REQ-003 的判定点耦合度不足，存在误判风险。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 11.0,
+        "max_score": 15.0,
+        "reason": "前置条件未将 12345/98765 与可用账户对应，也未说明 Payees 账户与金额状态；测试数据中 12345@# 显然非真实账号，与『存在可用源账户』的设定存在张力。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "标注 REQ-003 并引用原编号 T83，与需求 source_section 一致。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Negative 类型与场景、数据、预期一致，表述清晰。"
+      }
+    ],
+    "strengths": [
+      "直接覆盖 REQ-003 的反向规则，在付款方账号字段注入 @ 与 # 两个特殊字符",
+      "Payees account no 与 Amount 保持合法取值，使拒绝原因聚焦于被测字段",
+      "明确引用原编号 T83，可追溯"
+    ],
+    "weaknesses": [
+      "含特殊字符的账号并非系统内真实账户，拒绝可能来自账户不存在而非特殊字符校验，预期未隔离该原因",
+      "预期结果未定义可观测的拒绝表现",
+      "前置条件中的可用账户未与测试数据账号对应"
+    ],
+    "recommendations": [
+      "在预期中限定『因特殊字符校验被拒绝（出现特殊字符不允许的提示），而非账户不存在』",
+      "补充提交后观察并记录系统提示的步骤",
+      "在前置条件中明确 98765 为有效目标账户、金额 100 可用"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-007",
+    "requirement_ids": [
+      "REQ-003"
+    ],
+    "requirement_match": "matched",
+    "total_score": 81.0,
+    "max_score": 100.0,
+    "percentage": 81.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 22.0,
+        "max_score": 25.0,
+        "reason": "与 REQ-003 一致，在 Payees account no 注入 $ 验证被拒绝，覆盖了与 EVAL-006 不同的字段，场景有效。扣分同样因含 $ 的账号可能非系统内账户，预期未把拒绝原因锁定在特殊字符校验。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "步骤清晰说明在 Payees account no 输入 $ 并提交，可执行；缺少结果观察与记录步骤。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 14.0,
+        "max_score": 20.0,
+        "reason": "『系统不接受该输入』缺少可观测判据，且未排除账户不存在等其他拒绝原因，判定可能不精准。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 11.0,
+        "max_score": 15.0,
+        "reason": "前置条件未把 12345/98765 与可用账户对应，测试数据中 98765$ 非真实账号，与『存在可用目标账户』设定不够自洽。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "标注 REQ-003 并引用原编号 T83，与需求 source_section 对应清晰。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Negative 类型、收款方字段场景、测试数据与预期一致。"
+      }
+    ],
+    "strengths": [
+      "补充验证了收款方账号字段的特殊字符校验，字段覆盖与 EVAL-006 互补",
+      "Payers account no 与 Amount 保持合法，便于归因",
+      "引用原编号 T83，追溯明确"
+    ],
+    "weaknesses": [
+      "98765$ 非系统内真实账户，拒绝原因可能与特殊字符校验无关，案例未隔离",
+      "预期结果无可观测的拒绝表现",
+      "前置条件未将测试数据账号与可用账户对应"
+    ],
+    "recommendations": [
+      "将预期限定为『出现特殊字符不允许的校验提示，而非账户不存在提示』",
+      "增加提交后观察并记录系统反馈的步骤",
+      "在前置条件明确 12345 为有效源账户、金额 100 可用"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-008",
+    "requirement_ids": [
+      "REQ-004"
+    ],
+    "requirement_match": "matched",
+    "total_score": 82.0,
+    "max_score": 100.0,
+    "percentage": 82.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 22.0,
+        "max_score": 25.0,
+        "reason": "对应 REQ-004『Payees Account Number must not be blank』，Payees account no 填 98765，正向场景与规则一致，预期限定为『不因该字段为空拒绝提交』，未越权断言转账成功。扣分因缺少可观测判据。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "步骤要求录入 Payees account no 及其他字段后提交，顺序清晰可执行；缺少『观察并记录提交结果』步骤。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 15.0,
+        "max_score": 20.0,
+        "reason": "预期与步骤一致，但『系统不因该字段为空拒绝提交』未说明可观测的接受表现。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 11.0,
+        "max_score": 15.0,
+        "reason": "前置条件说明角色、模块与可用账户，但未确认 12345/98765 即为这些可用账户，也未说明金额 100 是否可执行，测试数据落地性不足。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "标注 REQ-004 并在 scenario/expected result 引用原编号 T85，与需求 source_section『Fund Transfer / 原编号 T85』一致。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Positive 类型、字段名称、测试数据与预期表述一致，无矛盾。"
+      }
+    ],
+    "strengths": [
+      "精准对应 REQ-004 / 原编号 T85 的必填正向场景",
+      "同时填写 Payers 与 Amount，隔离出 Payees 字段的必填校验",
+      "预期范围克制，只断言不因空值被拒"
+    ],
+    "weaknesses": [
+      "预期结果缺少可观测的接受判据",
+      "步骤缺少提交后的观察与记录",
+      "前置条件未将 12345/98765 与可用账户对应，金额可用性未说明"
+    ],
+    "recommendations": [
+      "将预期细化为『未出现 Payees Account Number 必填提示，提交继续』",
+      "增加『点击 Submit 后记录系统提示与提交状态』步骤",
+      "前置条件明确『12345 与 98765 为系统内可用账户，100 为可执行金额』"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-009",
+    "requirement_ids": [
+      "REQ-004"
+    ],
+    "requirement_match": "matched",
+    "total_score": 83.0,
+    "max_score": 100.0,
+    "percentage": 83.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 23.0,
+        "max_score": 25.0,
+        "reason": "直接命中 REQ-004 的核心禁止性规则：Payees account no 留空提交应被拒绝，且 Payers 与 Amount 保持有效，拒绝原因可归因于该字段，场景与需求高度一致。扣分仅因预期未说明可观测的拒绝表现。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "步骤明确将 Payees account no 留空并填写其余字段后提交，可执行；但缺少结果观察步骤，也未要求在提交前确认该字段确为空。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 15.0,
+        "max_score": 20.0,
+        "reason": "『系统不接受该空值提交』方向与步骤一致，但未定义可观测表现（必填提示、提交阻断），判定主观。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 11.0,
+        "max_score": 15.0,
+        "reason": "测试数据以空字符串表达留空，前置条件给出角色模块与可用账户；但未将 12345 与可用源账户对应，也未说明金额 100 可执行，存在其它校验干扰的可能。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "标注 REQ-004 并引用原编号 T85，与需求 source_section 对应清晰。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Negative 类型与留空场景、步骤、预期一致，表述清晰。"
+      }
+    ],
+    "strengths": [
+      "覆盖 REQ-004 最关键的反向场景，直接验证『不得为空』规则",
+      "Payers account no 与 Amount 保持有效取值，隔离被测字段",
+      "测试数据以空值明确表达留空，无歧义"
+    ],
+    "weaknesses": [
+      "预期结果未定义『不接受』的可观测表现",
+      "步骤缺少提交后观察与记录动作",
+      "前置条件未将 12345 与可用源账户对应，金额可用性未说明"
+    ],
+    "recommendations": [
+      "将预期细化为『提交被阻断并在 Payees Account Number 处显示必填校验提示』",
+      "增加『点击 Submit 后观察并记录页面反馈』步骤",
+      "前置条件明确『12345 为有效源账户、100 为可执行转账金额』"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-010",
+    "requirement_ids": [
+      "REQ-005"
+    ],
+    "requirement_match": "matched",
+    "total_score": 75.0,
+    "max_score": 100.0,
+    "percentage": 75.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 19.0,
+        "max_score": 25.0,
+        "reason": "REQ-005 仅表述『Characters are not allowed』，未定义何种字符被禁止；案例自行将『Characters』解释为『字母字符』并在步骤中只排除字母，属于案例引入的、需求未确认的解释。需求原始证据未规定『字母』这一判定口径，也未定义被禁字符范围，故对齐度与判定确定性受限。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 15.0,
+        "max_score": 20.0,
+        "reason": "步骤说明录入不含字母字符的三字段并提交，基本可执行；但被禁字符范围未定义，执行时无法判断哪些取值算违规，也缺少结果观察步骤。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 13.0,
+        "max_score": 20.0,
+        "reason": "预期称『不包含被禁止的字符』，但案例全文未界定哪些字符属于被禁止字符，判定标准不可观测，且与步骤中仅排除『字母字符』的表述不完全一致。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 11.0,
+        "max_score": 15.0,
+        "reason": "前置条件给出角色模块与可用账户，测试数据具体；但未将 12345/98765 与可用账户对应，金额 100 的可执行性未说明。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "标注 REQ-005 并引用原编号 T89，与需求 source_section『Fund Transfer / 原编号 T89』可对应，追溯关系明确。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 8.0,
+        "max_score": 10.0,
+        "reason": "场景用『不含字符』、步骤用『不含字母字符』、预期用『被禁止的字符』，三处表述口径不一致，容易让执行人对禁止范围产生不同理解。"
+      }
+    ],
+    "strengths": [
+      "标注 REQ-005 并引用原编号 T89，追溯关系明确",
+      "在付款方、收款方与金额三字段一并验证，数据具体可录入",
+      "预期限定在字符校验维度，未越权断言转账成功"
+    ],
+    "weaknesses": [
+      "需求未定义『Characters』范围，案例自行解释为『字母字符』，属于案例引入的未确认业务口径",
+      "场景、步骤、预期三处对禁止字符的表述口径不一致（字符/字母字符/被禁止的字符）",
+      "未界定被禁字符清单，判定标准不可观测，且缺少结果观察步骤",
+      "前置条件未将测试数据账号与可用账户对应"
+    ],
+    "recommendations": [
+      "先向业务确认 REQ-005 中『Characters』的确切含义与禁用清单，再据以重写场景与数据",
+      "统一术语：场景、步骤、预期均使用同一表述（如『字母字符』）",
+      "补充可观测预期，如『未出现字符校验错误提示，提交继续』，并增加提交后观察记录步骤"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-011",
+    "requirement_ids": [
+      "REQ-005"
+    ],
+    "requirement_match": "matched",
+    "total_score": 74.0,
+    "max_score": 100.0,
+    "percentage": 74.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 19.0,
+        "max_score": 25.0,
+        "reason": "REQ-005 仅表述 'Characters are not allowed'（Fund Transfer / T89），未指明适用字段；本 Case 将其落到 Amount 字段并以 '100abc' 作为违反样例，与需求规则方向一致，但字段归属是 Case 自身引入的推断。场景本身（Amount 含字母应被拒绝）表述完整，未在单 Case 内混入其他需求。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 14.0,
+        "max_score": 20.0,
+        "reason": "两步步骤顺序正确、可操作（录入 Payers/Payees + Amount → Submit），但缺少第 3 步的'查看/记录系统返回提示或结果'观察动作，也无法据此判断提交后停留在原页面还是被拦截。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 12.0,
+        "max_score": 20.0,
+        "reason": "预期结果为 '系统不接受该输入'，属于结论性表述而非可观测断言：未说明以何种形式体现（错误提示出现、输入框校验拦截、Submit 被阻断、未生成转账记录），判定标准不够可测量。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 12.0,
+        "max_score": 15.0,
+        "reason": "前置条件给出角色（Manager 或 Customer）与可用源/目标账户，测试数据给出具体账号 12345/98765 与 Amount=100abc，足以执行；但角色写成二选一未确定，且未说明该账号是否需要真实存在于环境。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Case 明确标注 requirement_ids=['REQ-005']，场景与预期结果中均引用 T89，可清晰回溯到源需求编号。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 8.0,
+        "max_score": 10.0,
+        "reason": "Negative 类型与'含字母被拒'的预期一致，文字无歧义；主要不一致点是角色'Manager 或 Customer'二选一使执行者需额外判定。"
+      }
+    ],
+    "strengths": [
+      "场景与 REQ-005（T89）规则方向一致，负向用例定位准确",
+      "测试数据具体（Amount=100abc），直接构造了含字符的违规输入",
+      "清晰标注 REQ-005 与 T89 编号，可追溯"
+    ],
+    "weaknesses": [
+      "需求未指明受约束字段，Case 自行假定为 Amount 且未标注为假设",
+      "预期结果仅说'系统不接受'，无可观测的判定依据",
+      "步骤缺少提交后的结果查看/确认动作",
+      "前置角色为'Manager 或 Customer'二选一，未确定唯一执行角色"
+    ],
+    "recommendations": [
+      "在预期结果中补充可观测判据，如'提交后页面显示不允许字符的校验提示且未生成转账记录'（或按 SUT 实际行为记录实际提示文案）",
+      "增加一步'观察并记录系统返回的提示信息与页面状态'",
+      "将前置角色固定为单一角色，或拆分为两个 Case 分别覆盖 Manager 与 Customer",
+      "在场景或前置中注明'Amount 字段'为基于 Fund Transfer 上下文的推断，待业务确认后固化"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-012",
+    "requirement_ids": [
+      "REQ-006"
+    ],
+    "requirement_match": "matched",
+    "total_score": 75.0,
+    "max_score": 100.0,
+    "percentage": 75.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 20.0,
+        "max_score": 25.0,
+        "reason": "REQ-006 明确为 'Description cannot be blank'（T91），Case 的场景、测试数据（Description=\"\"）与步骤全部围绕该唯一点，覆盖面与需求完全对应；未额外引入 T91 之外的规则。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 14.0,
+        "max_score": 20.0,
+        "reason": "两步步骤可执行、顺序合理（留空 Description 并补齐其余字段 → Submit），但同样缺少提交后的观察/记录步骤，未说明如何确认系统是否接受。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 12.0,
+        "max_score": 20.0,
+        "reason": "'系统不接受该空值提交'仍是结论性描述，未给出可观测判定点（是否弹出/内联提示、是否阻止提交、是否产生转账记录），可测量性不足。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 12.0,
+        "max_score": 15.0,
+        "reason": "前置条件与测试数据完整（Description 空、Payers/Payees、Amount=100），可直接执行；角色仍为'Manager 或 Customer'未唯一化。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "标注 REQ-006，场景与预期结果均引用 T91，回溯路径清晰。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 8.0,
+        "max_score": 10.0,
+        "reason": "Negative 类型与'不允许空值'一致，表述清晰；角色二选一带来轻微执行歧义。"
+      }
+    ],
+    "strengths": [
+      "需求字段名（Description）与 Case 输入完全对应，对齐度高",
+      "测试数据以空字符串明确构造违规值，其余字段保持合法以隔离变量",
+      "T91 编号在场景与预期中双重引用，可追溯性强"
+    ],
+    "weaknesses": [
+      "预期结果未给出可观测判据（提示出现/提交被阻断/无记录生成）",
+      "缺少提交后的观察与记录步骤",
+      "前置角色为二选一，未确定唯一执行角色"
+    ],
+    "recommendations": [
+      "将预期结果改写为可观测断言，如'提交后针对 Description 显示非空校验提示，转账未成功创建'",
+      "增加'查看并记录系统返回结果'步骤",
+      "固定单一执行角色或按角色拆分 Case"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-013",
+    "requirement_ids": [
+      "REQ-008"
+    ],
+    "requirement_match": "matched",
+    "total_score": 77.0,
+    "max_score": 100.0,
+    "percentage": 77.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 20.0,
+        "max_score": 25.0,
+        "reason": "REQ-008 仅定义错误分支（源/目的账号相同 → 显示错误）；本 Case 测试其补集（账号不同 → 不触发错误），与需求条件直接互补且未混入其他规则。但'不同账号时不报错'是需求未显式陈述的推断行为，且预期仅断言'无错误提示'，未覆盖提交后的正向结果，故不给满分。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 15.0,
+        "max_score": 20.0,
+        "reason": "五步步骤顺序清晰、可执行，并包含第 5 步'查看系统返回的处理结果'，观察动作明确；不足是未说明如何判定'未出现错误提示'（观察位置/截图留证）。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 13.0,
+        "max_score": 20.0,
+        "reason": "预期为'未显示源/目的账号相同的错误提示'，与步骤一致，但属于'不存在性'断言：未同时给出转账是否被受理的正向判据，单凭未出现错误难以完整判定通过与否。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 12.0,
+        "max_score": 15.0,
+        "reason": "前置条件明确 Customer 拥有账户 1002003001 且存在另一账户 1002004002，测试数据与步骤取值一致，支撑'账号不同'这一关键变量；未说明目标账户归属与是否可收款。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "标注 REQ-008，场景与预期均引用 F10，可清晰回溯。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 8.0,
+        "max_score": 10.0,
+        "reason": "Positive 类型与'不同账号'场景一致，文字清晰；'不触发错误'与 REQ-008 的触发条件形成明确对照，逻辑自洽。"
+      }
+    ],
+    "strengths": [
+      "明确构造'账号不同'这一对照场景，与 F10 触发条件形成清晰互补",
+      "步骤包含显式的结果查看动作",
+      "前置条件中账户归属与存在性说明具体（1002003001 / 1002004002）"
+    ],
+    "weaknesses": [
+      "需求仅规定相同账号时报错，'不同账号不报错'为推断行为，Case 未标注该推断",
+      "预期结果只断言'无错误提示'，缺少对提交是否成功的正向判据",
+      "未说明目标账户 1002004002 的归属及可否作为收款账户"
+    ],
+    "recommendations": [
+      "在预期结果中补充正向判据，如'未出现 F10 错误提示且转账提交被正常受理/生成交易记录'",
+      "在场景或备注中注明'账号不同不触发错误'是基于 F10 条件的推断，待业务确认",
+      "补充目标账户归属与可用性的前置说明"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-014",
+    "requirement_ids": [
+      "REQ-008"
+    ],
+    "requirement_match": "matched",
+    "total_score": 81.0,
+    "max_score": 100.0,
+    "percentage": 81.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 21.0,
+        "max_score": 25.0,
+        "reason": "REQ-008 明确'源账户与目标账户号相同 → 系统显示错误'，Case 精确复现该条件（Payers=Payees=1002003001）并预期错误，对齐度高；需求未指明发生模块，Case 落在 Fund Transfer（源需求章节为 Customer），属合理但未显式确认的上下文。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "五步步骤完整有序，显式构造相同账号（步骤 2 标注'与源账户号相同'）并包含提交后查看结果的观察步骤，可执行性强。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 14.0,
+        "max_score": 20.0,
+        "reason": "预期'系统针对源/目的账号相同显示错误提示（F10）'，与步骤一致；但未说明提交是否被阻断/是否未生成转账记录，而需求未给出错误文案，故断言停留在'出现错误'层面。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 12.0,
+        "max_score": 15.0,
+        "reason": "前置条件明确角色为 Customer 且拥有账户 1002003001，测试数据三个字段取值与步骤一致；未说明以同一账号作为收款方时系统是否允许录入，也未给出金额以外的环境约束。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "标注 REQ-008，场景与预期结果均引用 F10，追溯清晰。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Negative 类型、High 优先级与错误场景匹配，步骤取值与测试数据完全一致，整体无内部矛盾。"
+      }
+    ],
+    "strengths": [
+      "直接复现 F10 的触发条件，负向场景与需求一一对应",
+      "步骤 2 明确标注'与源账户号相同'，关键变量无歧义",
+      "包含提交后查看结果的观察步骤，优先级设为 High 合理"
+    ],
+    "weaknesses": [
+      "预期结果仅说'显示错误提示'，未断言转账被阻断且未生成交易记录",
+      "需求未指定错误文案，Case 也未给出任何可核对的提示特征，判定依赖执行者主观识别",
+      "未说明同一账号能否被录入为 Payees account no（部分系统会在录入阶段即拦截）"
+    ],
+    "recommendations": [
+      "在预期结果中补充'转账未成功提交/未生成交易记录'等可核对判据",
+      "执行时记录系统实际错误文案，作为后续回归的基线（需求未规定文案，不应由 Case 自行编造）",
+      "补充对'相同账号是否允许录入'的观察点"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-015",
+    "requirement_ids": [
+      "REQ-009"
+    ],
+    "requirement_match": "matched",
+    "total_score": 79.0,
+    "max_score": 100.0,
+    "percentage": 79.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 20.0,
+        "max_score": 25.0,
+        "reason": "REQ-009 仅规定'源账户余额不足 → 显示错误'；本 Case 测试补集（余额 5000 ≥ 转账 500 → 不触发 F11），与需求条件直接互补，变量（余额 vs 金额）隔离清楚。但'余额充足时不报错'非需求显式陈述，且正向结果断言不足，故不给满分。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "五步步骤有序可执行，步骤 3 明确标注'500 小于源账户余额 5000'，关键比较关系清晰，并含提交后查看结果的观察步骤。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 13.0,
+        "max_score": 20.0,
+        "reason": "预期仅为'未显示余额不足错误提示'，属于不存在性断言；未同时给出转账应被受理的正向判据，通过/失败判定不够完整。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "前置条件明确给出源账户可用余额 5000 与目标账户存在性，测试数据中将'源账户余额: 5000'一并列为输入，金额与余额关系一目了然，是该 Batch 中数据支撑较好的 Case。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "标注 REQ-009，场景与预期均引用 F11，可清晰回溯。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 8.0,
+        "max_score": 10.0,
+        "reason": "Positive 类型与'余额充足'场景一致，测试数据/步骤/前置中的余额与金额数值三者一致；以'未出现错误'作为预期，与 REQ-009 只定义错误分支存在轻微的表述落差。"
+      }
+    ],
+    "strengths": [
+      "在前置条件与测试数据中均显式给出源账户余额（5000），关键约束可验证",
+      "步骤中明确写出'500 小于源账户余额 5000'，金额与余额关系无歧义",
+      "与 F11 触发条件形成清晰互补的对照场景"
+    ],
+    "weaknesses": [
+      "需求仅定义余额不足分支，'余额充足不报错'为推断行为且未标注",
+      "预期结果缺少正向判据（转账是否成功受理/余额是否扣减）",
+      "测试数据将'源账户余额'列为输入字段，实为环境状态，字段归属略有混淆"
+    ],
+    "recommendations": [
+      "在预期结果中补充'未出现 F11 错误且转账提交被受理'的正向断言",
+      "将'源账户余额'从 test_data 移入 preconditions，避免把环境状态当作页面输入",
+      "注明'余额充足不触发错误'为基于 F11 条件的推断"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-016",
+    "requirement_ids": [
+      "REQ-009"
+    ],
+    "requirement_match": "matched",
+    "total_score": 83.0,
+    "max_score": 100.0,
+    "percentage": 83.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 21.0,
+        "max_score": 25.0,
+        "reason": "REQ-009 规定'源账户不具备所需余额 → 显示错误'，Case 精确构造余额 200 < 金额 500 的场景并预期错误，条件完全覆盖需求所述分支；需求未定义'necessary balance'的构成（是否含手续费/冻结），Case 也未越界定义，处理得当。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 17.0,
+        "max_score": 20.0,
+        "reason": "五步步骤有序、可执行，步骤 3 明确标注'500 大于源账户余额 200'，并含提交后查看结果的观察步骤，是本 Batch 中步骤质量较好的一个。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 14.0,
+        "max_score": 20.0,
+        "reason": "预期'系统针对余额不足显示错误提示（F11）'与步骤一致、方向明确；但未断言转账被拒绝/未生成交易记录/余额未变动，而需求未给出错误文案，可核对性受限。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 13.0,
+        "max_score": 15.0,
+        "reason": "前置条件明确源账户余额 200 与目标账户存在性，测试数据与步骤取值一致，金额大于余额的关系明确；'源账户余额'作为输入字段表述略不准确。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "标注 REQ-009，场景与预期均引用 F11，追溯清晰。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Negative 类型、High 优先级与错误场景匹配，数值（余额 200、金额 500）在前置/数据/步骤中完全一致，无内部矛盾。"
+      }
+    ],
+    "strengths": [
+      "精确构造余额不足条件（余额 200 < 金额 500），直接命中 F11 分支",
+      "步骤中显式标注金额与余额的大小关系，执行者无需自行计算",
+      "未自行定义'necessary balance'的构成，避免了对未明确需求的臆断"
+    ],
+    "weaknesses": [
+      "预期结果未断言转账被拒绝及余额未发生变动",
+      "未给出任何可核对的错误提示特征，判定依赖主观识别",
+      "'源账户余额'被放在 test_data 中作为输入字段，实为前置环境状态"
+    ],
+    "recommendations": [
+      "补充'转账未成功提交、源账户余额保持 200 不变'等可核对判据",
+      "记录系统实际错误文案作为回归基线（不要由 Case 编造文案）",
+      "将'源账户余额'归入 preconditions 而非 test_data"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-017",
+    "requirement_ids": [
+      "REQ-010"
+    ],
+    "requirement_match": "matched",
+    "total_score": 82.0,
+    "max_score": 100.0,
+    "percentage": 82.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 22.0,
+        "max_score": 25.0,
+        "reason": "REQ-010 明确'初始存款小于 500 → 系统显示错误'（Manager / F31），Case 以 Initial deposit=499（阈值下方边界值）在 New Account 模块、Manager 角色下触发，条件与角色均与需求吻合，且选取 499 覆盖了阈值紧邻值。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "五步步骤有序可执行（录入 Customer Id → 选 Account Type → 录入 499 → Submit → 查看结果），并含观察步骤；Account Type=Saving 为合理样例但未说明其是否影响 F31 校验。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 14.0,
+        "max_score": 20.0,
+        "reason": "预期'系统针对初始存款小于 500 显示错误提示（F31）'与步骤一致；未断言账户未被创建，且需求未给出错误文案，可核对性一般。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 12.0,
+        "max_score": 15.0,
+        "reason": "前置条件明确 Manager 角色、New Account 模块与已有客户 1001，测试数据给出 Customer Id / Account Type / Initial deposit 三字段，足以执行；未说明客户 1001 的状态（是否已有账户、是否允许开户）是否影响结果。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "标注 REQ-010，场景与预期均引用 F31，且与需求标注的 Manager 角色一致，追溯清晰。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Negative 类型、High 优先级与错误场景匹配，499 与'小于 500'一致，全文无矛盾。"
+      }
+    ],
+    "strengths": [
+      "选取 499 作为阈值下方紧邻值，边界针对性强",
+      "角色（Manager）、模块（New Account）与 REQ-010 的源章节标注一致",
+      "测试数据与步骤取值完全一致，含提交后查看结果步骤"
+    ],
+    "weaknesses": [
+      "预期结果未断言'账户未被创建'这一关键业务后果",
+      "未给出可核对的错误提示特征",
+      "Account Type=Saving 为自选样例，未说明是否影响 F31 判定"
+    ],
+    "recommendations": [
+      "补充'提交被拒绝且未生成新账户记录'的可核对判据",
+      "记录系统实际错误文案作为回归基线",
+      "注明 Account Type 取值不影响本次 F31 判定，或补充不同 Account Type 的对照说明"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  },
+  {
+    "case_id": "AI-TC-018",
+    "requirement_ids": [
+      "REQ-010"
+    ],
+    "requirement_match": "matched",
+    "total_score": 81.0,
+    "max_score": 100.0,
+    "percentage": 81.0,
+    "dimensions": [
+      {
+        "name": "Requirement Alignment and Scenario Coverage",
+        "score": 21.0,
+        "max_score": 25.0,
+        "reason": "REQ-010 规定仅在'小于 500'时报错，Case 以 Initial deposit=500 精确覆盖阈值等价边界，test_type 标为 Boundary 与该目标一致，是对需求阈值最直接的正向边界验证；需求未显式陈述'=500 应通过'，故为合理推断。"
+      },
+      {
+        "name": "Test Steps Quality",
+        "score": 16.0,
+        "max_score": 20.0,
+        "reason": "五步步骤有序可执行，步骤 3 标注'等于阈值 500'，并含提交后查看结果的观察步骤；与 EVAL-007 结构一致，变量仅改动存款值，便于对照。"
+      },
+      {
+        "name": "Expected Result Quality",
+        "score": 14.0,
+        "max_score": 20.0,
+        "reason": "预期'未显示初始存款小于 500 的错误提示'与步骤一致；但仅断言提示不出现，未同时给出'账户应成功创建'的正向判据，边界通过与否的判定不够完整。"
+      },
+      {
+        "name": "Preconditions and Test Data",
+        "score": 12.0,
+        "max_score": 15.0,
+        "reason": "前置条件与 EVAL-007 一致（Manager、New Account、客户 1001），测试数据仅将存款改为 500，对照清晰；同样未说明客户状态与 Account Type 是否影响结果。"
+      },
+      {
+        "name": "Traceability",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "标注 REQ-010，场景与预期均引用 F31，与 EVAL-007 形成同需求下的边界对，追溯清晰。"
+      },
+      {
+        "name": "Clarity and Consistency",
+        "score": 9.0,
+        "max_score": 10.0,
+        "reason": "Boundary 类型与'=500'取值匹配，步骤中明确写出'等于阈值 500'，全案表述一致无歧义。"
+      }
+    ],
+    "strengths": [
+      "精确命中 REQ-010 的 500 阈值边界，与 EVAL-007（499）形成完整边界对",
+      "test_type 标注为 Boundary，与测试目的一致",
+      "步骤与测试数据完全对应，仅改动存款值，便于与负向 Case 对照执行"
+    ],
+    "weaknesses": [
+      "预期结果只断言错误提示不出现，未给出'账户创建成功'的正向判据",
+      "需求未显式规定'=500 应通过'，Case 未将该推断显式标注",
+      "未说明客户 1001 状态与 Account Type 是否影响开户结果"
+    ],
+    "recommendations": [
+      "在预期结果中补充'未出现 F31 错误且新账户创建成功（生成账号）'的正向断言",
+      "注明'=500 不触发错误'是基于'仅小于 500 才报错'的推断",
+      "补充成功后应核对的账户信息字段（如生成的 Account Id），增强可判定性"
+    ],
+    "evaluation_rubric_name": "UAT Case Quality Evaluation",
+    "evaluation_rubric_version": "1.1",
+    "gap_type": "VALID",
+    "score_status": "SCORED"
+  }
+]

@@ -1,0 +1,10 @@
+python-docx
+PyYAML
+python-dotenv
+openpyxl
+langgraph
+streamlit
+argostranslate
+pandas
+openai
+jsonschema

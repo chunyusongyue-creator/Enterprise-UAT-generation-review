@@ -1,0 +1,1144 @@
+{
+  "run_id": "20261004_034520",
+  "stage": "evaluation_valid_evidence",
+  "count": 19,
+  "requirements": [
+    {
+      "requirement_id": "REQ-001",
+      "title": "贷后账户查询",
+      "description": "客户登录后可以查看本人名下已放款的个人消费贷款。列表至少显示贷款账号、放款金额、当前剩余本金、当前状态、下一还款日、下一期应还金额。客户不能看到其他客户的贷款。状态为“已结清”的贷款仍保留在历史列表中，但不能再发起还款。",
+      "requirement_type": "Functional / Permission",
+      "user_roles": [
+        "客户"
+      ],
+      "preconditions": [
+        "客户已登录系统",
+        "贷款已放款（业务备注：已放款后进入贷后范围）"
+      ],
+      "business_process": [
+        "客户登录系统",
+        "进入贷后账户/贷款列表查询",
+        "系统展示该客户本人名下已放款的个人消费贷款列表",
+        "客户在列表中查看单笔贷款的账号、放款金额、当前剩余本金、当前状态、下一还款日、下一期应还金额"
+      ],
+      "business_rules": [
+        "客户只能查看本人名下的贷款",
+        "客户不能看到其他客户的贷款",
+        "列表至少显示：贷款账号、放款金额、当前剩余本金、当前状态、下一还款日、下一期应还金额",
+        "贷款已进入贷后范围的前提是已放款",
+        "状态为“已结清”的贷款仍保留在历史列表中",
+        "状态为“已结清”的贷款不能再发起还款"
+      ],
+      "inputs": [
+        "客户登录身份（用于确定本人名下贷款范围）",
+        "贷后账户查询请求"
+      ],
+      "outputs": [
+        "本人名下已放款个人消费贷款列表",
+        "每笔贷款至少展示：贷款账号、放款金额、当前剩余本金、当前状态、下一还款日、下一期应还金额",
+        "历史列表中保留的“已结清”贷款"
+      ],
+      "normal_scenarios": [
+        "客户登录后查看到本人名下多笔已放款贷款，列表字段完整",
+        "客户名下存在“已结清”贷款，该贷款仍在历史列表中可见"
+      ],
+      "exception_scenarios": [
+        "客户尝试查看其他客户的贷款：不应可见",
+        "客户对状态为“已结清”的贷款发起还款：不允许发起"
+      ],
+      "acceptance_criteria": [
+        "客户登录后仅能看到本人名下的贷款，不能看到其他客户的贷款",
+        "贷款列表至少包含：贷款账号、放款金额、当前剩余本金、当前状态、下一还款日、下一期应还金额",
+        "状态为“已结清”的贷款在历史列表中仍可查询到",
+        "对“已结清”贷款不能再发起还款",
+        "贷款处于已放款状态方可出现在贷后查询范围"
+      ],
+      "source_section": "Table 1 / 原编号 REQ-001",
+      "evaluation_gap_type": "PARTIAL",
+      "evaluation_scoring_scope": "Score only the confirmed, explicitly stated evidence retained in this normalized Requirement context. Do not deduct merely because TBD / 待确认 / 未明确 information is absent from the UAT Case. Do deduct if the Case turns an unresolved item into a definite business rule. Evaluate the Case against its own stated scenario; do not deduct merely because sibling scenarios are covered by other UAT Cases."
+    },
+    {
+      "requirement_id": "REQ-002",
+      "title": "还款计划查询",
+      "description": "客户打开某笔贷款后，可以查看完整还款计划。每一期要显示期次、应还日、应还本金、应还利息、其他费用、该期合计应还、实际已还金额和该期状态。金额统一保留到小数点后2位。历史期次不能因为后续提前还款而被覆盖，调整后的计划从生效期开始新增版本。",
+      "requirement_type": "Functional",
+      "user_roles": [
+        "客户"
+      ],
+      "preconditions": [
+        "客户已登录系统并能查看到本人名下某笔贷款（见 REQ-001）",
+        "该贷款存在还款计划"
+      ],
+      "business_process": [
+        "客户打开某笔贷款",
+        "系统展示该笔贷款的完整还款计划",
+        "客户逐期查看期次、应还日、应还本金、应还利息、其他费用、该期合计应还、实际已还金额和该期状态"
+      ],
+      "business_rules": [
+        "客户可查看完整还款计划",
+        "每一期必须显示：期次、应还日、应还本金、应还利息、其他费用、该期合计应还、实际已还金额、该期状态",
+        "金额统一保留到小数点后 2 位",
+        "历史期次不能因为后续提前还款而被覆盖",
+        "调整后的还款计划从生效期开始新增版本",
+        "需保留历史版本以方便对账（业务备注）"
+      ],
+      "inputs": [
+        "客户选择的贷款（打开某笔贷款的操作）"
+      ],
+      "outputs": [
+        "完整还款计划列表",
+        "每期明细：期次、应还日、应还本金、应还利息、其他费用、该期合计应还、实际已还金额、该期状态",
+        "金额按小数点后 2 位展示",
+        "调整后新增的计划版本"
+      ],
+      "normal_scenarios": [
+        "客户查看未发生调整的贷款原始还款计划",
+        "客户查看发生过提前还款/计划调整的贷款：历史期次保持不变，调整后的计划从生效期开始以新增版本展示"
+      ],
+      "exception_scenarios": [
+        "历史期次被新计划覆盖：属于禁止场景，不应发生"
+      ],
+      "acceptance_criteria": [
+        "每期展示字段完整：期次、应还日、应还本金、应还利息、其他费用、该期合计应还、实际已还金额、该期状态",
+        "所有金额保留到小数点后 2 位",
+        "发生提前还款或计划调整后，历史期次未被覆盖且仍可查询",
+        "调整后的计划从生效期开始新增版本，历史版本保留，可与 REQ-006 的计划版本联动验证（业务备注）"
+      ],
+      "source_section": "Table 1 / 原编号 REQ-002",
+      "evaluation_gap_type": "PARTIAL",
+      "evaluation_scoring_scope": "Score only the confirmed, explicitly stated evidence retained in this normalized Requirement context. Do not deduct merely because TBD / 待确认 / 未明确 information is absent from the UAT Case. Do deduct if the Case turns an unresolved item into a definite business rule. Evaluate the Case against its own stated scenario; do not deduct merely because sibling scenarios are covered by other UAT Cases."
+    },
+    {
+      "requirement_id": "REQ-003",
+      "title": "正常按期还款",
+      "description": "客户在到期日当天23:59前完成当期足额还款，系统应把该期状态更新为“已还清”，记录实际支付时间、支付渠道和交易流水号，并重新计算当前剩余本金。若该笔贷款没有其他逾期金额，不应产生逾期费用。支付成功后客户在账户详情中应能看到更新后的余额和下一期信息。",
+      "requirement_type": "Functional / Status",
+      "user_roles": [
+        "客户"
+      ],
+      "preconditions": [
+        "贷款已放款并存在当期应还金额",
+        "客户在到期日当天 23:59 前完成当期足额还款（业务备注：按系统记录的成功支付时间判断）"
+      ],
+      "business_process": [
+        "客户在到期日当天发起当期足额还款",
+        "系统在到期日当天 23:59 前完成支付",
+        "系统将该期状态更新为“已还清”",
+        "系统记录实际支付时间、支付渠道和交易流水号",
+        "系统重新计算当前剩余本金",
+        "客户在账户详情中查看更新后的余额和下一期信息"
+      ],
+      "business_rules": [
+        "当期足额还款并在到期日当天 23:59 前完成，该期状态更新为“已还清”",
+        "是否按期以系统记录的成功支付时间判断（业务备注）",
+        "必须记录实际支付时间、支付渠道和交易流水号",
+        "剩余本金需重新计算",
+        "若该笔贷款没有其他逾期金额，不应产生逾期费用",
+        "支付成功后客户在账户详情中能看到更新后的余额和下一期信息",
+        "每笔支付请求必须带唯一的 payment_request_id（见 REQ-009）"
+      ],
+      "inputs": [
+        "当期还款金额（足额）",
+        "支付渠道",
+        "payment_request_id（REQ-009 要求每笔支付请求必须携带）"
+      ],
+      "outputs": [
+        "该期状态更新为“已还清”",
+        "实际支付时间、支付渠道、交易流水号",
+        "重新计算后的当前剩余本金",
+        "账户详情中更新后的余额和下一期信息"
+      ],
+      "normal_scenarios": [
+        "客户在到期日当天 23:59 前足额还清当期，且该笔贷款无其他逾期金额：期次状态为“已还清”，不产生逾期费用",
+        "客户在到期日当天通过银行卡代扣/网银转账/柜面入账完成还款（可用渠道见 REQ-013）"
+      ],
+      "exception_scenarios": [
+        "客户未在到期日当天 23:59 前完成足额还款：未清偿部分按逾期规则处理（具体判定见 REQ-007，费用计算见 REQ-008）",
+        "该笔贷款存在其他逾期金额时：不适用“不产生逾期费用”，但具体逾期费用结果由 REQ-008 规则决定",
+        "支付成功但本系统入账失败：按 REQ-009 标记为“待对账”，不得重复扣款"
+      ],
+      "acceptance_criteria": [
+        "在到期日当天 23:59 前完成当期足额还款后，该期状态为“已还清”",
+        "系统记录了实际支付时间、支付渠道和交易流水号",
+        "当前剩余本金被重新计算",
+        "该笔贷款无其他逾期金额时未产生逾期费用",
+        "账户详情中展示更新后的余额和下一期信息",
+        "按期判断以系统记录的成功支付时间为准"
+      ],
+      "source_section": "Table 1 / 原编号 REQ-003",
+      "evaluation_gap_type": "PARTIAL",
+      "evaluation_scoring_scope": "Score only the confirmed, explicitly stated evidence retained in this normalized Requirement context. Do not deduct merely because TBD / 待确认 / 未明确 information is absent from the UAT Case. Do deduct if the Case turns an unresolved item into a definite business rule. Evaluate the Case against its own stated scenario; do not deduct merely because sibling scenarios are covered by other UAT Cases."
+    },
+    {
+      "requirement_id": "REQ-004",
+      "title": "当期部分还款",
+      "description": "当期允许部分还款，但单次还款金额必须大于0且不得超过“当期未还金额”。同一还款日可多次支付。入账顺序固定为：已产生的逾期费用 → 当期利息 → 当期本金。每次支付后都要保存剩余未还金额。如果到期日结束时当期仍未足额还清，则未清偿部分按逾期规则处理。",
+      "requirement_type": "Functional / Business Rule / Validation",
+      "user_roles": [
+        "客户"
+      ],
+      "preconditions": [
+        "贷款存在当期应还金额",
+        "当期尚未足额还清"
+      ],
+      "business_process": [
+        "客户发起当期部分还款",
+        "系统校验单次还款金额大于 0 且不超过当期未还金额",
+        "支付成功后按固定顺序入账：已产生的逾期费用 → 当期利息 → 当期本金",
+        "系统保存本次支付后的剩余未还金额",
+        "到期日结束时若当期仍未足额还清，未清偿部分按逾期规则处理"
+      ],
+      "business_rules": [
+        "当期允许部分还款",
+        "单次还款金额必须大于 0",
+        "单次还款金额不得超过“当期未还金额”",
+        "同一还款日可多次支付",
+        "入账顺序固定为：已产生的逾期费用 → 当期利息 → 当期本金",
+        "每次支付后都要保存剩余未还金额",
+        "到期日结束时当期仍未足额还清，未清偿部分按逾期规则处理",
+        "此处部分还款仅指当期应还，不是提前还本金（业务备注）",
+        "每笔支付请求必须带唯一的 payment_request_id（见 REQ-009）"
+      ],
+      "inputs": [
+        "单次还款金额",
+        "同一还款日的多次支付（可为多笔）",
+        "payment_request_id（REQ-009 要求）"
+      ],
+      "outputs": [
+        "按固定顺序的入账分配结果（逾期费用、当期利息、当期本金）",
+        "每次支付后保存的剩余未还金额",
+        "当期累计已还情况"
+      ],
+      "normal_scenarios": [
+        "客户在同一还款日分多次支付，累计达到当期应还金额",
+        "客户存在已产生逾期费用时，部分还款按逾期费用→利息→本金顺序入账",
+        "客户单次支付小于当期未还金额，系统保存剩余未还金额"
+      ],
+      "exception_scenarios": [
+        "单次还款金额为 0 或负数：不满足“必须大于 0”，不允许",
+        "单次还款金额超过当期未还金额：不允许",
+        "到期日结束时当期仍未足额还清：未清偿部分按逾期规则处理（具体判定见 REQ-007）",
+        "部分还款用于提前还本金：不适用本 Requirement（部分提前还款见 REQ-006）"
+      ],
+      "acceptance_criteria": [
+        "单次还款金额大于 0 且不超过当期未还金额时可以被接受",
+        "同一还款日可多次支付并被分别入账",
+        "入账顺序固定为：已产生的逾期费用 → 当期利息 → 当期本金",
+        "每次支付后系统保存了剩余未还金额",
+        "到期日结束时未足额还清的当期未清偿部分按逾期规则处理"
+      ],
+      "source_section": "Table 1 / 原编号 REQ-004",
+      "evaluation_gap_type": "PARTIAL",
+      "evaluation_scoring_scope": "Score only the confirmed, explicitly stated evidence retained in this normalized Requirement context. Do not deduct merely because TBD / 待确认 / 未明确 information is absent from the UAT Case. Do deduct if the Case turns an unresolved item into a definite business rule. Evaluate the Case against its own stated scenario; do not deduct merely because sibling scenarios are covered by other UAT Cases."
+    },
+    {
+      "requirement_id": "REQ-005",
+      "title": "提前结清",
+      "description": "客户可申请一次性提前结清，但贷款处于逾期状态时不能直接办理，必须先清偿全部逾期金额。提前结清金额 = 当前剩余本金 + 截至申请当日已计提未支付利息 + 提前结清手续费。放款后180天内申请，手续费按当前剩余本金的1%收取；超过180天不收手续费。试算结果只在申请当日有效，跨日需重新试算。",
+      "requirement_type": "Functional / Business Rule",
+      "user_roles": [
+        "客户"
+      ],
+      "preconditions": [
+        "贷款已放款并处于贷后可操作状态",
+        "贷款不处于逾期状态；如处于逾期状态，必须先清偿全部逾期金额",
+        "试算结果在申请当日有效"
+      ],
+      "business_process": [
+        "客户申请一次性提前结清",
+        "系统校验贷款是否处于逾期状态",
+        "系统试算提前结清金额（当前剩余本金 + 截至申请当日已计提未支付利息 + 提前结清手续费）",
+        "系统按放款后天数判定是否收取手续费",
+        "客户在试算当日完成结清支付"
+      ],
+      "business_rules": [
+        "客户可申请一次性提前结清",
+        "贷款处于逾期状态时不能直接办理提前结清，必须先清偿全部逾期金额",
+        "提前结清金额 = 当前剩余本金 + 截至申请当日已计提未支付利息 + 提前结清手续费",
+        "放款后 180 天内申请，手续费按当前剩余本金的 1% 收取",
+        "超过 180 天申请，不收手续费",
+        "试算结果只在申请当日有效，跨日需重新试算",
+        "金额计算结果保留 2 位小数、四舍五入（业务备注）",
+        "每笔支付请求必须带唯一的 payment_request_id（见 REQ-009）"
+      ],
+      "inputs": [
+        "提前结清申请",
+        "申请当日（用于计算已计提未支付利息与手续费判定）",
+        "支付（金额依据试算结果）",
+        "payment_request_id（REQ-009 要求）"
+      ],
+      "outputs": [
+        "提前结清金额试算结果（当前剩余本金、截至申请当日已计提未支付利息、提前结清手续费及合计）",
+        "手续费判定结果（180 天内按剩余本金 1% 收取 / 超过 180 天不收）",
+        "贷款结清结果",
+        "金额按 2 位小数、四舍五入展示"
+      ],
+      "normal_scenarios": [
+        "放款后 180 天内申请提前结清：手续费按当前剩余本金的 1% 收取",
+        "放款后超过 180 天申请提前结清：不收手续费",
+        "贷款曾逾期但已清偿全部逾期金额后再申请提前结清"
+      ],
+      "exception_scenarios": [
+        "贷款处于逾期状态时申请提前结清：不允许直接办理，需先清偿全部逾期金额",
+        "试算结果跨日使用：无效，需重新试算",
+        "180 天起算时点（是否含放款当日、按自然日还是对日计算）：文档未明确",
+        "结清后贷款状态与账务处理细节：文档未明确"
+      ],
+      "acceptance_criteria": [
+        "提前结清金额 = 当前剩余本金 + 截至申请当日已计提未支付利息 + 提前结清手续费",
+        "放款后 180 天内申请的手续费 = 当前剩余本金 × 1%",
+        "放款后超过 180 天申请不收取手续费",
+        "试算结果仅在申请当日有效，跨日需重新试算",
+        "贷款处于逾期状态时不能直接办理提前结清",
+        "金额计算结果保留 2 位小数并四舍五入"
+      ],
+      "source_section": "Table 1 / 原编号 REQ-005",
+      "evaluation_gap_type": "PARTIAL",
+      "evaluation_scoring_scope": "Score only the confirmed, explicitly stated evidence retained in this normalized Requirement context. Do not deduct merely because TBD / 待确认 / 未明确 information is absent from the UAT Case. Do deduct if the Case turns an unresolved item into a definite business rule. Evaluate the Case against its own stated scenario; do not deduct merely because sibling scenarios are covered by other UAT Cases."
+    },
+    {
+      "requirement_id": "REQ-006",
+      "title": "部分提前还款",
+      "description": "客户正常还满3期后可以申请部分提前还款；贷款存在逾期时不允许申请。单次提前还本金不得低于5,000元，且必须为1,000元的整数倍，同时不得超过当前剩余本金的80%。客户可以选择“缩短期限、月供基本不变”或“期限不变、降低后续月供”两种重算方式。新计划从下一还款周期开始生效，历史已还期次保持不变。",
+      "requirement_type": "Functional / Validation / Business Rule",
+      "user_roles": [
+        "客户"
+      ],
+      "preconditions": [
+        "客户已正常还满 3 期",
+        "贷款不存在逾期",
+        "贷款存在当前剩余本金"
+      ],
+      "business_process": [
+        "客户申请部分提前还款并填写提前还本金额",
+        "系统校验申请资格（已正常还满 3 期、无逾期）",
+        "系统校验金额规则（≥5,000 元、1,000 元整数倍、≤ 当前剩余本金的 80%）",
+        "客户选择重算方式：“缩短期限、月供基本不变”或“期限不变、降低后续月供”",
+        "系统按所选方式重算还款计划",
+        "新计划从下一还款周期开始生效，历史已还期次保持不变"
+      ],
+      "business_rules": [
+        "客户正常还满 3 期后方可申请部分提前还款",
+        "贷款存在逾期时不允许申请部分提前还款",
+        "单次提前还本金不得低于 5,000 元",
+        "单次提前还本金必须为 1,000 元的整数倍",
+        "单次提前还本金不得超过当前剩余本金的 80%",
+        "客户可选择两种重算方式：“缩短期限、月供基本不变”或“期限不变、降低后续月供”",
+        "新计划从下一还款周期开始生效",
+        "历史已还期次保持不变",
+        "需与 REQ-002 的计划版本一起验证（业务备注）"
+      ],
+      "inputs": [
+        "部分提前还款申请",
+        "提前还本金额",
+        "重算方式选择（缩短期限、月供基本不变 / 期限不变、降低后续月供）"
+      ],
+      "outputs": [
+        "校验结果（是否允许申请）",
+        "按所选方式重算后的新还款计划",
+        "新计划生效时点：下一还款周期",
+        "保持不变的历史已还期次"
+      ],
+      "normal_scenarios": [
+        "已正常还满 3 期且无逾期，申请 5,000 元起、1,000 元整数倍、不超过剩余本金 80% 的部分提前还款",
+        "选择“缩短期限、月供基本不变”完成重算",
+        "选择“期限不变、降低后续月供”完成重算"
+      ],
+      "exception_scenarios": [
+        "未正常还满 3 期：不允许申请",
+        "贷款存在逾期：不允许申请",
+        "提前还本金额低于 5,000 元：不允许",
+        "提前还本金额不是 1,000 元的整数倍：不允许",
+        "提前还本金额超过当前剩余本金的 80%：不允许",
+        "两种重算方式的具体计算公式与月供舍入规则：文档未明确"
+      ],
+      "acceptance_criteria": [
+        "已正常还满 3 期且无逾期时可申请部分提前还款",
+        "单次提前还本金满足：≥5,000 元、为 1,000 元整数倍、≤ 当前剩余本金的 80%",
+        "不满足上述任一金额或资格条件的申请不被接受",
+        "客户可在两种重算方式中选择其一并完成重算",
+        "新计划从下一还款周期开始生效",
+        "历史已还期次在新计划中保持不变",
+        "与 REQ-002 的计划版本机制一致并可通过计划版本验证"
+      ],
+      "source_section": "Table 1 / 原编号 REQ-006",
+      "evaluation_gap_type": "PARTIAL",
+      "evaluation_scoring_scope": "Score only the confirmed, explicitly stated evidence retained in this normalized Requirement context. Do not deduct merely because TBD / 待确认 / 未明确 information is absent from the UAT Case. Do deduct if the Case turns an unresolved item into a definite business rule. Evaluate the Case against its own stated scenario; do not deduct merely because sibling scenarios are covered by other UAT Cases."
+    },
+    {
+      "requirement_id": "REQ-007",
+      "title": "逾期判定",
+      "description": "系统每天00:30检查前一自然日到期的还款计划。如果截至到期日23:59仍有当期未还金额，则该期从次日00:00起视为逾期，并记录DPD（逾期天数）。DPD按自然日计算，当日首次进入逾期时为1。客户补足全部逾期金额后，该期状态改为“逾期已结清”，DPD停止增加但历史值保留。",
+      "requirement_type": "Status / Business Rule",
+      "user_roles": [],
+      "preconditions": [
+        "系统每日 00:30 执行检查",
+        "存在前一自然日到期的还款计划"
+      ],
+      "business_process": [
+        "系统每天 00:30 检查前一自然日到期的还款计划",
+        "判断截至到期日 23:59 是否仍有当期未还金额",
+        "若仍有未还金额，该期从次日 00:00 起视为逾期",
+        "系统记录 DPD（逾期天数），DPD 按自然日计算，首次进入逾期当日为 1",
+        "客户补足全部逾期金额后，该期状态改为“逾期已结清”，DPD 停止增加但历史值保留"
+      ],
+      "business_rules": [
+        "系统每天 00:30 检查前一自然日到期的还款计划",
+        "截至到期日 23:59 仍有当期未还金额，则该期从次日 00:00 起视为逾期",
+        "记录 DPD（逾期天数）",
+        "DPD 按自然日计算，当日首次进入逾期时为 1",
+        "客户补足全部逾期金额后，该期状态改为“逾期已结清”",
+        "补足后 DPD 停止增加，但历史 DPD 值保留",
+        "无宽限期（业务备注）"
+      ],
+      "inputs": [
+        "前一自然日到期的还款计划数据",
+        "截至到期日 23:59 的当期未还金额",
+        "客户补足逾期金额的还款（用于判定“逾期已结清”）"
+      ],
+      "outputs": [
+        "期次逾期状态（次日 00:00 起视为逾期）",
+        "DPD（逾期天数）记录",
+        "补足全部逾期金额后的期次状态“逾期已结清”",
+        "保留的历史 DPD 值"
+      ],
+      "normal_scenarios": [
+        "到期日 23:59 仍有未还金额，该期次日 00:00 起进入逾期，DPD 首次记为 1",
+        "进入逾期后按自然日递增 DPD",
+        "客户补足全部逾期金额后，该期状态改为“逾期已结清”，DPD 停止增加且历史值保留"
+      ],
+      "exception_scenarios": [
+        "到期日 23:59 前已足额还清：该期不进入逾期（对应 REQ-003）",
+        "存在未清偿部分但客户仅补足部分逾期金额：状态是否变更文档未明确（原文仅规定“补足全部逾期金额”后转为“逾期已结清”）",
+        "已声明无宽限期，因此不存在宽限期内不视为逾期的场景"
+      ],
+      "acceptance_criteria": [
+        "系统每天 00:30 对前一自然日到期的还款计划执行检查",
+        "截至到期日 23:59 仍有当期未还金额时，该期自次日 00:00 起视为逾期",
+        "首次进入逾期当日 DPD = 1，DPD 按自然日计算",
+        "客户补足全部逾期金额后该期状态为“逾期已结清”",
+        "状态转为“逾期已结清”后 DPD 不再增加，历史 DPD 值保留",
+        "无宽限期"
+      ],
+      "source_section": "Table 1 / 原编号 REQ-007",
+      "evaluation_gap_type": "PARTIAL",
+      "evaluation_scoring_scope": "Score only the confirmed, explicitly stated evidence retained in this normalized Requirement context. Do not deduct merely because TBD / 待确认 / 未明确 information is absent from the UAT Case. Do deduct if the Case turns an unresolved item into a definite business rule. Evaluate the Case against its own stated scenario; do not deduct merely because sibling scenarios are covered by other UAT Cases."
+    },
+    {
+      "requirement_id": "REQ-008",
+      "title": "逾期费用计算",
+      "description": "逾期费用按“逾期未还本金 × 0.05% × 逾期天数”计算，每天日终累计一次，单日费用四舍五入到2位小数后再累计。客户发生部分还款后，从下一自然日开始以更新后的逾期未还本金继续计算。逾期利息/费用不能出现负数，结清后不再新增。",
+      "requirement_type": "Business Rule",
+      "user_roles": [],
+      "preconditions": [
+        "期次已进入逾期状态（判定见 REQ-007）",
+        "存在逾期未还本金"
+      ],
+      "business_process": [
+        "系统在每个日终按“逾期未还本金 × 0.05% × 逾期天数”计算当日逾期费用",
+        "当日费用四舍五入到 2 位小数",
+        "将当日费用累计到逾期费用总额",
+        "客户发生部分还款后，从下一自然日起以更新后的逾期未还本金继续计算",
+        "结清后不再新增逾期费用"
+      ],
+      "business_rules": [
+        "逾期费用 = 逾期未还本金 × 0.05% × 逾期天数",
+        "逾期费用每天日终累计一次",
+        "单日费用四舍五入到 2 位小数后再累计",
+        "客户发生部分还款后，从下一自然日开始以更新后的逾期未还本金继续计算",
+        "逾期利息/费用不能出现负数",
+        "结清后不再新增逾期费用",
+        "文档中“逾期天数”与 REQ-007 的 DPD 的对应关系文档未明确"
+      ],
+      "inputs": [
+        "逾期未还本金",
+        "逾期天数",
+        "客户部分还款后的更新本金（自下一自然日起生效）",
+        "日终批量执行时点"
+      ],
+      "outputs": [
+        "每日计算的逾期费用（单日金额，四舍五入到 2 位小数）",
+        "累计的逾期费用总额",
+        "更新逾期未还本金后的后续计算结果",
+        "结清后停止新增"
+      ],
+      "normal_scenarios": [
+        "逾期期间按日累计逾期费用",
+        "客户发生部分还款，从下一自然日起按更新后的逾期未还本金计算",
+        "客户结清逾期金额后不再新增逾期费用"
+      ],
+      "exception_scenarios": [
+        "计算结果为负数：不允许出现（逾期利息/费用不能为负）",
+        "结清后仍继续新增费用：不允许",
+        "部分还款当日仍按原本金计算（新本金自下一自然日起生效）"
+      ],
+      "acceptance_criteria": [
+        "逾期费用 = 逾期未还本金 × 0.05% × 逾期天数",
+        "每天日终累计一次",
+        "单日费用先四舍五入到 2 位小数后再累计",
+        "部分还款后从下一自然日起以更新后的逾期未还本金继续计算",
+        "逾期利息/费用不出现负值",
+        "结清后不再新增逾期费用"
+      ],
+      "source_section": "Table 1 / 原编号 REQ-008",
+      "evaluation_gap_type": "PARTIAL",
+      "evaluation_scoring_scope": "Score only the confirmed, explicitly stated evidence retained in this normalized Requirement context. Do not deduct merely because TBD / 待确认 / 未明确 information is absent from the UAT Case. Do deduct if the Case turns an unresolved item into a definite business rule. Evaluate the Case against its own stated scenario; do not deduct merely because sibling scenarios are covered by other UAT Cases."
+    },
+    {
+      "requirement_id": "REQ-009",
+      "title": "支付入账与幂等",
+      "description": "每笔支付请求必须带唯一的payment_request_id。系统已成功处理过同一payment_request_id时，再次收到相同请求只能返回原处理结果，不能重复扣款或重复入账。如果支付渠道返回成功但本系统入账失败，应把记录标记为“待对账”，不能直接再次发起扣款；对账成功后补记入账时间和渠道流水号。",
+      "requirement_type": "Functional / Exception",
+      "user_roles": [],
+      "preconditions": [
+        "存在一笔支付请求",
+        "支付请求携带 payment_request_id"
+      ],
+      "business_process": [
+        "系统接收带唯一 payment_request_id 的支付请求",
+        "系统检查该 payment_request_id 是否已成功处理",
+        "若已成功处理，返回原处理结果，不重复扣款或入账",
+        "若未处理过，向支付渠道发起扣款并处理入账",
+        "若支付渠道返回成功但本系统入账失败，将记录标记为“待对账”，不再次发起扣款",
+        "对账成功后补记入账时间和渠道流水号"
+      ],
+      "business_rules": [
+        "每笔支付请求必须带唯一的 payment_request_id",
+        "同一 payment_request_id 已成功处理过，再次收到相同请求只能返回原处理结果",
+        "不能重复扣款",
+        "不能重复入账",
+        "支付渠道返回成功但本系统入账失败时，记录标记为“待对账”",
+        "标记“待对账”后不能直接再次发起扣款",
+        "对账成功后补记入账时间和渠道流水号",
+        "需要保留原请求和渠道返回（业务备注）",
+        "payment_request_id 的生成方、格式与唯一性校验方式：文档未明确"
+      ],
+      "inputs": [
+        "支付请求（含唯一 payment_request_id）",
+        "支付渠道返回的成功/失败结果",
+        "对账结果（用于补记入账时间和渠道流水号）"
+      ],
+      "outputs": [
+        "支付处理结果（成功入账或失败）",
+        "重复请求时返回的原有处理结果",
+        "“待对账”状态标记",
+        "补记的入账时间和渠道流水号",
+        "保留的原请求与渠道返回记录"
+      ],
+      "normal_scenarios": [
+        "首次收到某 payment_request_id 并完成扣款与入账",
+        "同一 payment_request_id 重复提交，系统返回原处理结果且不重复扣款、不重复入账"
+      ],
+      "exception_scenarios": [
+        "支付请求缺少 payment_request_id：文档未明确具体处理（原文仅要求“必须带”）",
+        "支付渠道返回成功但本系统入账失败：记录标记为“待对账”，不得直接再次发起扣款，对账成功后补记入账时间和渠道流水号",
+        "“待对账”记录的对账时限、人工介入方式：文档未明确"
+      ],
+      "acceptance_criteria": [
+        "每笔支付请求携带唯一的 payment_request_id",
+        "同一 payment_request_id 重复请求时返回原处理结果",
+        "重复请求未产生重复扣款",
+        "重复请求未产生重复入账",
+        "渠道成功、本系统入账失败时记录被标记为“待对账”",
+        "“待对账”状态下未直接再次发起扣款",
+        "对账成功后补记了入账时间和渠道流水号",
+        "原请求与渠道返回被保留"
+      ],
+      "source_section": "Table 1 / 原编号 REQ-009",
+      "evaluation_gap_type": "PARTIAL",
+      "evaluation_scoring_scope": "Score only the confirmed, explicitly stated evidence retained in this normalized Requirement context. Do not deduct merely because TBD / 待确认 / 未明确 information is absent from the UAT Case. Do deduct if the Case turns an unresolved item into a definite business rule. Evaluate the Case against its own stated scenario; do not deduct merely because sibling scenarios are covered by other UAT Cases."
+    },
+    {
+      "requirement_id": "REQ-010",
+      "title": "还款状态与账务更新",
+      "description": "还款入账成功后，系统应在同一业务事务中更新还款明细、剩余本金、当期计划状态和贷款账户状态。若其中任一关键更新失败，本次账务更新必须整体回滚，不允许出现“已扣款但贷款余额未减少”的最终状态。失败记录必须进入异常队列，供后台人工处理。",
+      "requirement_type": "Functional / Exception",
+      "user_roles": [],
+      "preconditions": [
+        "还款已入账成功"
+      ],
+      "business_process": [
+        "还款入账成功",
+        "系统在同一业务事务中更新还款明细、剩余本金、当期计划状态和贷款账户状态",
+        "若任一关键更新失败，本次账务更新整体回滚",
+        "失败记录进入异常队列",
+        "后台人工处理异常队列中的记录"
+      ],
+      "business_rules": [
+        "还款入账成功后，还款明细、剩余本金、当期计划状态、贷款账户状态必须在同一业务事务中更新",
+        "任一关键更新失败时，本次账务更新必须整体回滚",
+        "不允许出现“已扣款但贷款余额未减少”的最终状态",
+        "失败记录必须进入异常队列",
+        "异常队列中的记录供后台人工处理",
+        "“关键更新”的具体范围、异常队列的处理角色与时效：文档未明确",
+        "业务备注：强调一致性，不要求测试底层数据库实现"
+      ],
+      "inputs": [
+        "还款入账成功结果",
+        "待更新的还款明细、剩余本金、当期计划状态、贷款账户状态"
+      ],
+      "outputs": [
+        "同一事务内更新的还款明细、剩余本金、当期计划状态和贷款账户状态",
+        "更新失败时的整体回滚结果",
+        "进入异常队列的失败记录"
+      ],
+      "normal_scenarios": [
+        "还款入账成功后，还款明细、剩余本金、当期计划状态、贷款账户状态在同一业务事务中全部更新成功"
+      ],
+      "exception_scenarios": [
+        "还款明细、剩余本金、当期计划状态或贷款账户状态中任一关键更新失败：本次账务更新整体回滚",
+        "出现“已扣款但贷款余额未减少”的最终状态：不允许",
+        "关键更新失败后系统不得留下部分更新结果"
+      ],
+      "acceptance_criteria": [
+        "还款入账成功后，还款明细、剩余本金、当期计划状态和贷款账户状态在同一业务事务中完成更新",
+        "任一关键更新失败时整体回滚",
+        "不存在“已扣款但贷款余额未减少”的最终状态",
+        "失败记录进入异常队列并可供后台人工处理",
+        "验收以业务一致性为准，不要求验证底层数据库实现（业务备注）"
+      ],
+      "source_section": "Table 1 / 原编号 REQ-010",
+      "evaluation_gap_type": "PARTIAL",
+      "evaluation_scoring_scope": "Score only the confirmed, explicitly stated evidence retained in this normalized Requirement context. Do not deduct merely because TBD / 待确认 / 未明确 information is absent from the UAT Case. Do deduct if the Case turns an unresolved item into a definite business rule. Evaluate the Case against its own stated scenario; do not deduct merely because sibling scenarios are covered by other UAT Cases."
+    },
+    {
+      "requirement_id": "REQ-011",
+      "title": "人工账务调整",
+      "description": "客服只能发起账务调整申请，不能直接生效。申请必须填写贷款账号、调整类型、调整金额、原因和附件说明。单笔调整金额绝对值超过1,000元时必须由风控主管审批；1,000元及以下由客服主管审批。发起人不能审批自己提交的申请。审批通过后系统生成独立调整流水，并保留调整前后余额。",
+      "requirement_type": "Functional（含审批路由 Business Rule 与审批权限约束）",
+      "user_roles": [
+        "客服（发起账务调整申请）",
+        "客服主管（审批单笔调整金额绝对值1,000元及以下的申请）",
+        "风控主管（审批单笔调整金额绝对值超过1,000元的申请）"
+      ],
+      "preconditions": [
+        "贷款已放款并进入贷后范围（依据 REQ-001：已放款后进入贷后范围）",
+        "操作人具有客服权限，可发起人工调整（依据 REQ-012：客服可以发起人工调整）",
+        "已确定待调整的贷款账号、调整类型、调整金额、原因和附件说明",
+        "存在具备相应审批权限的审批人（客服主管或风控主管）"
+      ],
+      "business_process": [
+        "客服填写账务调整申请信息：贷款账号、调整类型、调整金额、原因、附件说明",
+        "客服提交申请（提交后不直接生效）",
+        "系统按单笔调整金额绝对值确定审批层级：超过1,000元由风控主管审批；1,000元及以下由客服主管审批",
+        "具有对应权限的审批人进行审批（发起人不得审批本人提交的申请）",
+        "审批通过后系统生成独立调整流水",
+        "系统保留调整前后余额"
+      ],
+      "business_rules": [
+        "客服只能发起账务调整申请，不能直接生效",
+        "申请必须填写贷款账号、调整类型、调整金额、原因和附件说明（五项为必填）",
+        "审批路由按单笔调整金额绝对值划分：绝对值超过1,000元必须由风控主管审批；1,000元及以下由客服主管审批",
+        "发起人不能审批自己提交的申请",
+        "审批通过后才生成独立调整流水",
+        "必须保留调整前后余额",
+        "调整金额符号含义：负数代表冲减，正数代表补记（来自业务备注）",
+        "调整是否影响当期还款计划状态、逾期金额或剩余本金的计算口径"
+      ],
+      "inputs": [
+        "贷款账号",
+        "调整类型",
+        "调整金额（正数补记 / 负数冲减）",
+        "原因",
+        "附件说明",
+        "审批人执行的审批动作与审批结果"
+      ],
+      "outputs": [
+        "账务调整申请记录及其状态",
+        "审批结果",
+        "审批通过后生成的独立调整流水",
+        "调整前后余额（保留）"
+      ],
+      "normal_scenarios": [
+        "客服发起单笔调整金额绝对值1,000元及以下的申请，由客服主管审批通过后生成独立调整流水并保留调整前后余额",
+        "客服发起单笔调整金额绝对值超过1,000元的申请，由风控主管审批通过后生成独立调整流水并保留调整前后余额",
+        "调整金额为正数时按补记处理",
+        "调整金额为负数时按冲减处理"
+      ],
+      "exception_scenarios": [
+        "客服尝试使账务调整直接生效（不被允许，必须经审批）",
+        "申请缺少贷款账号、调整类型、调整金额、原因或附件说明中任一项",
+        "发起人尝试审批自己提交的申请（不被允许）",
+        "超过审批权限范围的审批人执行审批，例如客服主管审批金额绝对值超过1,000元的申请（依据 REQ-012 超出其审批权限）",
+        "审批不通过"
+      ],
+      "acceptance_criteria": [
+        "客服提交账务调整申请后，调整未直接生效，申请进入待审批状态",
+        "申请缺少任一必填项（贷款账号、调整类型、调整金额、原因、附件说明）时不满足提交要求",
+        "单笔调整金额绝对值超过1,000元的申请必须由风控主管审批",
+        "单笔调整金额绝对值1,000元及以下的申请由客服主管审批",
+        "发起人不能审批自己提交的申请",
+        "审批通过后系统生成独立的调整流水，且该流水可区别于原还款流水",
+        "调整处理后可查询到调整前余额与调整后余额",
+        "调整金额正负号与补记/冲减方向一致"
+      ],
+      "source_section": "Table 1 / 原编号 REQ-011",
+      "evaluation_gap_type": "PARTIAL",
+      "evaluation_scoring_scope": "Score only the confirmed, explicitly stated evidence retained in this normalized Requirement context. Do not deduct merely because TBD / 待确认 / 未明确 information is absent from the UAT Case. Do deduct if the Case turns an unresolved item into a definite business rule. Evaluate the Case against its own stated scenario; do not deduct merely because sibling scenarios are covered by other UAT Cases."
+    },
+    {
+      "requirement_id": "REQ-012",
+      "title": "权限与审计日志",
+      "description": "客户只能操作本人贷款；客服可以查询客户贷款并发起人工调整；客服主管可审批1,000元及以下的调整；风控主管可审批超过1,000元的调整；系统管理员只能维护系统参数，不能审批业务调整。所有查询、试算、还款、审批和参数修改都要记录操作人、角色、时间、对象ID、动作和结果。审计日志不允许普通业务用户修改或删除。",
+      "requirement_type": "Permission / Audit",
+      "user_roles": [
+        "客户",
+        "客服",
+        "客服主管",
+        "风控主管",
+        "系统管理员"
+      ],
+      "preconditions": [
+        "用户已登录并被赋予相应业务角色",
+        "被操作对象存在（如客户本人名下的贷款、待审批的调整申请、系统参数）"
+      ],
+      "business_process": [
+        "用户按其角色发起操作（查询 / 试算 / 还款 / 审批 / 参数修改）",
+        "系统按角色权限校验该操作是否被允许",
+        "允许的操作被执行并返回结果",
+        "系统在操作执行时记录审计日志：操作人、角色、时间、对象ID、动作、结果"
+      ],
+      "business_rules": [
+        "客户只能操作本人贷款",
+        "客服可以查询客户贷款并发起人工调整",
+        "客服主管可审批1,000元及以下的调整",
+        "风控主管可审批超过1,000元的调整",
+        "系统管理员只能维护系统参数，不能审批业务调整",
+        "所有查询、试算、还款、审批和参数修改都必须记录审计日志",
+        "审计日志必须包含：操作人、角色、时间、对象ID、动作、结果",
+        "审计日志不允许普通业务用户修改或删除",
+        "风控主管是否也可审批1",
+        "文档仅说明客服可发起人工调整",
+        "“普通业务用户”具体包含哪些角色",
+        "系统管理员之外的角色是否可维护系统参数"
+      ],
+      "inputs": [
+        "用户身份与角色信息",
+        "操作请求（查询 / 试算 / 还款 / 审批 / 参数修改）",
+        "操作对象ID",
+        "参数修改时的系统参数值"
+      ],
+      "outputs": [
+        "操作执行结果（允许或不允许）",
+        "审计日志条目，包含操作人、角色、时间、对象ID、动作、结果"
+      ],
+      "normal_scenarios": [
+        "客户查询本人贷款，系统记录审计日志",
+        "客服查询客户贷款并发起人工调整，系统记录审计日志",
+        "客服主管审批1,000元及以下的调整，系统记录审批审计日志",
+        "风控主管审批超过1,000元的调整，系统记录审批审计日志",
+        "系统管理员维护系统参数，系统记录参数修改审计日志"
+      ],
+      "exception_scenarios": [
+        "客户尝试操作其他客户的贷款（不被允许）",
+        "系统管理员尝试审批业务调整（不被允许）",
+        "客服主管尝试审批超过1,000元的调整（超出其明确审批权限范围）",
+        "普通业务用户尝试修改或删除审计日志（不被允许）",
+        "客服尝试审批调整"
+      ],
+      "acceptance_criteria": [
+        "客户只能操作本人贷款，不能操作他人贷款",
+        "客服可查询客户贷款并发起人工调整",
+        "客服主管可审批1,000元及以下的调整",
+        "风控主管可审批超过1,000元的调整",
+        "系统管理员可维护系统参数，但不能审批业务调整",
+        "每一次查询、试算、还款、审批、参数修改都生成审计日志",
+        "审计日志条目包含操作人、角色、时间、对象ID、动作、结果六项要素",
+        "普通业务用户不能修改或删除审计日志"
+      ],
+      "source_section": "Table 1 / 原编号 REQ-012",
+      "evaluation_gap_type": "PARTIAL",
+      "evaluation_scoring_scope": "Score only the confirmed, explicitly stated evidence retained in this normalized Requirement context. Do not deduct merely because TBD / 待确认 / 未明确 information is absent from the UAT Case. Do deduct if the Case turns an unresolved item into a definite business rule. Evaluate the Case against its own stated scenario; do not deduct merely because sibling scenarios are covered by other UAT Cases."
+    },
+    {
+      "requirement_id": "REQ-013",
+      "title": "渠道截止时间",
+      "description": "银行卡代扣、网银转账和柜面入账都可以用于还款。为了避免晚上到账延迟，不同渠道需要有当日入账截止时间；超过截止时间的交易可能算到下一天。具体每个渠道几点截止、节假日怎么算，运营还没有最终确认。",
+      "requirement_type": "Business Rule（关键参数待运营确认）",
+      "user_roles": [
+        "客户（通过各渠道还款）",
+        "运营（负责补充各渠道当日入账截止时间与节假日规则的确认方，见业务备注）"
+      ],
+      "preconditions": [
+        "贷款已放款并处于可还款状态（依据 REQ-001：状态为“已结清”的贷款不能再发起还款）",
+        "使用系统支持的还款渠道之一：银行卡代扣、网银转账或柜面入账",
+        "各渠道的当日入账截止时间已由运营确认并在系统中配置（当前尚未最终确认）"
+      ],
+      "business_process": [
+        "客户选择还款渠道并发起还款（银行卡代扣 / 网银转账 / 柜面入账）",
+        "系统按该渠道的当日入账截止时间判定交易的入账归属日期",
+        "截止时间前的交易按当日入账处理；超过截止时间的交易可能计入下一天"
+      ],
+      "business_rules": [
+        "银行卡代扣、网银转账和柜面入账均可用于还款",
+        "不同渠道需要有各自的当日入账截止时间",
+        "超过截止时间的交易可能算到下一天",
+        "各渠道具体的当日截止时间点待运营确认",
+        "节假日的计算规则待运营确认"
+      ],
+      "inputs": [
+        "还款交易及其渠道（银行卡代扣 / 网银转账 / 柜面入账）",
+        "交易发生或到账时间（用于与截止时间比较）",
+        "还款金额"
+      ],
+      "outputs": [
+        "入账日期归属结果（当日入账或计入下一天）",
+        "还款入账结果"
+      ],
+      "normal_scenarios": [
+        "客户在渠道当日入账截止时间前通过银行卡代扣 / 网银转账 / 柜面入账还款，交易按当日入账"
+      ],
+      "exception_scenarios": [
+        "客户在渠道当日入账截止时间之后还款，交易可能算到下一天（具体结果依赖运营尚未确认的 cut-off 与节假日规则，当前不可判定）",
+        "节假日的入账归属处理方式"
+      ],
+      "acceptance_criteria": [
+        "银行卡代扣、网银转账、柜面入账三个渠道均可用于还款",
+        "系统按渠道区分当日入账截止时间（具体时间点待运营确认）",
+        "超过截止时间的交易，其入账归属日不得被断言为确定值；在运营确认 cut-off 时间与节假日规则前，相关验收点暂缓执行（Requirement Gap）"
+      ],
+      "source_section": "Table 1 / 原编号 REQ-013",
+      "evaluation_gap_type": "PARTIAL",
+      "evaluation_scoring_scope": "Score only the confirmed, explicitly stated evidence retained in this normalized Requirement context. Do not deduct merely because TBD / 待确认 / 未明确 information is absent from the UAT Case. Do deduct if the Case turns an unresolved item into a definite business rule. Evaluate the Case against its own stated scenario; do not deduct merely because sibling scenarios are covered by other UAT Cases."
+    },
+    {
+      "requirement_id": "REQ-014",
+      "title": "逾期提醒",
+      "description": "客户逾期后系统要做提醒，至少包括站内消息，并且重要逾期最好再发短信。提醒不要太频繁，避免一天发很多次。具体DPD第几天发、每天最多几次、短信失败要不要补发，需要催收团队再定。",
+      "requirement_type": "Functional（触发点、频率与失败重试规则待催收团队确认）",
+      "user_roles": [
+        "客户（逾期提醒的接收方）",
+        "催收团队（负责确定触发点、频率与失败补发规则的确认方，见业务备注）"
+      ],
+      "preconditions": [
+        "客户贷款已发生逾期并已记录 DPD（依据 REQ-007 的逾期判定与 DPD 计算）",
+        "提醒触发的 DPD 天数、每日最多次数、短信失败补发规则已由催收团队确认并配置（当前尚未确定）"
+      ],
+      "business_process": [
+        "客户贷款逾期并产生 DPD",
+        "系统在到达触发条件后发送逾期提醒，至少发送站内消息",
+        "对“重要逾期”再发送短信"
+      ],
+      "business_rules": [
+        "客户逾期后系统必须做提醒",
+        "提醒渠道至少包括站内消息",
+        "重要逾期最好再发短信",
+        "提醒不要太频繁，避免一天发很多次（每日最多次数待催收团队确认）",
+        "具体 DPD 第几天发送，待催收团队确认",
+        "每天最多发送几次，待催收团队确认",
+        "短信失败是否补发，待催收团队确认"
+      ],
+      "inputs": [
+        "逾期状态与 DPD（来自逾期判定）",
+        "提醒触达渠道所需信息"
+      ],
+      "outputs": [
+        "站内消息提醒",
+        "短信提醒",
+        "提醒发送结果"
+      ],
+      "normal_scenarios": [
+        "客户逾期后系统发出站内消息提醒",
+        "重要逾期客户在站内消息之外额外收到短信提醒（是否强制待催收团队确认）"
+      ],
+      "exception_scenarios": [
+        "短信发送失败（是否补发待催收团队确认，当前处理方式不可判定）",
+        "同一天内被多次触发提醒（频率上限待催收团队确认，超限后的处理不可判定）"
+      ],
+      "acceptance_criteria": [
+        "客户贷款逾期后，系统至少发送站内消息提醒",
+        "提醒不会频繁到“一天发很多次”的程度（每日次数上限待催收团队确认，确认前不可判定）",
+        "短信触发的 DPD 天数、每日最大发送次数、短信失败补发规则均待催收团队确认，相关验收点暂缓执行（Requirement Gap）",
+        "“重要逾期”的判定标准待催收团队确认，不得自行定义"
+      ],
+      "source_section": "Table 1 / 原编号 REQ-014",
+      "evaluation_gap_type": "PARTIAL",
+      "evaluation_scoring_scope": "Score only the confirmed, explicitly stated evidence retained in this normalized Requirement context. Do not deduct merely because TBD / 待确认 / 未明确 information is absent from the UAT Case. Do deduct if the Case turns an unresolved item into a definite business rule. Evaluate the Case against its own stated scenario; do not deduct merely because sibling scenarios are covered by other UAT Cases."
+    },
+    {
+      "requirement_id": "REQ-015",
+      "title": "支付冲正/退款",
+      "description": "如果支付渠道后来把一笔已经成功的交易冲正，系统需要把对应还款恢复，并重新计算贷款余额和计划状态。不是所有历史交易都允许冲正，超过一定时间或者已经做过后续账务处理的可能要人工处理。具体时限和哪些情况必须人工处理还没定。",
+      "requirement_type": "Exception（支付渠道冲正/退款处理，可自动处理范围待确认）",
+      "user_roles": [
+        "支付渠道（发起冲正的外部方）",
+        "人工处理人员",
+        "客户（受冲正影响的还款人）"
+      ],
+      "preconditions": [
+        "存在一笔已被本系统成功处理的支付/还款交易（依据 REQ-009/REQ-010 的成功入账记录）",
+        "支付渠道对该笔已成功交易发起冲正",
+        "可自动冲正的时限与必须人工处理的情形已确认并配置（当前尚未确定）"
+      ],
+      "business_process": [
+        "支付渠道对已成功交易发起冲正",
+        "系统判断是否属于允许自动冲正的范围",
+        "允许冲正时：系统把对应还款恢复，并重新计算贷款余额和计划状态",
+        "不允许自动冲正时：转人工处理"
+      ],
+      "business_rules": [
+        "支付渠道对已成功交易冲正后，系统需要把对应还款恢复",
+        "冲正后系统需要重新计算贷款余额和还款计划状态",
+        "不是所有历史交易都允许冲正",
+        "超过一定时间或者已经做过后续账务处理的交易，可能要人工处理",
+        "哪些情况必须人工处理待确认",
+        "冲正与 REQ-009 幂等记录、REQ-010 账务一致性的交互关系文档未明确",
+        "冲正后是否影响已计算的逾期费用/DPD"
+      ],
+      "inputs": [
+        "支付渠道的冲正请求/通知",
+        "原交易信息"
+      ],
+      "outputs": [
+        "对应还款被恢复的结果",
+        "重新计算后的贷款余额",
+        "重新计算后的还款计划状态",
+        "需人工处理的冲正任务"
+      ],
+      "normal_scenarios": [
+        "属于可自动冲正范围内的已成功交易被渠道冲正，系统恢复对应还款并重新计算贷款余额与计划状态"
+      ],
+      "exception_scenarios": [
+        "超过可冲正时限的历史交易被冲正",
+        "已做过后续账务处理的交易被冲正",
+        "不属于可冲正范围的交易被冲正"
+      ],
+      "acceptance_criteria": [
+        "支付渠道对已成功交易发起冲正后，系统恢复对应还款",
+        "冲正处理后贷款余额与还款计划状态被重新计算",
+        "系统不得对所有历史交易一律自动冲正（存在不允许冲正的情形）",
+        "可自动冲正的时限、必须人工处理的具体情形待确认，相关验收点在业务确认前暂缓执行（Requirement Gap）"
+      ],
+      "source_section": "Table 1 / 原编号 REQ-015",
+      "evaluation_gap_type": "PARTIAL",
+      "evaluation_scoring_scope": "Score only the confirmed, explicitly stated evidence retained in this normalized Requirement context. Do not deduct merely because TBD / 待确认 / 未明确 information is absent from the UAT Case. Do deduct if the Case turns an unresolved item into a definite business rule. Evaluate the Case against its own stated scenario; do not deduct merely because sibling scenarios are covered by other UAT Cases."
+    },
+    {
+      "requirement_id": "REQ-016",
+      "title": "催收升级",
+      "description": "逾期达到一定程度后要从普通提醒升级到人工催收，并把案件分配给催收专员。严重逾期还需要升级给主管。现在只确定要按DPD分层，但具体DPD阈值、案件优先级和重新分配规则还没定。",
+      "requirement_type": "Business Rule（DPD 分层阈值与分配规则待催收团队确认）",
+      "user_roles": [
+        "催收专员（接收分配的催收案件）",
+        "主管",
+        "催收团队（负责提供 DPD 分层表的确认方，见业务备注）",
+        "客户（被催收对象）"
+      ],
+      "preconditions": [
+        "贷款已逾期并已记录 DPD（依据 REQ-007）",
+        "催收升级的 DPD 分层阈值、案件优先级和重新分配规则已由催收团队提供并配置（当前尚未确定）"
+      ],
+      "business_process": [
+        "逾期达到一定程度",
+        "由普通提醒升级到人工催收",
+        "把催收案件分配给催收专员",
+        "严重逾期时进一步升级给主管"
+      ],
+      "business_rules": [
+        "催收升级必须按 DPD 分层",
+        "逾期达到一定程度后，从普通提醒升级到人工催收",
+        "升级为人工催收后，案件需分配给催收专员",
+        "严重逾期还需要升级给主管",
+        "具体的 DPD 阈值待催收团队确认",
+        "案件优先级规则待催收团队确认",
+        "案件重新分配规则待催收团队确认"
+      ],
+      "inputs": [
+        "逾期贷款及其 DPD",
+        "DPD 分层规则（待催收团队确认）",
+        "案件分配目标（催收专员 / 主管）"
+      ],
+      "outputs": [
+        "人工催收案件",
+        "分配给催收专员的案件",
+        "升级给主管的案件（严重逾期）"
+      ],
+      "normal_scenarios": [
+        "逾期达到催收团队最终确认的 DPD 阈值后，案件由普通提醒升级为人工催收并分配给催收专员",
+        "逾期达到严重逾期层级后，案件升级给主管"
+      ],
+      "exception_scenarios": [
+        "DPD 未达到分层阈值即尝试升级",
+        "案件需要重新分配"
+      ],
+      "acceptance_criteria": [
+        "催收升级基于 DPD 分层，不得脱离 DPD 分层机制",
+        "升级为人工催收后，案件被分配给催收专员",
+        "严重逾期案件被升级给主管",
+        "DPD 分层阈值、案件优先级、重新分配规则待催收团队提供，确认前相关验收点暂缓执行（Requirement Gap）"
+      ],
+      "source_section": "Table 1 / 原编号 REQ-016",
+      "evaluation_gap_type": "PARTIAL",
+      "evaluation_scoring_scope": "Score only the confirmed, explicitly stated evidence retained in this normalized Requirement context. Do not deduct merely because TBD / 待确认 / 未明确 information is absent from the UAT Case. Do deduct if the Case turns an unresolved item into a definite business rule. Evaluate the Case against its own stated scenario; do not deduct merely because sibling scenarios are covered by other UAT Cases."
+    },
+    {
+      "requirement_id": "REQ-017",
+      "title": "浮动利率重定价",
+      "description": "部分贷款采用浮动利率，合同约定重定价日到达后系统需要根据基准利率变化更新后续利率和还款计划，已经结算的历史期次不能改。基准取哪个工作日的值、遇节假日怎么顺延、利率保留几位以及月供如何舍入还需要产品确认。",
+      "requirement_type": "Business Rule / Functional（基准取值、顺延与舍入规则待产品确认）",
+      "user_roles": [
+        "客户",
+        "产品（负责确认基准取值日、节假日顺延、利率保留位数与月供舍入规则的确认方，见业务备注）"
+      ],
+      "preconditions": [
+        "贷款采用浮动利率",
+        "合同约定的重定价日已到达",
+        "基准利率取值工作日、节假日顺延、利率小数保留位数、月供舍入规则已由产品确认（当前尚未确认）"
+      ],
+      "business_process": [
+        "合同约定的重定价日到达",
+        "系统取基准利率（取值工作日待产品确认）",
+        "系统根据基准利率变化更新后续利率",
+        "系统更新后续还款计划"
+      ],
+      "business_rules": [
+        "部分贷款采用浮动利率",
+        "合同约定重定价日到达后，系统根据基准利率变化更新后续利率和还款计划",
+        "已经结算的历史期次不能改",
+        "基准取哪个工作日的值待产品确认",
+        "遇节假日如何顺延待产品确认",
+        "利率保留几位小数待产品确认",
+        "月供如何舍入待产品确认",
+        "基准利率未发生变化时是否需要重算/重新出计划",
+        "更新后的计划是否按 REQ-002 的版本化方式新增版本"
+      ],
+      "inputs": [
+        "基准利率值及其取值日（取值规则待产品确认）",
+        "合同约定的重定价日",
+        "贷款原利率与后续还款计划"
+      ],
+      "outputs": [
+        "更新后的后续利率",
+        "更新后的后续还款计划",
+        "未变更的已结算历史期次"
+      ],
+      "normal_scenarios": [
+        "合同约定重定价日到达且基准利率发生变化，系统更新后续利率与后续还款计划，已结算历史期次保持不变"
+      ],
+      "exception_scenarios": [
+        "重定价日或基准取值日遇节假日（顺延规则待产品确认，当前不可判定）",
+        "基准利率未发生变化"
+      ],
+      "acceptance_criteria": [
+        "重定价日到达后，系统根据基准利率变化更新后续利率与还款计划",
+        "已结算的历史期次在重定价后保持不变",
+        "后续利率取值的小数位数、月供舍入结果、基准取值工作日与节假日顺延行为，均待产品确认，确认前相关验收点暂缓执行（Requirement Gap）"
+      ],
+      "source_section": "Table 1 / 原编号 REQ-017",
+      "evaluation_gap_type": "PARTIAL",
+      "evaluation_scoring_scope": "Score only the confirmed, explicitly stated evidence retained in this normalized Requirement context. Do not deduct merely because TBD / 待确认 / 未明确 information is absent from the UAT Case. Do deduct if the Case turns an unresolved item into a definite business rule. Evaluate the Case against its own stated scenario; do not deduct merely because sibling scenarios are covered by other UAT Cases."
+    },
+    {
+      "requirement_id": "REQ-018",
+      "title": "还款宽限/延期申请",
+      "description": "特殊情况下客户可以申请短期还款延期，审批通过后本期还款日向后调整，期间原则上不按普通逾期处理。申请必须在原到期日前提出。哪些客户可以申请、最多可以延期多少天、一年能申请几次、延期期间利息是否继续计提，目前还没有统一规则。",
+      "requirement_type": "Functional（可申请范围、延期上限与利息计提规则待业务/风控确认）",
+      "user_roles": [
+        "客户（提出短期还款延期申请）",
+        "审批人",
+        "业务 / 风控（共同补全规则的确认方，见业务备注）"
+      ],
+      "preconditions": [
+        "贷款存在本期还款且原到期日尚未到达",
+        "申请在原到期日之前提出",
+        "客户属于可申请范围、延期天数与年度次数限制等规则已由业务/风控确认（当前尚无统一规则）"
+      ],
+      "business_process": [
+        "客户在原到期日前提出短期还款延期申请",
+        "审批人对申请进行审批",
+        "审批通过后，本期还款日向后调整",
+        "延期期间原则上不按普通逾期处理"
+      ],
+      "business_rules": [
+        "特殊情况下客户可以申请短期还款延期",
+        "申请必须在原到期日前提出",
+        "审批通过后本期还款日向后调整",
+        "延期期间原则上不按普通逾期处理",
+        "哪些客户可以申请待业务/风控确认",
+        "最多可以延期多少天待业务/风控确认",
+        "一年能申请几次待业务/风控确认",
+        "延期期间利息是否继续计提待业务/风控确认"
+      ],
+      "inputs": [
+        "延期申请"
+      ],
+      "outputs": [
+        "审批结果",
+        "调整后的本期还款日",
+        "延期期间的状态处理结果（原则上不按普通逾期处理）"
+      ],
+      "normal_scenarios": [
+        "客户在原到期日前提出短期延期申请并获审批通过，本期还款日向后调整，延期期间原则上不按普通逾期处理"
+      ],
+      "exception_scenarios": [
+        "客户在原到期日当日或之后提出延期申请",
+        "审批不通过",
+        "申请延期天数超过上限",
+        "超出年度可申请次数"
+      ],
+      "acceptance_criteria": [
+        "延期的申请提交时点必须早于本期原到期日",
+        "审批通过后本期还款日向后调整",
+        "延期期间原则上不按普通逾期处理（具体口径待业务/风控确认）",
+        "可申请客户范围、最长延期天数、年度申请次数、延期期间利息是否继续计提均待业务/风控确认，确认前相关验收点暂缓执行（Requirement Gap）"
+      ],
+      "source_section": "Table 1 / 原编号 REQ-018",
+      "evaluation_gap_type": "PARTIAL",
+      "evaluation_scoring_scope": "Score only the confirmed, explicitly stated evidence retained in this normalized Requirement context. Do not deduct merely because TBD / 待确认 / 未明确 information is absent from the UAT Case. Do deduct if the Case turns an unresolved item into a definite business rule. Evaluate the Case against its own stated scenario; do not deduct merely because sibling scenarios are covered by other UAT Cases."
+    },
+    {
+      "requirement_id": "REQ-020",
+      "title": "严重逾期核销",
+      "description": "特别严重的逾期贷款后面可能要支持核销。核销后客户还是要保留历史记录，也可能继续追偿。具体什么情况下能核销、谁批准、账务怎么处理、核销后还能做哪些操作暂时都没有定。",
+      "requirement_type": "Functional（Directional，核销条件与账务处理均未定）",
+      "user_roles": [
+        "批准人",
+        "风险、财务、合规（共同补足规则的确认方，见业务备注）",
+        "客户（被核销贷款的借款人）"
+      ],
+      "preconditions": [
+        "贷款处于特别严重的逾期状态",
+        "核销条件、批准人、账务处理方式、核销后可执行操作已由风险、财务、合规共同确认（当前均未定）"
+      ],
+      "business_process": [
+        "判定贷款是否满足核销条件",
+        "由批准人批准核销",
+        "执行核销账务处理",
+        "核销后保留客户历史记录",
+        "核销后可能继续追偿"
+      ],
+      "business_rules": [
+        "特别严重的逾期贷款后续可能要支持核销",
+        "核销后客户仍要保留历史记录",
+        "核销后仍可能继续追偿",
+        "什么情况下能核销暂未定",
+        "谁批准暂未定",
+        "账务怎么处理暂未定",
+        "核销后还能做哪些操作暂未定",
+        "核销后贷款状态取值与是否退出贷后可操作范围文档未明确"
+      ],
+      "inputs": [
+        "核销申请/核销标的贷款",
+        "批准人的批准动作"
+      ],
+      "outputs": [
+        "核销处理结果",
+        "保留的客户历史记录",
+        "可能的继续追偿状态"
+      ],
+      "normal_scenarios": [
+        "方向性场景：特别严重逾期贷款经批准后核销，核销后保留历史记录，并可能继续追偿（触发条件与账务处理均未定，当前不可判定）"
+      ],
+      "exception_scenarios": [],
+      "acceptance_criteria": [
+        "核销后客户的历史记录必须保留",
+        "核销后仍可能继续追偿",
+        "核销条件、批准人、账务处理、核销后可执行操作均待风险、财务、合规共同确认；在确认前不可形成可判定的 UAT 验收标准（Requirement Gap）",
+        "不得将“必须支持核销”作为确定结论，原文表述为“可能要支持核销”"
+      ],
+      "source_section": "Table 1 / 原编号 REQ-020",
+      "evaluation_gap_type": "PARTIAL",
+      "evaluation_scoring_scope": "Score only the confirmed, explicitly stated evidence retained in this normalized Requirement context. Do not deduct merely because TBD / 待确认 / 未明确 information is absent from the UAT Case. Do deduct if the Case turns an unresolved item into a definite business rule. Evaluate the Case against its own stated scenario; do not deduct merely because sibling scenarios are covered by other UAT Cases."
+    }
+  ]
+}

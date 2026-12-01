@@ -1,0 +1,12 @@
+﻿No.,Case ID,Source Requirement ID,Requirement ID,Requirement Match,Gap Type,Scoring Eligibility,Scoreable Requirement ID,Full Gap Requirement ID,Missing Requirement ID,Title
+1,AI-TC-001,,REQ-001,Matched,VALID,Eligible,REQ-001,,,Customer Id is left blank when the entry is submitted
+2,AI-TC-002,,REQ-002,Matched,VALID,Eligible,REQ-002,,,Customer Id is entered with a space as its first character
+3,AI-TC-003,,REQ-003,Matched,VALID,Eligible,REQ-003,,,Customer Id is entered containing a special character
+4,AI-TC-004,,REQ-004,Matched,VALID,Eligible,REQ-004,,,Payees Account Number is left blank when the entry is submitted
+5,AI-TC-005,,REQ-005,Matched,VALID,Eligible,REQ-005,,,Payees Account Number is entered containing alphabetic characters
+6,AI-TC-006,,REQ-006,Matched,VALID,Eligible,REQ-006,,,Description is left blank when the entry is submitted
+7,AI-TC-007,,REQ-007,Matched,VALID,Eligible,REQ-007,,,Both source and destination account numbers entered are invalid
+8,AI-TC-008,,REQ-008,Matched,VALID,Eligible,REQ-008,,,Source account number and destination account number entered are the same
+9,AI-TC-009,,REQ-009,Matched,VALID,Eligible,REQ-009,,,Transaction amount exceeds the available balance of the source account
+10,AI-TC-010,,REQ-010,Matched,VALID,Eligible,REQ-010,,,"Initial deposit is entered as 499, one below the minimum of 500"
+11,AI-TC-011,,REQ-010,Matched,VALID,Eligible,REQ-010,,,Initial deposit is entered exactly at the minimum of 500

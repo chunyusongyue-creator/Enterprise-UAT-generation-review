@@ -1,0 +1,22 @@
+﻿No.,Case ID,Source Requirement ID,Requirement ID,Requirement Match,Gap Type,Scoring Eligibility,Scoreable Requirement ID,Supporting Requirement ID,Full Gap Requirement ID,Missing Requirement ID,Title
+1,AI-TC-001,,REQ-001,Matched,VALID,Eligible,REQ-001,,,,Customer initiates bank transfer funding and the system creates a PENDING funding transaction (AC1)
+2,AI-TC-002,,REQ-001,Matched,VALID,Eligible,REQ-001,,,,"Successful provider confirmation credits the wallet and transaction history shows the correct credit record (AC2, AC6)"
+3,AI-TC-003,,REQ-001,Matched,VALID,Eligible,REQ-001,,,,Provider confirmation is delayed and the funding transaction remains PENDING (AC3)
+4,AI-TC-004,,REQ-001,Matched,VALID,Eligible,REQ-001,,,,Funding pending beyond expected time becomes available for operations review (AC7)
+5,AI-TC-005,,REQ-001,Matched,VALID,Eligible,REQ-001,,,,Provider confirmation fails and the wallet is not credited (AC4)
+6,AI-TC-006,,REQ-001,Matched,VALID,Eligible,REQ-001,,,,Duplicate successful provider confirmation is received and the wallet is not credited twice (AC5)
+7,AI-TC-007,,REQ-002,Matched,VALID,Eligible,REQ-002,,,,"Sender with sufficient balance transfers to a valid wallet user: sender debited, receiver credited, both records created and both transaction histories accurate (AC1, AC2, AC3, AC7)"
+8,AI-TC-008,,REQ-002,Matched,VALID,Eligible,REQ-002,,,,Sender has insufficient balance and the internal transfer is rejected (AC4)
+9,AI-TC-009,,REQ-002,Matched,VALID,Eligible,REQ-002,,,,Sender attempts an internal transfer above the per-transaction limit and the transfer is rejected (AC5)
+10,AI-TC-010,,REQ-002,Matched,VALID,Eligible,REQ-002,,,,Sender submits a duplicate transfer request and only one transfer is processed (AC6)
+11,AI-TC-011,,REQ-003,Matched,VALID,Eligible,REQ-003,,,,"User attempts a transfer above the ₦50,000 per-transaction limit and the transaction is rejected (AC1)"
+12,AI-TC-012,,REQ-003,Matched,VALID,Eligible,REQ-003,,,,"User with a daily transfer total exceeding ₦200,000 has further transfers rejected for the day (AC2)"
+13,AI-TC-013,,REQ-003,Matched,VALID,Eligible,REQ-003,,,,"Transfer exactly at the ₦50,000 per-transaction limit with all other validations passing is allowed for processing (AC3, boundary at the explicit limit)"
+14,AI-TC-014,,REQ-004,Matched,VALID,Eligible,REQ-004,,,,Bill payment fails after wallet debit and a refund is initiated (AC1)
+15,AI-TC-015,,REQ-004,Matched,VALID,Eligible,REQ-004,,,,"Refund is successful: wallet balance increases by the refunded amount and the refund record is linked to the original transaction (AC2, AC3)"
+16,AI-TC-016,,REQ-004,Matched,VALID,Eligible,REQ-004,,,,Refund is pending and its status is visible (AC4)
+17,AI-TC-017,,REQ-004,Matched,VALID,Eligible,REQ-004,,,,Refund fails and the case becomes available for operations review (AC5)
+18,AI-TC-018,,REQ-005,Matched,VALID,Eligible,REQ-005,,,,Authenticated customer views their own wallet balance and only their own wallet is displayed (AC1)
+19,AI-TC-019,,REQ-005,Matched,VALID,Eligible,REQ-005,,,,Authenticated customer views their transaction history and only their own transactions are visible (AC3)
+20,AI-TC-020,,REQ-005,Matched,VALID,Eligible,REQ-005,,,,"Authenticated customer attempts to access another customer's wallet ID: access is denied and the unauthorized access event is logged (AC2, AC5)"
+21,AI-TC-021,,REQ-005,Matched,VALID,Eligible,REQ-005,,,,Customer attempts to modify another user's beneficiary: the request is rejected (AC4)

@@ -1,0 +1,207 @@
+{
+  "batch_id": "batch_002",
+  "parent_batch_id": "",
+  "depth": 0,
+  "status": "SUCCESS",
+  "requirement_ids": [
+    "REQ-007",
+    "REQ-008",
+    "REQ-009",
+    "REQ-010"
+  ],
+  "requirement_count": 4,
+  "complexity_units": 20,
+  "target_complexity_units": 17,
+  "document_complexity_units": 41,
+  "context_overhead_units": 3,
+  "complexity_level": "VERY_HIGH",
+  "timeout_seconds": 900,
+  "timeout_retry_count": 0,
+  "prompt_workload": {
+    "requirement_count": 4,
+    "target_payload_chars": 4954,
+    "document_support_chars": 6378,
+    "prompt_chars": 20373,
+    "estimated_output_chars": 24800,
+    "estimated_total_chars": 45173,
+    "over_target": false,
+    "over_hard_prompt": false
+  },
+  "test_case_count": 6,
+  "gap_count": 2,
+  "requirement_digest": "8137b18f2fd637720fb88da72e1268e0632b1a0326574e839c97b6d01a9b7bef",
+  "test_cases": [
+    {
+      "requirement_id": "REQ-007",
+      "test_type": "Positive",
+      "scenario": "Manager 提交的源账户与目标账户账号均为有效账号时，不显示 F5 所述的无效账号错误",
+      "preconditions": [
+        "用户以 Manager 角色登录并进入 Fund Transfer 页面（Chrome 27 及以上版本）",
+        "测试环境中已存在两个已核实为系统有效账号的银行账户，分别作为源账户与目标账户",
+        "Manager 可从任意源银行账户向目标账户转账"
+      ],
+      "test_data": {
+        "Payers account no": "100000000001（测试环境中已核实为有效的源账户账号）",
+        "Payees account no": "100000000002（测试环境中已核实为有效的目标账户账号）",
+        "Amount": "100.00"
+      },
+      "test_steps": [
+        "以 Manager 角色进入 Fund Transfer 页面",
+        "在 Payers account no 输入 100000000001",
+        "在 Payees account no 输入 100000000002",
+        "在 Amount 输入 100.00",
+        "点击 Submit",
+        "观察系统响应，记录是否出现与“账号无效”相关的错误提示"
+      ],
+      "expected_result": "系统未显示 F5 所述的“源账户与目标账户账号无效”错误，页面响应中不出现无效账号相关的错误提示",
+      "priority": "High"
+    },
+    {
+      "requirement_id": "REQ-008",
+      "test_type": "Negative",
+      "scenario": "Customer 提交的源账户与目标账户账号相同时，系统显示错误",
+      "preconditions": [
+        "用户以 Customer 角色登录并进入 Fund Transfer 页面（Chrome 27 及以上版本）",
+        "该 Customer 的本人账户（200000000001）在测试环境中存在且有效",
+        "Customer 仅可从本人账户转出"
+      ],
+      "test_data": {
+        "Payers account no": "200000000001（Customer 本人账户）",
+        "Payees account no": "200000000001（与源账户账号完全相同）",
+        "Amount": "500.00"
+      },
+      "test_steps": [
+        "进入 Fund Transfer 页面",
+        "在 Payers account no 输入 200000000001",
+        "在 Payees account no 输入 200000000001",
+        "在 Amount 输入 500.00",
+        "点击 Submit",
+        "观察系统响应，记录系统是否显示错误及实际提示内容"
+      ],
+      "expected_result": "系统显示错误（F10 所述的源账户与目标账户账号相同），观察并记录实际提示内容以确认该错误已被触发",
+      "priority": "High"
+    },
+    {
+      "requirement_id": "REQ-008",
+      "test_type": "Positive",
+      "scenario": "Customer 提交的源账户与目标账户账号不同时，不显示 F10 所述的相同账号错误",
+      "preconditions": [
+        "用户以 Customer 角色登录并进入 Fund Transfer 页面（Chrome 27 及以上版本）",
+        "该 Customer 的本人账户（200000000001）在测试环境中存在且有效",
+        "测试环境中存在另一有效账户（200000000002）可作为目标账户"
+      ],
+      "test_data": {
+        "Payers account no": "200000000001（Customer 本人账户）",
+        "Payees account no": "200000000002（与源账户不同的目标账户）",
+        "Amount": "500.00"
+      },
+      "test_steps": [
+        "进入 Fund Transfer 页面",
+        "在 Payers account no 输入 200000000001",
+        "在 Payees account no 输入 200000000002",
+        "在 Amount 输入 500.00",
+        "点击 Submit",
+        "观察系统响应，记录是否出现与“源账户与目标账户账号相同”相关的错误提示"
+      ],
+      "expected_result": "系统未显示 F10 所述的“源账户与目标账户账号相同”错误，页面响应中不出现相同账号相关的错误提示",
+      "priority": "Medium"
+    },
+    {
+      "requirement_id": "REQ-009",
+      "test_type": "Negative",
+      "scenario": "Customer 提交的转账金额高于源账户已核实的可用余额（源账户不具备本次转账的必要余额）时，系统显示错误",
+      "preconditions": [
+        "用户以 Customer 角色登录并进入 Fund Transfer 页面（Chrome 27 及以上版本）",
+        "Customer 本人源账户在测试环境中存在，且其可用余额已核实低于本次提交的转账 Amount（本例可用余额 100.00，转账 Amount 5,000.00）",
+        "目标账户账号为测试环境中已存在的有效账户，本例不涉及账号有效性判定"
+      ],
+      "test_data": {
+        "Payers account no": "300000000001（Customer 本人账户，已核实可用余额 100.00）",
+        "Payees account no": "300000000002（有效目标账户）",
+        "Amount": "5000.00"
+      },
+      "test_steps": [
+        "进入 Fund Transfer 页面",
+        "在 Payers account no 输入 300000000001",
+        "在 Payees account no 输入 300000000002",
+        "在 Amount 输入 5000.00",
+        "点击 Submit",
+        "观察系统响应，记录系统是否显示错误及实际提示内容"
+      ],
+      "expected_result": "系统显示错误（F11 所述的源账户不具备必要余额），观察并记录实际提示内容以确认该错误已被触发",
+      "priority": "High"
+    },
+    {
+      "requirement_id": "REQ-010",
+      "test_type": "Negative",
+      "scenario": "Manager 提交 Initial deposit 小于 500 的开户申请时，系统显示错误",
+      "preconditions": [
+        "用户以 Manager 角色登录并进入 New Account 页面（Chrome 27 及以上版本）",
+        "测试环境中存在一名已存在的客户及其 Customer Id",
+        "系统提供 Saving 与 Current 两种账户类型"
+      ],
+      "test_data": {
+        "Customer Id": "CUST-1001（已存在客户的 Customer Id）",
+        "Account Type": "Saving",
+        "Initial deposit": "499"
+      },
+      "test_steps": [
+        "进入 New Account 页面",
+        "在 Customer Id 输入 CUST-1001",
+        "在 Account Type 选择 Saving",
+        "在 Initial deposit 输入 499",
+        "点击 Submit",
+        "观察系统响应，记录系统是否显示错误及实际提示内容"
+      ],
+      "expected_result": "系统显示错误（F31 所述的 Initial deposit 小于 500），观察并记录实际提示内容以确认该错误已被触发",
+      "priority": "High"
+    },
+    {
+      "requirement_id": "REQ-010",
+      "test_type": "Boundary",
+      "scenario": "Manager 提交 Initial deposit 等于 500（边界值，不属于“小于 500”）的开户申请时，不显示 F31 所述的错误",
+      "preconditions": [
+        "用户以 Manager 角色登录并进入 New Account 页面（Chrome 27 及以上版本）",
+        "测试环境中存在一名已存在的客户及其 Customer Id",
+        "系统提供 Saving 与 Current 两种账户类型"
+      ],
+      "test_data": {
+        "Customer Id": "CUST-1001（已存在客户的 Customer Id）",
+        "Account Type": "Saving",
+        "Initial deposit": "500"
+      },
+      "test_steps": [
+        "进入 New Account 页面",
+        "在 Customer Id 输入 CUST-1001",
+        "在 Account Type 选择 Saving",
+        "在 Initial deposit 输入 500",
+        "点击 Submit",
+        "观察系统响应，记录是否出现与“Initial deposit 小于 500”相关的错误提示"
+      ],
+      "expected_result": "系统未显示 F31 所述的“Initial deposit 小于 500”错误（500 按原文不属于小于 500 的错误触发范围），不据此断言开户成功",
+      "priority": "High"
+    }
+  ],
+  "requirement_gaps": [
+    {
+      "requirement_id": "REQ-007",
+      "gap_scope": "Partial",
+      "reason": "账号均有效时不出现 F5 错误这一目标可由需求直接判定；但异常目标（账号无效时显示错误）所需的“无效账号”判定标准以及“源侧或目标侧单侧无效是否触发”在 TARGET 与 ALL_DOCUMENT_REQUIREMENTS 中均未定义，已明确标注待业务确认，无法客观确定触发该错误的输入条件。",
+      "missing_information": [
+        "“无效账号”的判定标准（账号不存在、已关闭、格式错误等哪些情形属于无效）",
+        "源账户或目标账户仅单侧无效时是否同样触发 F5 错误",
+        "在测试环境中核实某账号为有效或无效账号的业务口径"
+      ]
+    },
+    {
+      "requirement_id": "REQ-009",
+      "gap_scope": "Partial",
+      "reason": "当转账金额明显高于源账户已核实的可用余额时，可判定“源账户不具备必要余额”并显示错误；但“necessary balance（必要余额）”的构成口径未定义，导致无法客观构造并判定余额恰好等于所需金额的临界情形是否触发错误，也无法确定判定所依据的余额口径。",
+      "missing_information": [
+        "“necessary balance（必要余额）”的构成口径（是否仅等于转账金额、是否含手续费或最低留存余额）",
+        "余额不足判定是否包含等于临界值的情形（可用余额恰好等于所需金额时是否显示错误）",
+        "必要余额判定所依据的余额口径（当前可用余额或其他余额）"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+﻿No.,Case ID,Source Requirement ID,Requirement ID,Requirement Match,Gap Type,Scoring Eligibility,Scoreable Requirement ID,Full Gap Requirement ID,Missing Requirement ID,Title
+1,AI-TC-001,,REQ-001,Matched,VALID,Eligible,REQ-001,,,Customer Id 仅包含数字时，未触发“不允许特殊字符”的校验错误
+2,AI-TC-002,,REQ-001,Matched,VALID,Eligible,REQ-001,,,Customer Id 中数字与特殊字符混合录入时，系统拒绝该 Customer Id
+3,AI-TC-003,,REQ-002,Matched,VALID,Eligible,REQ-002,,,Customer Id 由字母与数字混合组成时，系统拒绝该 Customer Id
+4,AI-TC-005,,REQ-003,Matched,VALID,Eligible,REQ-003,,,Payers Account Number 已录入值时不触发“不得为空”的校验错误
+5,AI-TC-006,,REQ-003,Matched,VALID,Eligible,REQ-003,,,Payers Account Number 留空时，系统拒绝该交易
+6,AI-TC-007,,REQ-007,Matched,VALID,Eligible,REQ-007,,,Amount 字段已录入金额数值时不触发“不得为空”的校验错误
+7,AI-TC-008,,REQ-007,Matched,VALID,Eligible,REQ-007,,,Amount 字段留空时，系统拒绝该交易
+8,AI-TC-009,,REQ-009,Matched,VALID,Eligible,REQ-009,,,源账户账号与目的账户账号不同时，系统不显示“源账户与目的账户账号相同”的错误
+9,AI-TC-010,,REQ-009,Matched,VALID,Eligible,REQ-009,,,源账户账号与目的账户账号相同时，系统显示错误（错误出现后是否拒绝该转账交易继续处理，源 Requirement 未定义，待业务确认，确认前不作判定）
+10,AI-TC-011,,REQ-010,Matched,VALID,Eligible,REQ-010,,,转账金额小于源账户可用余额时不触发余额不足的校验错误
+11,AI-TC-012,,REQ-010,Matched,VALID,Eligible,REQ-010,,,转账金额大于源账户可用余额时，系统显示错误
+12,AI-TC-013,,REQ-011,Matched,VALID,Eligible,REQ-011,,,源账户已与操作交易的经理建立关联时不触发“未关联经理”的校验错误
+13,AI-TC-014,,REQ-011,Matched,VALID,Eligible,REQ-011,,,源账户与操作交易的经理无关联关系时，系统显示错误
+14,AI-TC-015,,REQ-012,Matched,VALID,Eligible,REQ-012,,,目的账户账号有效时不触发“目的账户无效”的校验错误
+15,AI-TC-016,,REQ-012,Matched,VALID,Eligible,REQ-012,,,目的账户账号无效时，系统显示错误
+16,AI-TC-017,,REQ-013,Matched,VALID,Eligible,REQ-013,,,Source account entered is associated with the customer on whose behalf the transaction is submitted — no source-account/customer association error
+17,AI-TC-018,,REQ-013,Matched,VALID,Eligible,REQ-013,,,Source account entered does not belong to (is not associated with) the customer on whose behalf the transaction is submitted — system must display an error
+18,AI-TC-019,,REQ-014,Matched,VALID,Eligible,REQ-014,,,录入经业务方确认为无效的 Customer ID 时，系统显示 Customer ID 无效的错误（错误显示后是否拒绝受理或阻断后续处理，源 Requirement 未定义，待业务确认，确认前暂缓执行）
+19,AI-TC-021,,REQ-015,Matched,VALID,Eligible,REQ-015,,,Customer ID entered is associated with the manager — no customer/manager association error is displayed
+20,AI-TC-022,,REQ-015,Matched,VALID,Eligible,REQ-015,,,Customer ID entered is not associated with the manager — system must display an error

@@ -1,0 +1,7 @@
+# V2 web service dependencies (free, open source).
+# The existing V1 / Streamlit dependencies remain in requirements.txt.
+# Install into the project's existing virtual environment:
+#   .\.venv\Scripts\python.exe -m pip install -r requirements_v2.txt
+fastapi>=0.115
+uvicorn>=0.30
+python-multipart>=0.0.9

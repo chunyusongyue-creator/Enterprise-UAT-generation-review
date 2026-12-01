@@ -1,0 +1,14 @@
+{
+  "requirements": [
+    {
+      "requirement_id": "REQ-001",
+      "title": "RUN_C_LOAN loan application",
+      "description": "RUN_C_LOAN: the customer applies for a loan.",
+      "acceptance_criteria": [
+        "RUN_C_LOAN: Given a valid loan application, when submitted, then the loan is accepted."
+      ],
+      "business_rules": [],
+      "source": "concurrency fixture C"
+    }
+  ]
+}

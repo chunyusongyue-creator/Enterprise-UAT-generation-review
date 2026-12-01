@@ -1,0 +1,114 @@
+{
+  "record_type": "evaluation",
+  "evaluation_run_id": "20261012_021517_CodeBuddy生成_CodeBuddy评分",
+  "generation_run_id": "20261011_100145_Dseek_10_h0",
+  "source_run_id_verified": true,
+  "source_verification_method": "EXACT_FILE_SHA256",
+  "source_case_variant": "Final+Initial",
+  "source_input_sha256": "705e04644426cc24b6614d7a449f0b7d2cade2737016ceaee7e9ecf196a6061c",
+  "source_provenance_status": "VERIFIED",
+  "saved_at": "2026-10-12T02:20:52+08:00",
+  "status": "COMPLETED",
+  "error": null,
+  "model": "kimi-k3",
+  "generation_model": "deepseek-v4.1-flash",
+  "generator_prompt_version": "H0",
+  "case_source": "AI",
+  "total_cases": 16,
+  "scored_cases": 16,
+  "na_full_gap_cases": 0,
+  "evaluation_errors": 0,
+  "mean_score": 88.0,
+  "requirement_macro_average": 87.354,
+  "dimension_means": {
+    "Requirement Alignment and Scenario Coverage": 22.562,
+    "Test Steps Quality": 17.438,
+    "Expected Result Quality": 15.75,
+    "Preconditions and Test Data": 12.938,
+    "Traceability": 10.0,
+    "Clarity and Consistency": 9.312
+  },
+  "rubric_versions": [
+    "1.2.1"
+  ],
+  "rubric_snapshot_sha256": "96e3af187a9f91f4fe61f25a026bf3ba86dbf94fb3864cb1a31baca3578fbd1d",
+  "scoring_code_fingerprints": {
+    "src/evaluation/uat_scoring.py": "03847fc12a05e3a1f3128ad7b1b45cd01c8c69e03faf8afddad5b6ee0982ebba",
+    "src/evaluation/scoring_models.py": "fd0510083b941e3832402313ad5018584fe2715e6c2769d6f536d9fc95aad62f",
+    "evaluation_app.py": "1250b45c71700f027c140e9c9aae7b2e0caf37466907146ca08315c1313fc515"
+  },
+  "gap_status_counts": {
+    "VALID": 10
+  },
+  "wall_elapsed_seconds": 336.26,
+  "usage": {
+    "recorded_successful_calls": 2,
+    "recorded_calls_by_source": {
+      "CodeBuddy Client": 2
+    },
+    "cost_usd_known_subtotal": 0.0,
+    "cost_records_known": 2,
+    "cost_is_complete": true,
+    "input_tokens": 89403,
+    "input_tokens_known_records": 2,
+    "output_tokens": 14611,
+    "output_tokens_known_records": 2,
+    "estimated_api_cost_cny": {
+      "status": "UNAVAILABLE",
+      "currency": "CNY",
+      "estimated_min_cny": null,
+      "estimated_max_cny": null,
+      "display": null,
+      "price_type": "UNKNOWN",
+      "priced_calls": 0,
+      "total_logged_calls": 2,
+      "models_priced": [],
+      "pricing_source": "https://cloud.tencent.com/product/tokenhub",
+      "pricing_as_of": "2026-10-11",
+      "pricing_basis": "Tencent Cloud TokenHub Guangzhou on-demand API list price; NOT actual CodeBuddy billing",
+      "rate_snapshot_cny_per_million_tokens": {},
+      "cache_read_records_observed": 0,
+      "cache_note": "Use CLI cache_read_input_tokens as cached hits where available; otherwise assume all input is uncached. Cache creation is not a cache hit.",
+      "coverage_note": "Only logged successful calls with model and token data; failed/unlogged calls are excluded. Peak models span both tariffs; not a clock-time charge.",
+      "unpriced_reasons": [
+        "call 1: unknown model 'kimi-k3'",
+        "call 2: unknown model 'kimi-k3'"
+      ]
+    },
+    "note": "Only successfully recorded CLI usage from the attributed Run is counted; failed calls may lack usage."
+  },
+  "skills": {
+    "audit_records": 2,
+    "confirmed_skill_names": [],
+    "status": "UNVERIFIED",
+    "note": "Only explicit Skill invocation evidence confirms usage; unverified does not mean unused."
+  },
+  "log_capture": {
+    "codebuddy_usage.jsonl": {
+      "status": "OFFSET_CAPTURED",
+      "records": 2,
+      "new_records": 2,
+      "excluded_unattributed_records": 0,
+      "path": "codebuddy_usage_run.jsonl",
+      "attribution": "exact_run_id"
+    },
+    "agent_timing_history.jsonl": {
+      "status": "OFFSET_CAPTURED",
+      "records": 0,
+      "new_records": 0,
+      "excluded_unattributed_records": 0,
+      "path": "agent_timing_run.jsonl",
+      "attribution": "exact_run_id"
+    },
+    "skill_usage.jsonl": {
+      "status": "OFFSET_CAPTURED",
+      "records": 2,
+      "new_records": 2,
+      "excluded_unattributed_records": 0,
+      "path": "skill_usage_run.jsonl",
+      "attribution": "exact_run_id"
+    }
+  },
+  "usage_attribution": "exact_evaluation_run_id_only",
+  "scope_note": "Quality mean includes only SCORED cases. Full Gap N/A, unscored and ERROR are excluded."
+}

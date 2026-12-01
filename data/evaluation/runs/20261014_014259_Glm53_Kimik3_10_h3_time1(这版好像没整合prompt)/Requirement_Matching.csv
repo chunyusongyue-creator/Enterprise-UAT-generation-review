@@ -1,0 +1,18 @@
+﻿No.,Case ID,Source Requirement ID,Requirement ID,Requirement Match,Gap Type,Scoring Eligibility,Scoreable Requirement ID,Supporting Requirement ID,Full Gap Requirement ID,Missing Requirement ID,Title
+1,AI-TC-001,,REQ-001,Matched,VALID,Eligible,REQ-001,,,,"Manager fills in the Customer Id of an existing customer when creating a new account, verifying that the missing-Customer-ID rejection does not occur"
+2,AI-TC-002,,REQ-001,Matched,VALID,Eligible,REQ-001,,,,"Manager submits the New Account form with the Customer Id field left blank, to verify the Customer ID required-field rule (T1)"
+3,AI-TC-003,,REQ-002,Matched,VALID,Eligible,REQ-002,,,,"Manager enters a Customer Id whose first character is not a space, verifying that the first-character-no-space rejection does not occur"
+4,AI-TC-004,,REQ-002,Matched,VALID,Eligible,REQ-002,,,,"Manager enters a Customer Id whose first character is a space on the New Account form, to verify the first-character-no-space rule (T3.1)"
+5,AI-TC-005,,REQ-003,Matched,VALID,Eligible,REQ-003,,,,"Customer submits a Fund Transfer in which none of the form inputs contains special characters, verifying that the special-character restriction (T83) does not trigger"
+6,AI-TC-006,,REQ-004,Matched,VALID,Eligible,REQ-004,,,,"Customer submits a Fund Transfer with a non-blank Payees account no, verifying that the blank-Payees rejection does not occur"
+7,AI-TC-007,,REQ-004,Matched,VALID,Eligible,REQ-004,,,,"Customer submits a Fund Transfer with the Payees account no field left blank, to verify the Payees Account Number mandatory rule (T85)"
+8,AI-TC-008,,REQ-005,Matched,VALID,Eligible,REQ-005,,,,"Customer submits a Fund Transfer in which none of the form inputs contains alphabetic characters, verifying that the characters-not-allowed restriction (T89) does not trigger"
+9,AI-TC-009,,REQ-006,Matched,VALID,Eligible,REQ-006,,,,"Customer submits a Fund Transfer with a non-blank Description, verifying that the blank-Description rejection does not occur"
+10,AI-TC-010,,REQ-006,Matched,VALID,Eligible,REQ-006,,,,"Customer submits a Fund Transfer with the Description field left blank, to verify the Description mandatory rule (T91)"
+11,AI-TC-011,,REQ-007,Matched,VALID,Eligible,REQ-007,,,,Manager fund transfer with an invalid source account number and a valid destination account number
+12,AI-TC-012,,REQ-007,Matched,VALID,Eligible,REQ-007,,,,Manager fund transfer with a valid source account number and an invalid destination account number
+13,AI-TC-013,,REQ-007,Matched,VALID,Eligible,REQ-007,,,,Manager fund transfer with both source and destination account numbers invalid
+14,AI-TC-014,,REQ-008,Matched,VALID,Eligible,REQ-008,,,,Customer fund transfer where the destination account number is identical to the source account number
+15,AI-TC-015,,REQ-009,Matched,VALID,Eligible,REQ-009,,,,Customer fund transfer where the requested amount exceeds the available balance of the source account
+16,AI-TC-016,,REQ-010,Matched,VALID,Eligible,REQ-010,,,,Manager creates a new account for an existing customer with an initial deposit below the minimum of 500
+17,AI-TC-017,,REQ-010,Matched,VALID,Eligible,REQ-010,,,,"Manager creates a new account with an initial deposit of exactly 500, the minimum stated threshold"

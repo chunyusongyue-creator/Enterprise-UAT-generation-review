@@ -1,0 +1,8 @@
+{
+  "generation_run_id": null,
+  "source_run_id_verified": false,
+  "verification_method": "NOT_VERIFIED",
+  "source_case_variant": null,
+  "input_sha256": "dd15979f9e057f139996130a06610f9e129e619272f6d208938ee26b376df6e8",
+  "status": "SOURCE_CASES_NOT_FOUND_IN_GENERATION_ARCHIVE"
+}
