@@ -97,14 +97,20 @@ def run_estimate(run_id: str) -> dict:
     seconds, basis, mode = runtime_estimate._estimate_total_runtime(
         requirement_count, test_case_count=None)
     low, high = runtime_estimate.RUNTIME_RANGE_FACTORS.get(mode, (0.8, 1.7))
+    if seconds is None:
+        lower_seconds = None
+        upper_seconds = None
+    else:
+        lower_seconds = round(seconds * low, 1)
+        upper_seconds = round(seconds * high, 1)
     return {
         "run_id": run_id,
         "requirement_count": requirement_count,
         "estimate_seconds": seconds,
         "estimate_basis": basis,
         "estimate_mode": mode,
-        "lower_seconds": round(seconds * low, 1),
-        "upper_seconds": round(seconds * high, 1),
+        "lower_seconds": lower_seconds,
+        "upper_seconds": upper_seconds,
         "source": "app.py _estimate_total_runtime (extracted verbatim)",
     }
 

@@ -726,7 +726,9 @@ export function Workbench() {
                       {t("tasks.estimatedTotal")}
                     </Text>
                     <div style={{ fontSize: 28, fontWeight: 600, lineHeight: 1.2 }}>
-                      {formatEstimateDuration(estimateQuery.data.estimate_seconds, language)}
+                      {estimateQuery.data.estimate_seconds == null
+                        ? t("workbench.estimateUnavailable")
+                        : formatEstimateDuration(estimateQuery.data.estimate_seconds, language)}
                     </div>
                   </div>
                   <div style={{ textAlign: "right" }}>

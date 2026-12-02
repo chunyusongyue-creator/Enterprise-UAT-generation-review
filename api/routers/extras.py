@@ -26,18 +26,26 @@ def estimate(requirement_count: int = Query(default=5, ge=1, le=10000),
     seconds, basis, mode = runtime_estimate._estimate_total_runtime(
         requirement_count, test_case_count=test_case_count)
     low, high = runtime_estimate.RUNTIME_RANGE_FACTORS.get(mode, (0.8, 1.7))
-    low_seconds = round(seconds * low, 1)
-    high_seconds = round(seconds * high, 1)
+    if seconds is None:
+        low_seconds = None
+        high_seconds = None
+        range_low = ""
+        range_high = ""
+    else:
+        low_seconds = round(seconds * low, 1)
+        high_seconds = round(seconds * high, 1)
+        range_low = runtime_estimate._format_duration(low_seconds)
+        range_high = runtime_estimate._format_duration(high_seconds)
     return EstimateOut(
         requirement_count=requirement_count,
         test_case_count=test_case_count,
-        estimate_seconds=round(seconds, 1),
+        estimate_seconds=None if seconds is None else round(seconds, 1),
         estimate_mode=mode,
         estimate_basis=basis,
         lower_seconds=low_seconds,
         upper_seconds=high_seconds,
-        range_low=runtime_estimate._format_duration(low_seconds),
-        range_high=runtime_estimate._format_duration(high_seconds),
+        range_low=range_low,
+        range_high=range_high,
     )
 
 

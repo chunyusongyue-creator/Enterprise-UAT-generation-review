@@ -179,6 +179,7 @@ const MESSAGES: Record<string, Entry> = {
   },
   "workbench.estimateRange": { zh: "预计耗时范围", en: "Estimated duration range" },
   "workbench.estimateDetails": { zh: "估算详情", en: "Estimate details" },
+  "workbench.estimateUnavailable": { zh: "暂无估算", en: "No estimate available" },
   "workbench.estimateBasis": { zh: "估算依据", en: "Estimate basis" },
   "workbench.estimateReliability": {
     zh: "可靠性取决于历史样本与当前需求复杂度；并非承诺或精确预测。",

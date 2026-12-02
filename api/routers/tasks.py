@@ -334,20 +334,36 @@ def create_task(payload: TaskCreateIn, session: deps.SessionDep):
         payload.estimated_requirement_count)
     low_factor, high_factor = runtime_estimate.RUNTIME_RANGE_FACTORS.get(
         estimate_mode, (0.8, 1.7))
-    estimate_snapshot = {
-        "requirement_count": payload.estimated_requirement_count,
-        "estimate_seconds": round(estimate_seconds, 1),
-        "estimate_mode": estimate_mode,
-        "estimate_basis": estimate_basis,
-        "lower_seconds": round(estimate_seconds * low_factor, 1),
-        "upper_seconds": round(estimate_seconds * high_factor, 1),
-        "range_low": runtime_estimate._format_duration(estimate_seconds * low_factor),
-        "range_high": runtime_estimate._format_duration(estimate_seconds * high_factor),
-        "profile": runtime_estimate.RUNTIME_ESTIMATION_PROFILE_VERSION,
-        "estimated_at": datetime.now().astimezone().isoformat(),
-        "source": "original app.py estimator / Timing History",
-        "initial": True,
-    }
+    if estimate_seconds is None:
+        estimate_snapshot = {
+            "requirement_count": payload.estimated_requirement_count,
+            "estimate_seconds": None,
+            "estimate_mode": estimate_mode,
+            "estimate_basis": "",
+            "lower_seconds": None,
+            "upper_seconds": None,
+            "range_low": "",
+            "range_high": "",
+            "profile": runtime_estimate.RUNTIME_ESTIMATION_PROFILE_VERSION,
+            "estimated_at": datetime.now().astimezone().isoformat(),
+            "source": "original app.py estimator / Timing History",
+            "initial": True,
+        }
+    else:
+        estimate_snapshot = {
+            "requirement_count": payload.estimated_requirement_count,
+            "estimate_seconds": round(estimate_seconds, 1),
+            "estimate_mode": estimate_mode,
+            "estimate_basis": estimate_basis,
+            "lower_seconds": round(estimate_seconds * low_factor, 1),
+            "upper_seconds": round(estimate_seconds * high_factor, 1),
+            "range_low": runtime_estimate._format_duration(estimate_seconds * low_factor),
+            "range_high": runtime_estimate._format_duration(estimate_seconds * high_factor),
+            "profile": runtime_estimate.RUNTIME_ESTIMATION_PROFILE_VERSION,
+            "estimated_at": datetime.now().astimezone().isoformat(),
+            "source": "original app.py estimator / Timing History",
+            "initial": True,
+        }
     task_context.save_task_context(
         run_id, input_path=str(input_path), input_name=upload["name"],
         input_sha256=upload["sha256"], stage=task_context.STAGE_PREFLIGHT,
