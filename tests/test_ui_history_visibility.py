@@ -173,8 +173,11 @@ class HistoryVisibilityStateTests(unittest.TestCase):
 
 class HistoryVisibilityAppTest(unittest.TestCase):
     def setUp(self):
-        from tests.prepare_offline_fixtures import prepare
-        prepare()
+        import runpy
+        runpy.run_path(
+            str(ROOT / "tests" / "prepare_offline_fixtures.py"),
+            run_name="__main__"
+        )
         # A restored active Run renders a pre-selected history picker; Streamlit
         # AppTest's Selectbox.index has a format_func bug that then raises.
         self._ws = ROOT / "data" / "output" / "active_workspace.json"
