@@ -1,0 +1,60 @@
+name: Legacy Streamlit
+
+on:
+  workflow_dispatch:
+
+jobs:
+  legacy-tests:
+    name: Legacy Streamlit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt -r requirements_v2.txt -r requirements_bank_v1.txt pytest playwright
+          python -m playwright install --with-deps chromium
+      - name: Prepare synthetic Run fixtures
+        run: python tests/prepare_offline_fixtures.py
+      - name: Legacy Streamlit UI tests
+        run: |
+          python -m pytest -q \
+            tests/test_chat_streamlit_callbacks.py \
+            tests/test_history_panel_state.py \
+            tests/test_ui_chinese_residue.py \
+            tests/test_ui_english_generation.py \
+            tests/test_ui_english_generation_e2e.py \
+            tests/test_ui_english_residue.py \
+            tests/test_ui_history_language_consistency.py \
+            tests/test_ui_history_performance.py \
+            tests/test_ui_history_readonly_during_generation.py \
+            tests/test_ui_history_visibility.py \
+            tests/test_ui_i18n_contract.py \
+            tests/test_ui_i18n_full_audit.py \
+            tests/test_ui_language_parity.py \
+            tests/test_ui_language_state.py \
+            tests/test_ui_state_contract.py
+      - name: Start legacy Streamlit
+        run: |
+          nohup python -m streamlit run app.py --server.port 8501 --server.headless true > /tmp/legacy-streamlit.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8501/_stcore/health >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/legacy-streamlit.log
+          exit 1
+      - name: Legacy browser checks
+        env:
+          UAT_BROWSER_URL: http://127.0.0.1:8501
+          UAT_BROWSER_OUT: tests/legacy_browser/artifacts
+          UAT_BROWSER_HEADLESS: "1"
+          UAT_BROWSER_CHANNEL: chromium
+        run: python -m pytest -q tests/legacy_browser -v -s
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: legacy-browser-artifacts
+          path: tests/legacy_browser/artifacts

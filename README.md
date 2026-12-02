@@ -33,6 +33,14 @@ cd ..
 
 Open **http://127.0.0.1:8765**. API documentation is available at `http://127.0.0.1:8765/api/docs`. The service binds to localhost. Keep the terminal open while using the platform. If PowerShell blocks the local script, use `powershell -NoProfile -ExecutionPolicy Bypass -File .\start_v2.ps1` for this invocation only.
 
+The legacy Streamlit compatibility entry is still available and is **not** the recommended entry:
+
+```powershell
+.\start_v2.ps1 -WithStreamlit
+```
+
+Open `http://127.0.0.1:8501` for that legacy interface. Root `main.py` is disabled and exits non-zero; it is not a supported startup path.
+
 The commands explicitly install both the core and V2 dependencies; `start_v2.ps1 -Install` by itself in the original launcher only installs the V2 dependencies. The prebuilt frontend is included if present, but rebuilding from `package-lock.json` is recommended. Python dependencies are pinned to the locally verified environment in the three requirements files. PDF input is optional; install `PyMuPDF` separately only if PDF uploads are required. Record installed versions with `.\.venv\Scripts\python.exe -m pip freeze` when reproducing an experiment.
 
 ### Demo without API credentials
@@ -197,6 +205,8 @@ The scorer evaluates generated or uploaded cases independently of generation. Us
 
 ## 10. Offline verification
 
+FastAPI + React V2 is the official test and delivery path. The preserved Streamlit interface is a legacy compatibility entry and is tested separately; its failures do not block the V2 CI. Legacy browser checks live in `tests/legacy_browser/` and the legacy Streamlit workflow is manual-only. Root `main.py` is a disabled legacy entry (it never ran mandatory AI Enhancement / Enhancement Integrity Guard) and is not a supported run path.
+
 No historical generation or evaluation directories are required for the self-contained tests. Some older integration tests in the original project referenced a historical Run; those references must be migrated to runtime-created test fixtures before claiming that the entire suite is portable. The source tests and synthetic fixtures are retained. Do not provide a real API key when running offline tests.
 
 List the supported test groups:
@@ -210,12 +220,17 @@ Recommended targeted checks:
 ```powershell
 .\run_offline_tests.ps1 -File tests/test_governed_repair_core.py
 .\run_offline_tests.ps1 -File tests/test_bank_validator_repair_wiring.py
+.\run_offline_tests.ps1 -File tests/test_bank_v1.py
 .\run_offline_tests.ps1 -File tests_v2/test_draft_governance.py
 .\run_offline_tests.ps1 -File tests_v2/test_ai_case_operations.py
 .\run_offline_tests.ps1 -File tests_v2/test_preflight_retry_recovery.py
 .\run_offline_tests.ps1 -File tests_v2/test_final_ui_api_contracts.py
+.\run_offline_tests.ps1 -File tests_v2/test_cold_start_estimate.py
+.\run_offline_tests.ps1 -File tests_v2/test_process_identity.py
 .\run_offline_tests.ps1 -File tests/test_scoring_worker_offline.py
 ```
+
+BANK tests are maintained once at `tests/test_bank_v1.py`; `bank_v1_tests/` retains the other independent BANK tests and benchmarks. GitHub Actions runs the V2 workflow automatically on push/pull request. The legacy Streamlit workflow is manual-only (`workflow_dispatch`) and reports its own failures without blocking V2.
 
 The offline runner executes unittest discovery with `UAT_OFFLINE_TESTS=1`. Before discovery it materializes small synthetic Run fixtures from the retained two-requirement document when the excluded historical archives are absent. If invoking `python -m unittest` directly on a clean clone, run `python tests/prepare_offline_fixtures.py` first. Fake SDK/CLI tests exercise real worker and graph paths where their fixtures are available. Consult [the test index](docs/OFFLINE_TEST_INDEX.md), [acceptance ledger](docs/OFFLINE_ACCEPTANCE_MASTER.md) and [production path parity notes](docs/PRODUCTION_TEST_PATH_PARITY.md) for the scope of historical verification. Their recorded results are not a new clean-clone test run. Do not combine overlapping test counts or treat a Fake LLM pass as a real-model or browser acceptance test. Browser E2E and complete fresh-machine verification remain separate work.
 

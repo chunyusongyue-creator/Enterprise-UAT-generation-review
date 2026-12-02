@@ -1,4 +1,4 @@
-# Secrets and machine-local configuration
+﻿# Secrets and machine-local configuration
 .env
 .env.*
 !.env.example
@@ -40,6 +40,7 @@ node_modules/
 /results/
 /test_artifacts/
 /tests/browser/artifacts/
+/tests/legacy_browser/artifacts/
 
 # Keep only the two-requirement English input and its human reference workbook.
 # Use a file whitelist while allowing the original input folder to remain.
