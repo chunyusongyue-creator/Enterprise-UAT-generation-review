@@ -74,6 +74,15 @@ def process_alive(pid: int) -> bool:
         finally:
             ctypes.windll.kernel32.CloseHandle(handle)
     try:
+        # Linux keeps a zombie entry until the parent reaps it.  A zombie has
+        # already exited and must not count as a live Worker.
+        try:
+            status = Path(f"/proc/{int(pid)}/stat").read_text(encoding="utf-8")
+            state = status.rsplit(")", 1)[1].split()[0]
+            if state in ("Z", "X"):
+                return False
+        except (OSError, ValueError, IndexError):
+            pass
         os.kill(pid, 0)
         return True
     except OSError:

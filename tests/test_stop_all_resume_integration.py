@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """Real-Worker Stop/Stop-All/Resume integration (offline Fake SDK/CLI).
 
 One file, two continuous scenarios (no full regeneration beyond them):
@@ -373,7 +373,11 @@ class StopAllResumeIntegrationTests(unittest.TestCase):
         for label, started in (("A", a_started), ("B", b_started)):
             job = task_manager.job_for_run(self.run_ids[label])
             self.assertEqual(job.get("status"), "completed", (label, job))
-            for pid in [job.get("pid"), started.get("pid")] + self._job_pids(job.get("job_id")):
+            pids = [job.get("pid"), started.get("pid")] + self._job_pids(job.get("job_id"))
+            deadline = time.time() + 15
+            while time.time() < deadline and any(self._alive(pid) for pid in pids):
+                time.sleep(0.25)
+            for pid in pids:
                 self.assertFalse(self._alive(pid), f"{label} process alive: {pid}")
 
         saved = {label: self._saved_batches(label) for label in ("A", "B")}

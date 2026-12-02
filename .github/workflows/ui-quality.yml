@@ -1,4 +1,4 @@
-﻿name: UI Quality
+name: UI Quality
 
 on:
   push:
@@ -48,7 +48,9 @@ jobs:
             tests_v2/test_ai_case_operations.py \
             tests_v2/test_preflight_retry_recovery.py \
             tests_v2/test_final_ui_api_contracts.py \
-            tests_v2/test_run_summary_snapshot.py
+            tests_v2/test_run_summary_snapshot.py \
+            tests_v2/test_cold_start_estimate.py \
+            tests_v2/test_process_identity.py
 
   browser-v2:
     name: React V2 Playwright
