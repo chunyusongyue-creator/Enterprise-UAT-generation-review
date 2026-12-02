@@ -47,6 +47,10 @@ jobs:
           pip install -r requirements.txt
           pip install playwright pytest
           python -m playwright install --with-deps chromium
+      
+      - name: Prepare synthetic history fixtures
+        run: python tests/prepare_offline_fixtures.py
+      
       - name: Start Streamlit
         run: |
           nohup python -m streamlit run app.py --server.port 8501 --server.headless true &
